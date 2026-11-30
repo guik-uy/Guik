@@ -53,14 +53,14 @@ h1{font-family:Montserrat,sans-serif;font-weight:800;font-size:38px;line-height:
   <h1>Catálogo y <em>mensaje de bienvenida</em></h1>
   <p class="sub2">Lo que falta para terminar WhatsApp: cargar tus 10 servicios y dejar andando la respuesta automática.</p>
   <div class="carpeta">
-    <div><b>En la carpeta "WhatsApp Fernando" tenés:</b></div>
+    <div><b>Por WhatsApp te llegan:</b></div>
     <div>📄 Esta guía</div>
-    <div>📁 <b>1. Catálogo</b>: las 10 fotos, numeradas del 01 al 10</div>
+    <div>🖼️ <b>10 fotos del catálogo</b>, una por servicio</div>
     <div class="c2">Cada foto lleva escrito el nombre del servicio, así sabés cuál es cuál.</div>
-    <div>📁 <b>2. Perfil</b>: foto de perfil y portada</div>
+    <div>👤 <b>Foto de perfil</b> y <b>portada</b></div>
   </div>
   <div class="ok" style="margin-top:12mm;max-width:160mm;color:var(--hueso);background:rgba(95,208,193,.12);border-left-color:var(--agua)">
-    <b>Antes de empezar:</b> guardá las fotos en la galería del celular. Si te llegan por WhatsApp, abrí cada una, tocá <b>⋮</b> (o compartir) y elegí <b>Guardar</b>.
+    <b>Antes de empezar:</b> fijate que las fotos estén en la galería del celular. Si no aparecen, abrí cada foto en el chat, tocá <b>⋮</b> (o compartir) y elegí <b>Guardar</b>.
   </div>
 </section>
 
@@ -115,7 +115,7 @@ h1{font-family:Montserrat,sans-serif;font-weight:800;font-size:38px;line-height:
   <div class="paso"><span class="num">2</span><div class="cuerpo">
     <div class="titulo">Completá cada servicio</div>
     <ul class="sub">
-      <li><b>Foto:</b> tocá <span class="ruta">Agregar imágenes</span> y elegí la foto con el mismo número (01, 02, 03…).</li>
+      <li><b>Foto:</b> tocá <span class="ruta">Agregar imágenes</span> y elegí de la galería la foto de ese servicio (tiene el nombre escrito).</li>
       <li><b>Nombre:</b> copialo de las páginas siguientes.</li>
       <li><b>Descripción:</b> copiala de las páginas siguientes.</li>
       <li><b>Precio:</b> dejalo vacío.</li>
@@ -151,7 +151,7 @@ h1{font-family:Montserrat,sans-serif;font-weight:800;font-size:38px;line-height:
       const [nom, desc] = T.wa.catalogo[i], n = String(i + 1).padStart(2, '0');
       const it = document.createElement('div'); it.className = 'item';
       it.innerHTML = `<div class="img"><img src="img/piezas__catalogo__catalogo-${IMG[i]}.jpg"><span class="n">${n}</span></div>
-        <div><div class="foto">Foto <b>${n}</b> de la carpeta 1. Catálogo</div>
+        <div><div class="foto">La foto que dice <b>${nom}</b></div>
         <div class="caja"><span class="et">Nombre</span>${nom}</div>
         <div class="caja"><span class="et">Descripción</span>${desc}</div></div>`;
       lista.appendChild(it);
