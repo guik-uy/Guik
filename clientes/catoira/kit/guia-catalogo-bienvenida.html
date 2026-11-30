@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Catálogo y mensaje de bienvenida · Fernando</title>
+<script src="textos.js"></script>
+<style>
+@font-face{font-family:Inter;src:url(../fonts/inter-latin-wght-normal.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:Montserrat;src:url(../fonts/montserrat-latin-wght-normal.woff2) format('woff2');font-weight:100 900}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--noche:#04141C;--petroleo:#0A2C4E;--verde:#13857F;--agua:#5FD0C1;--hueso:#EEF3F1;--gris:#4A5A60}
+body{font-family:Inter,sans-serif;font-size:18px;line-height:1.5;color:#1d2a2e;background:#fff}
+.page{width:210mm;height:297mm;padding:16mm 18mm;page-break-after:always;position:relative;overflow:hidden}
+.page:last-child{page-break-after:auto}
+h1{font-family:Montserrat,sans-serif;font-weight:800;font-size:38px;line-height:1.1;color:var(--petroleo);letter-spacing:-.01em}
+.lead{font-size:20px;color:var(--gris);margin-top:3mm}
+.num{flex:none;display:inline-block;width:50px;height:50px;border-radius:50%;background:var(--petroleo);color:#fff;font:800 26px/50px Montserrat,sans-serif;text-align:center}
+.paso{display:flex;gap:14px;margin-top:8mm}
+.paso .cuerpo{flex:1}
+.titulo{font:800 24px/1.2 Montserrat,sans-serif;color:var(--petroleo);margin-top:4px}
+.ruta{display:inline-block;background:#E8F4F2;border:2px solid var(--verde);border-radius:12px;padding:4px 12px;font-weight:700;color:#0a4b47;margin:3px 0;font-size:19px}
+.sub{list-style:none;margin-top:6px}
+.sub li{margin:6px 0;padding-left:32px;position:relative}
+.sub li:before{content:"✓";position:absolute;left:0;color:var(--verde);font-weight:800}
+.aviso{background:#FFF6E0;border-left:6px solid #E0A526;border-radius:10px;padding:12px 16px;margin-top:8mm;font-size:18px}
+.ok{background:#E8F7F3;border-left:6px solid var(--verde);border-radius:10px;padding:12px 16px;margin-top:6mm;font-size:18px}
+.caja{background:#F3F6F5;border-radius:12px;padding:10px 14px;margin-top:6px;white-space:pre-line;font-size:17px;line-height:1.42;color:#0d1f24}
+.caja .et{display:block;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--verde);margin-bottom:3px;white-space:normal}
+.p2 .paso{margin-top:6mm}.p2 .ok{margin-top:5mm}
+.pie{position:absolute;left:18mm;right:18mm;bottom:8mm;font-size:12px;color:#7b8b90;display:flex;justify-content:space-between}
+/* portada */
+.portada{background:var(--noche);color:var(--hueso);padding:24mm 18mm}
+.portada .tag{font:700 16px/1 Inter;letter-spacing:.2em;text-transform:uppercase;color:var(--agua)}
+.portada h1{color:#fff;font-size:48px;margin-top:8mm;line-height:1.06}
+.portada h1 em{font-style:normal;color:var(--agua)}
+.portada .sub2{font-size:21px;color:#C9D6D6;margin-top:6mm;max-width:150mm}
+.carpeta{margin-top:12mm;border:2px solid rgba(95,208,193,.45);border-radius:16px;padding:16px 22px;max-width:160mm}
+.carpeta b{color:var(--agua)}
+.carpeta div{font-size:19px;margin:7px 0;color:var(--hueso)}
+.carpeta .c2{padding-left:26px;color:#C9D6D6;font-size:17px}
+/* catálogo */
+.item{display:grid;grid-template-columns:44mm 1fr;gap:6mm;margin-top:6mm;padding-top:6mm;border-top:1.5px solid #dfe7e5}
+.item:first-of-type{border-top:0;padding-top:0}
+.item .img{position:relative}
+.item img{width:44mm;height:44mm;border-radius:10px;display:block}
+.item .n{position:absolute;left:-3mm;top:-3mm;width:40px;height:40px;border-radius:50%;background:var(--verde);color:#fff;font:800 18px/40px Montserrat;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.item .foto{font-size:14px;color:var(--gris);margin-bottom:2px}
+</style></head>
+<body>
+
+<!-- 1 · PORTADA -->
+<section class="page portada">
+  <div class="tag">WhatsApp Business · Parte 2</div>
+  <h1>Catálogo y <em>mensaje de bienvenida</em></h1>
+  <p class="sub2">Lo que falta para terminar WhatsApp: cargar tus 10 servicios y dejar andando la respuesta automática.</p>
+  <div class="carpeta">
+    <div><b>En la carpeta "WhatsApp Fernando" tenés:</b></div>
+    <div>📄 Esta guía</div>
+    <div>📁 <b>1. Catálogo</b>: las 10 fotos, numeradas del 01 al 10</div>
+    <div class="c2">Cada foto lleva escrito el nombre del servicio, así sabés cuál es cuál.</div>
+    <div>📁 <b>2. Perfil</b>: foto de perfil y portada</div>
+  </div>
+  <div class="ok" style="margin-top:12mm;max-width:160mm;color:var(--hueso);background:rgba(95,208,193,.12);border-left-color:var(--agua)">
+    <b>Antes de empezar:</b> guardá las fotos en la galería del celular. Si te llegan por WhatsApp, abrí cada una, tocá <b>⋮</b> (o compartir) y elegí <b>Guardar</b>.
+  </div>
+</section>
+
+<!-- 2 · MENSAJE DE BIENVENIDA -->
+<section class="page p2">
+  <h1>Mensaje de bienvenida</h1>
+  <p class="lead">Es la respuesta que WhatsApp manda sola cuando te escriben.</p>
+
+  <div class="paso"><span class="num">1</span><div class="cuerpo">
+    <div class="titulo">Cuándo se manda (importante)</div>
+    <ul class="sub">
+      <li>A quien te escribe <b>por primera vez</b>.</li>
+      <li>A quien vuelve a escribirte <b>después de 14 días</b> sin hablar con vos.</li>
+      <li>A quien te escribió en los últimos 14 días <b>no le llega</b>. Por eso, si probaste con gente que ya te había escrito, no viste la respuesta: <b>no es una falla</b>.</li>
+      <li><b>No depende del horario</b> ni hace falta reiniciar el teléfono.</li>
+    </ul>
+  </div></div>
+
+  <div class="paso"><span class="num">2</span><div class="cuerpo">
+    <div class="titulo">Revisá que esté bien puesto</div>
+    <ul class="sub">
+      <li><span class="ruta">Herramientas para la empresa</span> → <span class="ruta">Mensaje de bienvenida</span></li>
+      <li>Que esté <b>activado</b>.</li>
+      <li>En destinatarios: <b>Todos</b>.</li>
+      <li>Si activaste el <b>Meta Business Agent</b> (asistente de IA de Meta), el mensaje de bienvenida se apaga: desactivalo.</li>
+    </ul>
+    <div class="caja"><span class="et">El texto del mensaje</span><span id="t-bienv"></span></div>
+  </div></div>
+
+  <div class="paso"><span class="num">3</span><div class="cuerpo">
+    <div class="titulo">Probalo bien</div>
+    <p style="margin-top:4px">Pedile a alguien que <b>nunca te haya escrito a este número</b> que te mande un mensaje desde su celular. Le tiene que llegar la respuesta al instante.</p>
+  </div></div>
+
+  <div class="ok"><b>El horario:</b> poné tus días y horas reales, con hora de cierre. Es solo para que los clientes sepan cuándo atendés: no cambia el mensaje de bienvenida.</div>
+  <div class="pie"><span>A. Servicios Integrales Catoira</span><span>Catálogo y bienvenida · 2 / 6</span></div>
+</section>
+
+<!-- 3 · CÓMO CARGAR EL CATÁLOGO -->
+<section class="page">
+  <h1>Cargar el catálogo</h1>
+  <p class="lead">Son 10 servicios. Hacé uno por vez, en orden, del 01 al 10.</p>
+
+  <div class="paso"><span class="num">1</span><div class="cuerpo">
+    <div class="titulo">Abrí el catálogo</div>
+    <ul class="sub">
+      <li>Tocá <span class="ruta">⋮</span> (Android) o <span class="ruta">Ajustes</span> (iPhone).</li>
+      <li><span class="ruta">Herramientas para la empresa</span> → <span class="ruta">Catálogo</span> → <span class="ruta">Agregar artículo</span></li>
+    </ul>
+  </div></div>
+
+  <div class="paso"><span class="num">2</span><div class="cuerpo">
+    <div class="titulo">Completá cada servicio</div>
+    <ul class="sub">
+      <li><b>Foto:</b> tocá <span class="ruta">Agregar imágenes</span> y elegí la foto con el mismo número (01, 02, 03…).</li>
+      <li><b>Nombre:</b> copialo de las páginas siguientes.</li>
+      <li><b>Descripción:</b> copiala de las páginas siguientes.</li>
+      <li><b>Precio:</b> dejalo vacío.</li>
+      <li>Tocá <span class="ruta">Guardar</span>.</li>
+    </ul>
+  </div></div>
+
+  <div class="paso"><span class="num">3</span><div class="cuerpo">
+    <div class="titulo">Repetí con el siguiente</div>
+    <p style="margin-top:4px">Volvé a tocar <span class="ruta">Agregar artículo</span> y seguí con el 02, el 03… hasta el 10.</p>
+  </div></div>
+
+  <div class="aviso"><b>Si hay un servicio que no hacés,</b> salteálo. Y si la app te obliga a poner precio, no pongas un número: avisale a Guille.</div>
+  <div class="ok"><b>Para copiar un texto:</b> mantené el dedo apretado sobre el texto, tocá <b>Copiar</b> y pegalo en la app.</div>
+  <div class="pie"><span>A. Servicios Integrales Catoira</span><span>Catálogo y bienvenida · 3 / 6</span></div>
+</section>
+
+<!-- 4–6 · SERVICIOS (los llena el script) -->
+<section class="page cat" data-desde="0" data-hasta="4"><h1>Servicios 01 a 04</h1><div class="lista"></div>
+  <div class="pie"><span>A. Servicios Integrales Catoira</span><span>Catálogo y bienvenida · 4 / 6</span></div></section>
+<section class="page cat" data-desde="4" data-hasta="7"><h1>Servicios 05 a 07</h1><div class="lista"></div>
+  <div class="pie"><span>A. Servicios Integrales Catoira</span><span>Catálogo y bienvenida · 5 / 6</span></div></section>
+<section class="page cat" data-desde="7" data-hasta="10"><h1>Servicios 08 a 10</h1><div class="lista"></div>
+  <div class="pie"><span>A. Servicios Integrales Catoira</span><span>Catálogo y bienvenida · 6 / 6</span></div></section>
+
+<script>
+  document.getElementById('t-bienv').textContent = T.wa.bienvenida;
+  const IMG = ['01-visita-diagnostica','02-camaras-graseras','03-tanques-de-agua','04-desobstruccion','05-fugas-sanitaria',
+    '06-calefones','07-banos','08-azoteas-terrazas','09-revestimientos-pintura','10-edificios'];
+  document.querySelectorAll('.cat').forEach(sec => {
+    const lista = sec.querySelector('.lista');
+    for (let i = +sec.dataset.desde; i < +sec.dataset.hasta; i++) {
+      const [nom, desc] = T.wa.catalogo[i], n = String(i + 1).padStart(2, '0');
+      const it = document.createElement('div'); it.className = 'item';
+      it.innerHTML = `<div class="img"><img src="img/piezas__catalogo__catalogo-${IMG[i]}.jpg"><span class="n">${n}</span></div>
+        <div><div class="foto">Foto <b>${n}</b> de la carpeta 1. Catálogo</div>
+        <div class="caja"><span class="et">Nombre</span>${nom}</div>
+        <div class="caja"><span class="et">Descripción</span>${desc}</div></div>`;
+      lista.appendChild(it);
+    }
+  });
+</script>
+</body></html>

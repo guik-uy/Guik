@@ -59,3 +59,9 @@ Primer cliente de Aicia cerrado por Workana. Objetivo: entregar impecable y cons
 - Planes mes a mes, sin permanencia: Arranque 4 reels/mes UYU 3.600 ($900 c/u, recomendado) · Crecimiento 8 reels/mes UYU 6.400 ($800 c/u) · reel suelto UYU 1.000. Guille le había dicho a Fernando que reels de gente más experta salen ~1.000 pesos por video: por eso ningún precio por reel pasa de 1.000. Anuncios pagos no incluidos. Se cobra directo (sin Workana); la forma de pago la arregla Guille con Fernando (no va en el PDF).
 - Publicación: Fernando le dio acceso a su Instagram a Guille; Guille sube los reels él mismo. No se prometen números de seguidores.
 - Lenguaje simple (Fernando tiene 45 años): nada de "brief", "voz en off" ni "grilla".
+
+## WhatsApp, segunda parte (30/11)
+- Fernando ya pasó a WhatsApp Business. Pidió de nuevo las fotos del catálogo en orden (se le habían bajado algunas) y el mensaje de bienvenida "no respondía": había puesto horario 24 h y probado con gente que ya le había escrito.
+- Según la ayuda oficial de WhatsApp (faq.whatsapp.com, "How to use greeting messages"): la bienvenida llega solo a quien escribe por primera vez o vuelve después de 14 días; no depende del horario; se apaga si está activo Meta Business Agent; los destinatarios tienen que estar en "Todos".
+- `kit/guia-catalogo-bienvenida.html` → `node clientes/catoira/kit/render-guia-catalogo.mjs` → `kit/guia-catalogo-bienvenida.pdf` (6 págs, letra grande: bienvenida, cómo cargar el catálogo y los 10 servicios con foto numerada, nombre y descripción para copiar, desde `textos.js`).
+- `python3 clientes/catoira/armar-whatsapp.py` → `entrega/WhatsApp Fernando.zip` (guía + "1. Catálogo" 01–10 + "2. Perfil" con la foto de fondo liso y la portada).
