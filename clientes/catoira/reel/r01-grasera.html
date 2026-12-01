@@ -1,0 +1,193 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Catoira · reel 01 · grasera</title>
+<!-- Reel 01 de diciembre (tip): "3 señales de que tu grasera necesita limpieza". 1080×1920 a 60 fps, mismo estilo y motor que reel.html.
+     Demo: node render-timeline.mjs r01-grasera.html --demo --fps 30 · Final: node render-timeline.mjs r01-grasera.html --fresh --fps 60 --sub 4 --poster 1.9 --crf 14
+     La voz se graba aparte con el guion de ../reels/diciembre (los titulares dicen lo mismo que la voz: sirven de subtítulos). -->
+<style>
+@font-face{font-family:Montserrat;src:url(fonts/montserrat-latin-wght-normal.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-wght-normal.woff2) format('woff2');font-weight:100 900}
+:root{--agua:#5FD0C1;--hueso:#EEF3F1;--gris:#93A9B0;--suave:#C9D6D6}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#04141C}
+.story{position:relative;width:1080px;height:1920px;overflow:hidden;background:#04141C;color:var(--hueso);font-family:Inter,sans-serif}
+#bg{position:absolute;inset:0}
+#grid{position:absolute;inset:-240px;background-image:
+ linear-gradient(rgba(150,220,210,.11) 1px,transparent 1px),linear-gradient(90deg,rgba(150,220,210,.11) 1px,transparent 1px),
+ linear-gradient(rgba(150,220,210,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(150,220,210,.045) 1px,transparent 1px);
+ background-size:120px 120px,120px 120px,24px 24px,24px 24px}
+#gridmask{position:absolute;inset:0;overflow:hidden}
+.abs{position:absolute}
+.h{font-family:Montserrat;font-weight:800;letter-spacing:-.035em;line-height:1.02}
+.w{display:inline-block;will-change:transform,opacity,filter}
+.lede{font:400 40px/1.4 Inter;color:var(--suave)}
+.lede b{color:var(--hueso);font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:18px;background:linear-gradient(180deg,#77DCCD,#4FC2B3);color:#04141C;font:700 40px/1 Inter;padding:32px 50px;border-radius:999px;box-shadow:0 24px 60px -18px rgba(95,208,193,.6),inset 0 1px 0 rgba(255,255,255,.5)}
+.pill svg{width:44px;height:44px;stroke:#04141C;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lab{font:700 26px/1 Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--agua)}
+.sn{display:flex;align-items:center;gap:22px}
+.sn i{display:flex;gap:8px}
+.sn i s{display:block;width:44px;height:6px;border-radius:3px;background:rgba(95,208,193,.22)}
+.sn i s.on{background:var(--agua)}
+.ill text{font-family:Inter}
+</style></head><body>
+<div class="story" data-file="r01-grasera.png" data-video="r01-grasera.mp4">
+  <div id="bg"></div>
+  <div id="gridmask"><div id="grid"></div></div>
+
+  <div id="cam" class="abs" style="inset:0">
+  <!-- 1 · gancho -->
+  <div id="t1" class="abs h" style="left:80px;top:300px;width:920px;font-size:108px" data-t="¿Tu grasera|necesita|*limpieza?*"></div>
+  <div id="l1" class="abs lede" style="left:80px;top:660px;width:860px">Fijate en estas <b>3 señales.</b></div>
+
+  <!-- 2–4 · las tres señales -->
+  <div id="s1" class="abs lab sn" style="left:80px;top:300px">Señal 1 de 3<i><s class="on"></s><s></s><s></s></i></div>
+  <div id="t2" class="abs h" style="left:80px;top:370px;width:920px;font-size:100px" data-t="Olor feo en la|*cocina o el patio.*"></div>
+  <div id="s2" class="abs lab sn" style="left:80px;top:300px">Señal 2 de 3<i><s class="on"></s><s class="on"></s><s></s></i></div>
+  <div id="t3" class="abs h" style="left:80px;top:370px;width:920px;font-size:100px" data-t="La pileta|*desagota lento.*"></div>
+  <div id="s3" class="abs lab sn" style="left:80px;top:300px">Señal 3 de 3<i><s class="on"></s><s class="on"></s><s class="on"></s></i></div>
+  <div id="t4" class="abs h" style="left:80px;top:370px;width:940px;font-size:90px" data-t="Gorgotea o el agua|*vuelve a subir.*"></div>
+
+  <!-- 5 · la solución -->
+  <div id="t5" class="abs h" style="left:80px;top:300px;width:920px;font-size:112px" data-t="No esperes|al *tapón.*"></div>
+  <div id="l5" class="abs lede" style="left:80px;top:560px;width:880px">Una limpieza a tiempo evita <b>olores, tapones y urgencias.</b></div>
+
+  <!-- la grasera, en corte: acompaña del gancho a la solución -->
+  <svg id="ill" class="abs ill" viewBox="0 0 920 600" style="left:100px;top:770px;width:880px" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path id="gnd" pathLength="1" d="M20 202H900" stroke="#93A9B0" stroke-width="2" stroke-dasharray="1 0" opacity=".55"/>
+    <rect id="wat" x="262" y="370" width="396" height="186" rx="4" fill="rgba(19,133,127,.24)"/>
+    <path id="wsurf" pathLength="1" d="M262 370H658" stroke="#5FD0C1" stroke-width="2.5" opacity=".7"/>
+    <rect id="gr" x="263" y="340" width="347" height="30" fill="rgba(201,214,214,.30)" stroke="rgba(201,214,214,.6)" stroke-width="2" stroke-dasharray="6 7"/>
+    <rect id="back" x="22" y="272" width="238" height="40" rx="3" fill="rgba(95,208,193,.32)"/>
+    <g id="drops" fill="#5FD0C1"><circle cx="0" cy="292" r="10"/><circle cx="0" cy="292" r="10"/><circle cx="0" cy="292" r="10"/></g>
+    <g id="bubs" fill="none" stroke="#5FD0C1" stroke-width="2.5"><circle r="9"/><circle r="6"/><circle r="11"/><circle r="7"/></g>
+    <path id="flow" d="M300 392H900" stroke="#5FD0C1" stroke-width="4" stroke-dasharray="14 22"/>
+    <g stroke="#93A9B0" stroke-width="3.2">
+      <path id="box" pathLength="1" d="M260 202V536a20 20 0 0 0 20 20H640a20 20 0 0 0 20-20V202"/>
+      <path id="inT" pathLength="1" d="M20 270H260"/><path id="inB" pathLength="1" d="M20 314H260"/>
+      <path id="outT" pathLength="1" d="M660 370H900"/><path id="outB" pathLength="1" d="M660 414H900"/>
+      <path id="baf" pathLength="1" d="M612 330V510"/>
+    </g>
+    <rect id="lid" x="240" y="176" width="440" height="26" rx="6" fill="#0B2733" stroke="#93A9B0" stroke-width="3.2"/>
+    <g id="odor" stroke="#C9D6D6" stroke-width="4.5">
+      <path pathLength="1" d="M380 160c-16-22 16-44 0-66s16-44 0-66"/><path pathLength="1" d="M460 160c-16-22 16-44 0-66s16-44 0-66"/><path pathLength="1" d="M540 160c-16-22 16-44 0-66s16-44 0-66"/>
+    </g>
+    <g id="glab"><path d="M590 352l100-28h40" stroke="#C9D6D6" stroke-width="2"/>
+      <text x="742" y="318" font-weight="700" font-size="25" letter-spacing="3" fill="#C9D6D6" stroke="none">GRASA</text>
+      <text x="742" y="352" font-weight="500" font-size="22" fill="#93A9B0" stroke="none">se acumula</text></g>
+    <g id="blab"><path d="M70 262V226" stroke="#5FD0C1" stroke-width="2"/><path id="barr" d="M150 240H40m14-12-14 12 14 12" stroke="#5FD0C1" stroke-width="3"/>
+      <text x="40" y="214" font-weight="700" font-size="25" letter-spacing="3" fill="#5FD0C1" stroke="none">VUELVE</text></g>
+    <g id="ok"><circle cx="460" cy="470" r="46" fill="#0B2733" stroke="#5FD0C1" stroke-width="3.2"/><path id="okp" pathLength="1" d="M438 470l15 15 30-30" stroke="#5FD0C1" stroke-width="5"/></g>
+  </svg>
+
+  <!-- 6 · cierre -->
+  <svg id="sym" class="abs" viewBox="20 -10 992 910" style="left:300px;top:330px;width:480px"></svg>
+  <div id="nm" class="abs" style="left:80px;right:80px;top:850px;text-align:center"><div class="h" style="font-size:62px">A. Servicios Integrales<br><span style="color:var(--agua)">Catoira</span></div></div>
+  <div id="zn" class="abs lab" style="left:0;right:0;top:1052px;text-align:center;color:var(--gris)">Montevideo · Ciudad de la Costa</div>
+  <div id="cta" class="abs" style="left:0;right:0;top:1150px;text-align:center"><span class="pill"><svg viewBox="0 0 24 24"><path d="M8 17.2H6.6A2.6 2.6 0 0 1 4 14.6V6.8a2.6 2.6 0 0 1 2.6-2.6h10.8A2.6 2.6 0 0 1 20 6.8v7.8a2.6 2.6 0 0 1-2.6 2.6H12.4L8 20.6z"/></svg>Escribinos · 098 965 054</span></div>
+  <div id="pr" class="abs" style="left:0;right:0;top:1330px;text-align:center;font:500 30px Inter;color:var(--gris)">Limpieza de graseras para casas, comercios y edificios.</div>
+  </div>
+</div>
+<script>
+const Q=new URLSearchParams(location.search);
+const T_END=21.2; window.DUR=T_END;
+// desenfoque de movimiento real en los cambios de escena
+window.MBLUR=[[3.0,3.6],[6.45,7.05],[9.85,10.45],[13.25,13.85],[16.5,17.3]];
+const C=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), P=(t,a,b)=>C((t-a)/(b-a));
+const io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, out=x=>1-Math.pow(1-x,3), outB=x=>{const c=1.4;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const $=id=>document.getElementById(id);
+const W={};
+document.querySelectorAll('[data-t]').forEach(el=>{
+  let em=false;
+  el.innerHTML=el.dataset.t.split('|').map(line=>line.split(' ').map(w=>{
+    let open=w.startsWith('*'), close=w.endsWith('*'); w=w.replace(/\*/g,''); if(open)em=true;
+    const s=`<span class="w"${em?' style="color:var(--agua)"':''}>${w}</span>`; if(close)em=false; return s;
+  }).join(' ')).join('<br>');
+  W[el.id]=[...el.querySelectorAll('.w')];
+});
+const words=(id,t,tin,tout)=>{ W[id].forEach((w,i)=>{
+  const p=out(P(t,tin+i*.07,tin+i*.07+.6)), q=io(P(t,tout+i*.035,tout+i*.035+.42));
+  w.style.opacity=p*(1-q); w.style.transform=`translateY(${(1-p)*70-q*50}px)`; w.style.filter=`blur(${(1-p)*12+q*10}px)`;
+});};
+const fade=(el,t,tin,tout,dy=40,d=.6)=>{const p=out(P(t,tin,tin+d)),q=io(P(t,tout,tout+.45));el.style.opacity=p*(1-q);el.style.transform=`translateY(${(1-p)*dy-q*dy*.7}px)`;el.style.filter=`blur(${(1-p)*8+q*8}px)`;};
+const draw=(el,p)=>el.setAttribute('stroke-dasharray',`${p} 1`);
+const vis=(el,o)=>el.style.opacity=o;
+// escenas: [entra, sale]
+const S1=[3.3,6.5], S2=[6.75,9.9], S3=[10.15,13.3], S5=[13.55,16.5];
+
+window.renderAt=async function(t){
+  const lx=60+12*Math.sin(t*.35)+(t>16.4?(-10)*io(P(t,16.4,17.8)):0), ly=24+6*Math.cos(t*.3)+(t>16.4?6*io(P(t,16.4,17.8)):0);
+  $('bg').style.background=`radial-gradient(64% 42% at ${lx}% ${ly}%,rgba(19,133,127,.48),rgba(19,133,127,.16) 46%,rgba(19,133,127,0) 76%),radial-gradient(75% 52% at ${14-4*Math.sin(t*.2)}% 104%,rgba(13,52,92,.95),rgba(13,52,92,.35) 50%,rgba(13,52,92,0) 78%),linear-gradient(180deg,#05202B,#04141C 58%,#030F15)`;
+  $('grid').style.transform=`translate(${-t*9}px,${-t*14}px)`;
+  $('gridmask').style.webkitMaskImage=`radial-gradient(78% 60% at ${lx}% ${ly}%,#000 0%,rgba(0,0,0,.4) 55%,transparent 88%)`;
+  $('gridmask').style.opacity=out(P(t,0,1.2));
+
+  // 1 · gancho (0–3.2)
+  words('t1',t,.15,2.95); fade($('l1'),t,.95,2.9);
+  // 2–4 · señales
+  fade($('s1'),t,S1[0],S1[1],30); words('t2',t,S1[0]+.1,S1[1]);
+  fade($('s2'),t,S2[0],S2[1],30); words('t3',t,S2[0]+.1,S2[1]);
+  fade($('s3'),t,S3[0],S3[1],30); words('t4',t,S3[0]+.1,S3[1]);
+  // 5 · solución
+  words('t5',t,S5[0],S5[1]); fade($('l5'),t,S5[0]+.55,S5[1]-.05);
+
+  // la grasera: se dibuja en el gancho y queda hasta la solución; sale en 16.5
+  const il=$('ill'), ilIn=out(P(t,.4,1.3)), ilOut=io(P(t,16.45,17.05));
+  // en las señales baja un poco para dejar lugar a los titulares de 2 líneas, y se acerca apenas
+  const dn=io(P(t,3.0,3.7))*(1-io(P(t,13.2,13.9)));
+  il.style.opacity=ilIn*(1-ilOut); il.style.transform=`translate(${-ilOut*160}px,${(1-ilIn)*60}px) scale(${1+.02*Math.sin(t*.6)+.03*dn})`; il.style.filter=`blur(${ilOut*10}px)`;
+  draw($('gnd'),io(P(t,.45,1.5)));
+  draw($('box'),io(P(t,.6,1.8))); draw($('baf'),io(P(t,1.3,1.9)));
+  ['inT','inB'].forEach((id,i)=>draw($(id),io(P(t,.9+i*.1,1.7+i*.1))));
+  ['outT','outB'].forEach((id,i)=>draw($(id),io(P(t,1.1+i*.1,1.9+i*.1))));
+  const lid=$('lid'); lid.style.transformBox='fill-box'; lid.style.transformOrigin='center'; const lp=P(t,1.2,1.8);
+  lid.style.opacity=C(lp*3); lid.style.transform=`translateY(${(1-outB(lp))*-30}px)`;
+  const wIn=io(P(t,1.4,2.2)); const wa=$('wat'); wa.style.transformBox='fill-box'; wa.style.transformOrigin='bottom'; wa.style.transform=`scaleY(${wIn})`; vis(wa,wIn);
+  draw($('wsurf'),io(P(t,1.9,2.5)));
+
+  // limpieza (14.0–15.2): se va la grasa, el olor y el reflujo; el agua corre y aparece el tilde
+  const clean=io(P(t,14.0,15.0));
+  // grasa: aparece en el gancho y se engrosa en la señal 2 (de 30 a 76 px)
+  const g=$('gr'), gIn=out(P(t,2.0,2.6)), thick=30+46*io(P(t,S2[0]+.3,S2[0]+2.2));
+  g.setAttribute('y',370-thick); g.setAttribute('height',thick); vis(g,gIn*(1-clean));
+  g.style.transformBox='fill-box'; g.style.transformOrigin='center'; g.style.transform=`scaleX(${1-.04*clean})`;
+  const gl=out(P(t,2.3,2.8))*(1-io(P(t,13.6,14.1))); vis($('glab'),gl); $('glab').style.transform=`translateY(${(thick-30)*-.6}px)`;
+
+  // señal 1: olor que sube de la tapa
+  const od=[...$('odor').children], odOn=P(t,S1[0]+.4,S1[0]+1.4), odOff=io(P(t,S1[1]-.2,S1[1]+.4))+(1-io(P(t,S1[1]-.2,S1[1]+.4)))*clean;
+  od.forEach((p,i)=>{const k=io(C(odOn*1.4-i*.2)); draw(p,k); p.style.transform=`translateY(${-((t*28+i*14)%40)}px)`; p.style.opacity=k*(1-C(odOff));});
+
+  // señal 2: gotas que avanzan lento por la entrada
+  const dOn=out(P(t,S2[0]+.5,S2[0]+.9))*(1-io(P(t,S2[1]-.1,S2[1]+.3)));
+  [...$('drops').children].forEach((c,i)=>{const x=((t-S2[0])*38+i*80)%240; c.setAttribute('cx',24+x); c.style.opacity=dOn*C(Math.min(x/30,(240-x)/30));});
+
+  // señal 3: el agua vuelve por la entrada y gorgotea
+  const bk=$('back'), bOn=io(P(t,S3[0]+.6,S3[0]+2.0)), bOff=clean;
+  bk.style.transformBox='fill-box'; bk.style.transformOrigin='right'; bk.style.transform=`scaleX(${bOn})`; vis(bk,bOn>0?1-bOff:0);
+  vis($('blab'),out(P(t,S3[0]+1.2,S3[0]+1.7))*(1-io(P(t,S3[1]-.1,S3[1]+.4))));
+  $('barr').style.transform=`translateX(${-6*Math.sin(t*6)}px)`;
+  const bOnB=out(P(t,S3[0]+.4,S3[0]+.9))*(1-io(P(t,S3[1]-.2,S3[1]+.3)));
+  [...$('bubs').children].forEach((c,i)=>{const ph=((t*.9+i*.27)%1); c.setAttribute('cx',[320,400,480,560][i]+8*Math.sin(t*3+i)); c.setAttribute('cy',480-ph*(110+thick));
+    c.style.opacity=bOnB*Math.sin(Math.PI*ph);});
+
+  // solución: el agua corre hacia la salida y aparece el tilde
+  const fl=$('flow'); const fOn=P(t,14.4,15.0); fl.style.strokeDashoffset=-t*90; fl.style.clipPath=`inset(0 ${100*(1-io(fOn))}% 0 0)`; vis(fl,fOn>0?.9:0);
+  const ok=$('ok'); ok.style.transformBox='fill-box'; ok.style.transformOrigin='center'; const kp=P(t,14.9,15.5);
+  ok.style.opacity=C(kp*3); ok.style.transform=`scale(${.4+.6*outB(kp)})`; draw($('okp'),io(P(t,15.15,15.6)));
+
+  // 6 · cierre (16.6–21.2)
+  const sp=[...$('sym').querySelectorAll('path')];
+  sp.forEach((p,i)=>{const a=16.6+i*.12,k=out(P(t,a,a+.75));p.style.opacity=k;p.style.transform=`translate(${(1-k)*[-60,40,0,-40,80,0][i]}px,${(1-k)*[60,40,-30,30,-50,-70][i]}px)`;});
+  const push=1+.035*io(P(t,16.6,T_END));
+  $('sym').style.transform=`scale(${push})`; $('sym').style.filter=`drop-shadow(0 30px 60px rgba(0,0,0,.45)) drop-shadow(0 0 ${40*out(P(t,17.4,18.4))}px rgba(95,208,193,.35))`;
+  fade($('nm'),t,17.5,99,40,.7); fade($('zn'),t,17.9,99,30); fade($('cta'),t,18.3,99,40,.7); fade($('pr'),t,18.7,99,20);
+  $('cam').style.transform=`translateY(${150-20*io(P(t,0,T_END))}px)`;
+  $('cta').firstElementChild.style.transform=`scale(${1+.015*Math.sin((t-18.3)*3)*P(t,19,19.4)})`;
+};
+
+fetch('simbolo-limpio.json').then(r=>r.json()).then(async j=>{
+  const parts=j.d.split(/(?<=Z)\s*/).filter(Boolean);
+  $('sym').innerHTML=`<defs><linearGradient id="sg" gradientUnits="userSpaceOnUse" x1="80" y1="846" x2="940" y2="70"><stop offset="0" stop-color="#3E8FE0"/><stop offset=".48" stop-color="#2FB3A5"/><stop offset="1" stop-color="#8FE8DB"/></linearGradient></defs>`+parts.map(d=>`<path fill="url(#sg)" d="${d}"/>`).join('');
+  await document.fonts.ready;
+  await window.renderAt(+(Q.get('t')||0));
+  window.__ready=true;
+}).catch(e=>window.__error=String(e));
+</script></body></html>

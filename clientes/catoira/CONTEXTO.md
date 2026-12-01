@@ -67,3 +67,14 @@ Primer cliente de Aicia cerrado por Workana. Objetivo: entregar impecable y cons
 - `python3 clientes/catoira/armar-whatsapp.py` → `entrega/WhatsApp Fernando.zip` (guía + "1. Catálogo" 01–10 + "2. Perfil" con la foto de fondo liso y la portada).
 - Fernando lo hace desde el celular: la guía ya no habla de carpetas. Se le manda el PDF como documento y las 12 fotos como fotos normales (van directo a la galería, de donde las toma el catálogo); cada foto tiene el nombre del servicio escrito, y en la guía cada servicio dice "La foto que dice <nombre>".
 - Para el celular, lo que se manda es: el PDF de la guía + `entrega/Fotos WhatsApp Fernando.zip` (12 JPG sueltos numerados, ~2 MB), los dos como Documento para que no pierdan calidad. La portada de la guía explica cómo pasar las fotos a la galería (Android: Extraer; iPhone: Archivos → Guardar imágenes).
+
+## Plan de reels: Arranque (1/12)
+- Fernando eligió **Arranque: 4 reels por mes, UYU 3.600**. Primer mes: diciembre 2026. Estilo: el del reel de presentación (a Guille le gustó).
+- **Calendario + guiones** para aprobar: `calendario/calendario-diciembre.html` → `node clientes/catoira/calendario/render-calendario.mjs` → `calendario/calendario-diciembre-catoira.pdf` (3 págs A4, QA de desborde). Salen los viernes; el último, el martes 22 (Navidad).
+  1. Vie 4/12 · Consejo · "3 señales de que tu grasera necesita limpieza" (olor, desagota lento, gorgotea o vuelve). **Hecho**: `reel/r01-grasera.html`.
+  2. Vie 11/12 · Trabajo real · la cámara, del pozo al trabajo terminado. **Falta**: foto del trabajo terminado y tapado + audio de Fernando con qué había que hacer y cómo lo resolvió (el guion tiene huecos marcados).
+  3. Vie 18/12 · Consejo · antes del verano, revisá el tanque de agua (olor, color, restos, tapa).
+  4. Mar 22/12 · Servicio · "Antes de gastar, un diagnóstico" (textos del catálogo de la visita diagnóstica).
+  - Los consejos son conocimiento general del rubro: Fernando los valida (el PDF le pide que corrija lo que no sea así).
+- **Reels del plan**: van en `reel/` con el mismo motor (`render-timeline.mjs`), fuentes y símbolo. Final: `node render-timeline.mjs rNN-*.html --fresh --fps 60 --sub 4 --poster <s> --crf 14`. Los titulares dicen lo mismo que la voz (sirven de subtítulos). Cierre igual al de presentación, con una línea del servicio del reel.
+- **Sonido**: `python3 clientes/catoira/reel/sfx.py r01-grasera` → `reel/r01-grasera-con-efectos.mp4` (efectos de earshot bajos, sin red). La voz (guion del PDF) y la música las suma Guille (CapCut / música de Instagram). No hay TTS en el entorno.
