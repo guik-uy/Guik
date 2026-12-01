@@ -4,7 +4,7 @@
    Corta la voz en frases por sus pausas (tiene que dar una frase por escena, ANCLAS), ubica cada frase cuando entra
    su escena y, si la frase anterior todavía habla, corre la escena. Escribe SYNC en el HTML (tiempo real ↔ diseño)
    y guarda la voz ya ubicada en .video-out/<reel>-voz.wav. Después: render final con render-timeline.mjs.
-2) Mezclar (con el MP4 ya renderizado):  python3 clientes/catoira/reel/sonido.py r01-grasera mezcla musica.mp3
+2) Mezclar (con el MP4 ya renderizado):  python3 clientes/catoira/reel/sonido.py r01-grasera mezcla musica.mp3  (o '-' sin música)
    Voz adelante, música abajo que baja sola cuando habla la voz (sidechain), efectos de earshot y -14 LUFS (Instagram).
    Sale <reel>-final.mp4 (el video no se re-codifica).
 """
@@ -17,7 +17,7 @@ SR = 48000
 ANCLAS = {
     'r01-grasera': {'escenas': [0.15, 3.3, 6.75, 10.15, 13.55, 17.5], 'salidas': [2.95, 6.45, 9.85, 13.25, 16.45, None], 'fin': 21.2,
                     'frases': ['¿Tu grasera necesita limpieza? Fijate en estas tres señales.', 'Una: olor feo…', 'Dos: la pileta…',
-                               'Tres: gorgotea…', 'No esperes al tapón…', 'Escribinos al 098 965 054.']},
+                               'Tres: gorgotea…', 'No esperes a que se tape…', 'Escribinos al 098 965 054.']},
 }
 # efectos (tiempo de diseño): banco earshot -> (id, opciones, segundos hasta el golpe)
 BANCO = {
@@ -128,7 +128,8 @@ def mezcla(reel, musica):
     for k in {c[0] for c in cues}:
         sid, opts, _ = BANCO[k]; wav[k] = os.path.join(tmp, k + '.wav')
         sh('earshot', 'sfx', 'render', sid, '-o', wav[k], '--sr', str(SR), *opts)
-    ins = ['-i', voz, '-i', musica]; fil = []
+    con_musica = musica != '-'  # '-' = sin música (pedido de Guille para el reel 01)
+    ins = ['-i', voz] + (['-i', musica] if con_musica else ['-f', 'lavfi', '-t', '1', '-i', 'anullsrc=r=48000:cl=stereo']); fil = []
     for i, (k, t, db) in enumerate(cues):
         ins += ['-i', wav[k]]; ms = max(0, round((warp_inv(syn, t) - BANCO[k][2]) * 1000))
         fil.append(f'[{i + 2}:a]aformat=sample_rates={SR}:channel_layouts=stereo,volume={db}dB,adelay={ms}|{ms}[s{i}]')
@@ -136,7 +137,7 @@ def mezcla(reel, musica):
     fil.append(f'[0:a]aformat=sample_rates={SR}:channel_layouts=stereo,asplit=2[voz][key]')
     # música: a la medida del video, con entrada y salida suaves, y que se corra cuando habla la voz
     fil.append(f'[1:a]aformat=sample_rates={SR}:channel_layouts=stereo,atrim=0:{D:.3f},asetpts=PTS-STARTPTS,apad,atrim=0:{D:.3f},'
-               f'afade=t=in:d=0.4,afade=t=out:st={D - 1.6:.3f}:d=1.6,volume=-15dB[mus0]')
+               f'afade=t=in:d=0.4,afade=t=out:st={D - 1.6:.3f}:d=1.6,volume={-15 if con_musica else -90}dB[mus0]')
     fil.append('[mus0][key]sidechaincompress=threshold=0.03:ratio=6:attack=30:release=450[mus]')
     fil.append('[voz][mus][sfx]amix=inputs=3:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=9,'
                f'aresample={SR},atrim=0:{D:.3f}[out]')
