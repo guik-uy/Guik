@@ -15,7 +15,7 @@ OUT = os.path.join(HERE, '.video-out')
 SR = 48000
 # por reel: segundo de diseño en que entra cada escena que tiene una frase de voz, y duración de diseño
 ANCLAS = {
-    'r01-grasera': {'escenas': [0.15, 3.3, 6.75, 10.15, 13.55, 18.3], 'fin': 21.2,
+    'r01-grasera': {'escenas': [0.15, 3.3, 6.75, 10.15, 13.55, 17.5], 'salidas': [2.95, 6.45, 9.85, 13.25, 16.45, None], 'fin': 21.2,
                     'frases': ['¿Tu grasera necesita limpieza? Fijate en estas tres señales.', 'Una: olor feo…', 'Dos: la pileta…',
                                'Tres: gorgotea…', 'No esperes al tapón…', 'Escribinos al 098 965 054.']},
 }
@@ -37,8 +37,11 @@ CUES = {
 def sh(*a, **k): return subprocess.run(a, check=True, capture_output=True, text=True, **k)
 def dur(f): return float(sh('ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f).stdout)
 
-def frases(voz, n):
-    """Tramos con voz (inicio, fin), unidos hasta quedar n: se cortan solo las n-1 pausas más largas."""
+def frases(voz, anclas):
+    """Tramos con voz (inicio, fin), uno por escena. Entre todas las pausas elige las n-1 que mejor caen donde empieza
+    cada escena (el guion se escribe a la medida del video), prefiriendo las más largas: así una pausa dentro de una
+    frase ("Una: …") no la parte."""
+    n = len(anclas)
     log = subprocess.run(['ffmpeg', '-hide_banner', '-i', voz, '-af', 'silencedetect=noise=-38dB:d=0.12', '-f', 'null', '-'],
                          capture_output=True, text=True).stderr
     st = [float(x) for x in re.findall(r'silence_start: ([\d.]+)', log)]
@@ -47,7 +50,18 @@ def frases(voz, n):
     pausas = [(s, e) for s, e in zip(st, en) if s > 0.05 and e < D - 0.05]
     if len(pausas) < n - 1:
         sys.exit(f'la voz tiene {len(pausas)} pausas y hacen falta {n - 1}: revisá el texto o bajá el umbral')
-    cortes = sorted(sorted(pausas, key=lambda p: p[1] - p[0], reverse=True)[:n - 1])
+    # programación dinámica: pausas en orden, la k-ésima elegida abre la frase k+1 (ancla anclas[k+1])
+    P, K, INF = len(pausas), n - 1, float('inf')
+    costo = lambda j, k: abs(pausas[j][1] - anclas[k + 1]) - 0.8 * (pausas[j][1] - pausas[j][0])
+    best = [[INF] * P for _ in range(K)]; prev = [[-1] * P for _ in range(K)]
+    for j in range(P): best[0][j] = costo(j, 0)
+    for k in range(1, K):
+        for j in range(k, P):
+            i = min(range(k - 1, j), key=lambda i: best[k - 1][i])
+            best[k][j] = best[k - 1][i] + costo(j, k); prev[k][j] = i
+    j = min(range(K - 1, P), key=lambda j: best[K - 1][j]); idx = []
+    for k in range(K - 1, -1, -1): idx.append(j); j = prev[k][j]
+    cortes = [pausas[j] for j in reversed(idx)]
     ini = en[0] if st and st[0] <= 0.05 else 0.0
     cola = [s for s, e in zip(st, en + [D] * (len(st) - len(en))) if e >= D - 0.05 and s > 0.05]
     fin = cola[0] if cola else D  # silencio al final
@@ -69,15 +83,25 @@ def warp_inv(sync, d):  # diseño -> real
 
 def sync(reel, voz):
     A = ANCLAS[reel]; esc = A['escenas']
-    tr = frases(voz, len(esc))
-    LEAD, GAP = 0.12, 0.3  # la escena entra un poquito antes que la frase; aire mínimo entre frases
-    pares, ubic, prev = [[0, 0]], [], None
+    tr = frases(voz, esc)
+    sal = A.get('salidas') or [None] * len(esc)
+    LEAD, HOLD = 0.12, 0.2  # la escena entra un poquito antes que la frase y su texto se queda un poco después
+    pares, ubic, prev, prev_sal, prev_r = [[0, 0]], [], None, None, None
     for k, ((a, b), d) in enumerate(zip(tr, esc)):
-        t = d + LEAD if prev is None else max(d + LEAD, prev + GAP)
+        if prev is None: t = d + LEAD
+        else:  # la transición entre escenas dura lo mismo que en el diseño
+            t = max(d + LEAD, prev_r + (d - prev_sal) + LEAD if prev_sal is not None else prev + 0.3)
         if k: pares.append([round(t - LEAD, 3), d])
-        ubic.append((a, b, t)); prev = t + (b - a)
-    fin = round(max(pares[-1][0] + (A['fin'] - esc[-1]), prev + 1.8), 3)
+        prev = t + (b - a)
+        if sal[k] is not None:  # el texto de la escena no se va mientras la voz lo dice (y corre a lo sumo 25 % más rápido)
+            r = round(max(prev + HOLD, t - LEAD + (sal[k] - d) / 1.25), 3)
+            pares.append([r, sal[k]]); prev_r = r
+        prev_sal = sal[k]
+        ubic.append((a, b, t))
+    fin = round(max(pares[-1][0] + (A['fin'] - pares[-1][1]), prev + 1.8), 3)
     pares.append([fin, A['fin']])
+    for i in range(1, len(pares)):
+        assert pares[i][0] > pares[i - 1][0] and pares[i][1] > pares[i - 1][1], pares
     html = os.path.join(HERE, reel + '.html'); s = open(html).read()
     s, n = re.subn(r'const SYNC=\[\[.*?\]\];', 'const SYNC=' + json.dumps(pares, separators=(',', ':')) + ';', s)
     assert n == 1; open(html, 'w').write(s)

@@ -91,7 +91,7 @@ const Q=new URLSearchParams(location.search);
 const T_END=21.2; // duración "de diseño": todos los tiempos de abajo están en esta escala
 // SINCRONÍA CON LA VOZ: pares [segundo real del video, segundo de diseño]. Entre pares el tiempo se estira lineal,
 // así cada escena entra justo cuando la voz la nombra. La genera sync-voz.py desde las pausas de la voz; sin voz, identidad.
-const SYNC=[[0,0],[T_END,T_END]];
+const SYNC=[[0,0],[4.304,2.95],[4.654,3.3],[7.712,6.45],[8.012,6.75],[10.797,9.85],[11.097,10.15],[14.353,13.25],[14.653,13.55],[19.999,16.45],[21.049,17.5],[27.205,21.2]];
 const lerpPairs=(x,i,o)=>{for(let k=1;k<SYNC.length;k++){if(x<=SYNC[k][i]||k==SYNC.length-1){const A=SYNC[k-1],B=SYNC[k];return A[o]+(x-A[i])*(B[o]-A[o])/(B[i]-A[i]);}}};
 const warp=r=>lerpPairs(r,0,1), unwarp=d=>lerpPairs(d,1,0);
 window.DUR=SYNC[SYNC.length-1][0];
