@@ -1,0 +1,128 @@
+"""Voz + música + efectos para los reels de Catoira, con la imagen sincronizada a la voz.
+
+1) Sincronizar (antes de renderizar):  python3 clientes/catoira/reel/sonido.py r01-grasera sync voz.mp3
+   Corta la voz en frases por sus pausas (tiene que dar una frase por escena, ANCLAS), ubica cada frase cuando entra
+   su escena y, si la frase anterior todavía habla, corre la escena. Escribe SYNC en el HTML (tiempo real ↔ diseño)
+   y guarda la voz ya ubicada en .video-out/<reel>-voz.wav. Después: render final con render-timeline.mjs.
+2) Mezclar (con el MP4 ya renderizado):  python3 clientes/catoira/reel/sonido.py r01-grasera mezcla musica.mp3
+   Voz adelante, música abajo que baja sola cuando habla la voz (sidechain), efectos de earshot y -14 LUFS (Instagram).
+   Sale <reel>-final.mp4 (el video no se re-codifica).
+"""
+import os, re, sys, json, subprocess, tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, '.video-out')
+SR = 48000
+# por reel: segundo de diseño en que entra cada escena que tiene una frase de voz, y duración de diseño
+ANCLAS = {
+    'r01-grasera': {'escenas': [0.15, 3.3, 6.75, 10.15, 13.55, 18.3], 'fin': 21.2,
+                    'frases': ['¿Tu grasera necesita limpieza? Fijate en estas tres señales.', 'Una: olor feo…', 'Dos: la pileta…',
+                               'Tres: gorgotea…', 'No esperes al tapón…', 'Escribinos al 098 965 054.']},
+}
+# efectos (tiempo de diseño): banco earshot -> (id, opciones, segundos hasta el golpe)
+BANCO = {
+    'hit': ('cut_hit/air', [], 0.04), 'wh': ('swipe/velvet', ['--apex', '0.3'], 0.3),
+    'pop': ('ui_pop/soft', [], 0.04), 'drip': ('drip/plink', [], 0.03), 'bub': ('drip/bubble', [], 0.02),
+    'ok': ('notify/mid_tine', [], 0.04), 'big': ('whoosh_big/swell', ['--apex', '0.6'], 0.6), 'cta': ('notify/m1', [], 0.0),
+}
+CUES = {
+    'r01-grasera': [('hit', .15, -14),
+        *[('wh', t, -12) for t in (3.15, 6.6, 10.0, 13.4)],
+        *[('pop', t, -15) for t in (3.35, 6.8, 10.2)],
+        *[('drip', t, -18) for t in (7.6, 8.5, 9.4)],
+        *[('bub', t, -18) for t in (11.0, 11.6, 12.3)],
+        ('ok', 15.0, -12), ('big', 17.2, -11), ('cta', 18.35, -15)],
+}
+
+def sh(*a, **k): return subprocess.run(a, check=True, capture_output=True, text=True, **k)
+def dur(f): return float(sh('ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f).stdout)
+
+def frases(voz, n):
+    """Tramos con voz (inicio, fin), unidos hasta quedar n: se cortan solo las n-1 pausas más largas."""
+    log = subprocess.run(['ffmpeg', '-hide_banner', '-i', voz, '-af', 'silencedetect=noise=-38dB:d=0.12', '-f', 'null', '-'],
+                         capture_output=True, text=True).stderr
+    st = [float(x) for x in re.findall(r'silence_start: ([\d.]+)', log)]
+    en = [float(x) for x in re.findall(r'silence_end: ([\d.]+)', log)]
+    D = dur(voz)
+    pausas = [(s, e) for s, e in zip(st, en) if s > 0.05 and e < D - 0.05]
+    if len(pausas) < n - 1:
+        sys.exit(f'la voz tiene {len(pausas)} pausas y hacen falta {n - 1}: revisá el texto o bajá el umbral')
+    cortes = sorted(sorted(pausas, key=lambda p: p[1] - p[0], reverse=True)[:n - 1])
+    ini = en[0] if st and st[0] <= 0.05 else 0.0
+    cola = [s for s, e in zip(st, en + [D] * (len(st) - len(en))) if e >= D - 0.05 and s > 0.05]
+    fin = cola[0] if cola else D  # silencio al final
+    tramos, a = [], ini
+    for s, e in cortes:
+        tramos.append((a, s)); a = e
+    tramos.append((a, fin))
+    return [(round(a, 3), round(b, 3)) for a, b in tramos]
+
+def leer_sync(html):
+    m = re.search(r'const SYNC=(\[\[.*?\]\]);', open(html).read())
+    return json.loads(m.group(1).replace('T_END', '0')) if m else None
+
+def warp_inv(sync, d):  # diseño -> real
+    for k in range(1, len(sync)):
+        if d <= sync[k][1] or k == len(sync) - 1:
+            (a0, d0), (a1, d1) = sync[k - 1], sync[k]
+            return a0 + (d - d0) * (a1 - a0) / (d1 - d0)
+
+def sync(reel, voz):
+    A = ANCLAS[reel]; esc = A['escenas']
+    tr = frases(voz, len(esc))
+    LEAD, GAP = 0.12, 0.3  # la escena entra un poquito antes que la frase; aire mínimo entre frases
+    pares, ubic, prev = [[0, 0]], [], None
+    for k, ((a, b), d) in enumerate(zip(tr, esc)):
+        t = d + LEAD if prev is None else max(d + LEAD, prev + GAP)
+        if k: pares.append([round(t - LEAD, 3), d])
+        ubic.append((a, b, t)); prev = t + (b - a)
+    fin = round(max(pares[-1][0] + (A['fin'] - esc[-1]), prev + 1.8), 3)
+    pares.append([fin, A['fin']])
+    html = os.path.join(HERE, reel + '.html'); s = open(html).read()
+    s, n = re.subn(r'const SYNC=\[\[.*?\]\];', 'const SYNC=' + json.dumps(pares, separators=(',', ':')) + ';', s)
+    assert n == 1; open(html, 'w').write(s)
+    # voz ubicada: cada frase en su lugar, con fundidos cortos para que no haga clic
+    os.makedirs(OUT, exist_ok=True)
+    fil = []
+    for i, (a, b, t) in enumerate(ubic):
+        ms = round(t * 1000)
+        fil.append(f'[0:a]atrim={max(0, a - 0.04):.3f}:{b + 0.08:.3f},asetpts=PTS-STARTPTS,aformat=sample_rates={SR}:channel_layouts=stereo,'
+                   f'afade=t=in:d=0.02,areverse,afade=t=in:d=0.06,areverse,adelay={ms}|{ms}[v{i}]')
+    fil.append(''.join(f'[v{i}]' for i in range(len(ubic))) + f'amix=inputs={len(ubic)}:normalize=0,apad,atrim=0:{fin:.3f}[o]')
+    sh('ffmpeg', '-y', '-v', 'error', '-i', voz, '-filter_complex', ';'.join(fil), '-map', '[o]', '-c:a', 'pcm_s24le',
+       os.path.join(OUT, reel + '-voz.wav'))
+    for (a, b, t), f in zip(ubic, A['frases']):
+        print(f'{t:6.2f}s  ({b - a:4.2f}s)  {f}')
+    print('SYNC', pares, '→ duración', fin, 's')
+
+def mezcla(reel, musica):
+    video = os.path.join(HERE, reel + '.mp4'); D = dur(video)
+    syn = leer_sync(os.path.join(HERE, reel + '.html'))
+    voz = os.path.join(OUT, reel + '-voz.wav')
+    tmp = tempfile.mkdtemp(); wav = {}
+    cues = CUES[reel]
+    for k in {c[0] for c in cues}:
+        sid, opts, _ = BANCO[k]; wav[k] = os.path.join(tmp, k + '.wav')
+        sh('earshot', 'sfx', 'render', sid, '-o', wav[k], '--sr', str(SR), *opts)
+    ins = ['-i', voz, '-i', musica]; fil = []
+    for i, (k, t, db) in enumerate(cues):
+        ins += ['-i', wav[k]]; ms = max(0, round((warp_inv(syn, t) - BANCO[k][2]) * 1000))
+        fil.append(f'[{i + 2}:a]aformat=sample_rates={SR}:channel_layouts=stereo,volume={db}dB,adelay={ms}|{ms}[s{i}]')
+    fil.append(''.join(f'[s{i}]' for i in range(len(cues))) + f'amix=inputs={len(cues)}:normalize=0[sfx]')
+    fil.append(f'[0:a]aformat=sample_rates={SR}:channel_layouts=stereo,asplit=2[voz][key]')
+    # música: a la medida del video, con entrada y salida suaves, y que se corra cuando habla la voz
+    fil.append(f'[1:a]aformat=sample_rates={SR}:channel_layouts=stereo,atrim=0:{D:.3f},asetpts=PTS-STARTPTS,apad,atrim=0:{D:.3f},'
+               f'afade=t=in:d=0.4,afade=t=out:st={D - 1.6:.3f}:d=1.6,volume=-15dB[mus0]')
+    fil.append('[mus0][key]sidechaincompress=threshold=0.03:ratio=6:attack=30:release=450[mus]')
+    fil.append('[voz][mus][sfx]amix=inputs=3:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=9,'
+               f'aresample={SR},atrim=0:{D:.3f}[out]')
+    mix = os.path.join(OUT, reel + '-mezcla.wav')
+    sh('ffmpeg', '-y', '-v', 'error', *ins, '-filter_complex', ';'.join(fil), '-map', '[out]', '-c:a', 'pcm_s24le', mix)
+    final = os.path.join(HERE, reel + '-final.mp4')
+    sh('ffmpeg', '-y', '-v', 'error', '-i', video, '-i', mix, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac',
+       '-b:a', '256k', '-shortest', '-movflags', '+faststart', final)
+    print('ok', final, os.path.getsize(final) // 1024 // 1024, 'MB')
+
+if __name__ == '__main__':
+    reel, modo, arch = sys.argv[1:4]
+    {'sync': sync, 'mezcla': mezcla}[modo](reel, arch)

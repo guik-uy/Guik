@@ -88,9 +88,15 @@ html,body{background:#04141C}
 </div>
 <script>
 const Q=new URLSearchParams(location.search);
-const T_END=21.2; window.DUR=T_END;
-// desenfoque de movimiento real en los cambios de escena
-window.MBLUR=[[3.0,3.6],[6.45,7.05],[9.85,10.45],[13.25,13.85],[16.5,17.3]];
+const T_END=21.2; // duración "de diseño": todos los tiempos de abajo están en esta escala
+// SINCRONÍA CON LA VOZ: pares [segundo real del video, segundo de diseño]. Entre pares el tiempo se estira lineal,
+// así cada escena entra justo cuando la voz la nombra. La genera sync-voz.py desde las pausas de la voz; sin voz, identidad.
+const SYNC=[[0,0],[T_END,T_END]];
+const lerpPairs=(x,i,o)=>{for(let k=1;k<SYNC.length;k++){if(x<=SYNC[k][i]||k==SYNC.length-1){const A=SYNC[k-1],B=SYNC[k];return A[o]+(x-A[i])*(B[o]-A[o])/(B[i]-A[i]);}}};
+const warp=r=>lerpPairs(r,0,1), unwarp=d=>lerpPairs(d,1,0);
+window.DUR=SYNC[SYNC.length-1][0];
+// desenfoque de movimiento real en los cambios de escena (en tiempo de diseño, pasado a tiempo real)
+window.MBLUR=[[3.0,3.6],[6.45,7.05],[9.85,10.45],[13.25,13.85],[16.5,17.3]].map(([a,b])=>[unwarp(a),unwarp(b)]);
 const C=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), P=(t,a,b)=>C((t-a)/(b-a));
 const io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, out=x=>1-Math.pow(1-x,3), outB=x=>{const c=1.4;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
 const $=id=>document.getElementById(id);
@@ -113,7 +119,7 @@ const vis=(el,o)=>el.style.opacity=o;
 // escenas: [entra, sale]
 const S1=[3.3,6.5], S2=[6.75,9.9], S3=[10.15,13.3], S5=[13.55,16.5];
 
-window.renderAt=async function(t){
+window.renderAt=async function(rt){ const t=warp(rt);
   const lx=60+12*Math.sin(t*.35)+(t>16.4?(-10)*io(P(t,16.4,17.8)):0), ly=24+6*Math.cos(t*.3)+(t>16.4?6*io(P(t,16.4,17.8)):0);
   $('bg').style.background=`radial-gradient(64% 42% at ${lx}% ${ly}%,rgba(19,133,127,.48),rgba(19,133,127,.16) 46%,rgba(19,133,127,0) 76%),radial-gradient(75% 52% at ${14-4*Math.sin(t*.2)}% 104%,rgba(13,52,92,.95),rgba(13,52,92,.35) 50%,rgba(13,52,92,0) 78%),linear-gradient(180deg,#05202B,#04141C 58%,#030F15)`;
   $('grid').style.transform=`translate(${-t*9}px,${-t*14}px)`;
