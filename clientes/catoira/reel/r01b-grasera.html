@@ -1,0 +1,245 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Catoira · reel 01b · grasera (lógica que engancha)</title>
+<!-- Reel 01b: el reel 01 rehecho con la lógica de guias/reels-que-enganchan.md. TODO va atado a palabras de la voz
+     (audio/r01b-grasera-palabras.json, de palabras.py): cada escena, cada titular, cada efecto y los subtítulos.
+     Cortes con barrido (desenfoque lateral + whoosh), empuje de cámara siempre, acercón de golpe en la palabra clave,
+     subtítulos de 1–2 palabras. Este archivo es la plantilla: armar-r01b.py le inyecta la ilustración del reel 01 → r01b-grasera.html.
+     Final: node render-timeline.mjs r01b-grasera.html --fresh --fps 60 --sub 4 --poster 1.2 --crf 16 -->
+<style>
+@font-face{font-family:Montserrat;src:url(fonts/montserrat-latin-wght-normal.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-wght-normal.woff2) format('woff2');font-weight:100 900}
+:root{--agua:#5FD0C1;--hueso:#EEF3F1;--gris:#93A9B0;--suave:#C9D6D6}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#04141C}
+.story{position:relative;width:1080px;height:1920px;overflow:hidden;background:#04141C;color:var(--hueso);font-family:Inter,sans-serif}
+#bg{position:absolute;inset:0}
+#grid{position:absolute;inset:-240px;background-image:
+ linear-gradient(rgba(150,220,210,.11) 1px,transparent 1px),linear-gradient(90deg,rgba(150,220,210,.11) 1px,transparent 1px),
+ linear-gradient(rgba(150,220,210,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(150,220,210,.045) 1px,transparent 1px);
+ background-size:120px 120px,120px 120px,24px 24px,24px 24px}
+#gridmask{position:absolute;inset:0;overflow:hidden}
+.abs{position:absolute}
+.h{font-family:Montserrat;font-weight:800;letter-spacing:-.035em;line-height:1.02}
+.w{display:inline-block;will-change:transform,opacity,filter}
+.lede{font:400 40px/1.4 Inter;color:var(--suave)}
+.lede b{color:var(--hueso);font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:18px;background:linear-gradient(180deg,#77DCCD,#4FC2B3);color:#04141C;font:700 40px/1 Inter;padding:32px 50px;border-radius:999px;box-shadow:0 24px 60px -18px rgba(95,208,193,.6),inset 0 1px 0 rgba(255,255,255,.5)}
+.pill svg{width:44px;height:44px;stroke:#04141C;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lab{font:700 26px/1 Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--agua)}
+.sn{display:flex;align-items:center;gap:22px}
+.sn i{display:flex;gap:8px}
+.sn i s{display:block;width:44px;height:6px;border-radius:3px;background:rgba(95,208,193,.22)}
+.sn i s.on{background:var(--agua)}
+.ill text{font-family:Inter}
+</style>
+<style>
+.cap{position:absolute;left:0;right:0;top:1400px;text-align:center;font:900 84px/1 Montserrat;letter-spacing:-.01em;color:#fff;
+  -webkit-text-stroke:12px #04141C;paint-order:stroke fill;text-shadow:0 7px 0 rgba(0,0,0,.45);white-space:nowrap}
+.cap.on{color:var(--agua)}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><filter id="hb" x="-20%" y="-5%" width="140%" height="110%"><feGaussianBlur id="hbs" stdDeviation="0 0"/></filter></svg>
+<div class="story" data-file="r01b-grasera.png" data-video="r01b-grasera.mp4">
+  <div id="bg"></div>
+  <div id="gridmask"><div id="grid"></div></div>
+  <div id="whip" class="abs" style="inset:0"><div id="stage" class="abs" style="inset:0">
+    <div id="lab" class="abs lab sn" style="left:80px;top:330px"></div>
+    <div id="head" class="abs h" style="left:80px;top:390px;width:940px"></div>
+    <div id="cams" class="abs" style="inset:0">
+  <svg id="ill" class="abs ill" viewBox="0 0 920 640" style="left:80px;top:720px;width:920px" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <defs><clipPath id="basin"><path d="M92 150V228a20 20 0 0 0 20 20H248a20 20 0 0 0 20-20V150z"/></clipPath></defs>
+    <rect id="earth" x="0" y="330" width="920" height="310" fill="rgba(95,208,193,.045)"/>
+    <path id="gnd" pathLength="1" d="M0 330H920" stroke="#93A9B0" stroke-width="2.5" opacity=".7"/>
+    <text id="lCoc" x="34" y="306" font-weight="700" font-size="24" letter-spacing="3" fill="#93A9B0">COCINA</text>
+    <text id="lPat" x="780" y="312" font-weight="700" font-size="24" letter-spacing="3" fill="#93A9B0">PATIO</text>
+    <!-- mesada, pileta y canilla -->
+    <path id="cnt" pathLength="1" d="M20 150H330M20 150V330M330 150V330" stroke="#93A9B0" stroke-width="3"/>
+    <rect id="sinkW" x="90" y="250" width="180" height="0" fill="rgba(95,208,193,.38)" clip-path="url(#basin)"/>
+    <g id="sbub" fill="none" stroke="#C9F2EC" stroke-width="2.5"><circle r="8"/><circle r="6"/><circle r="10"/><circle r="7"/><circle r="5"/></g>
+    <path id="sink" pathLength="1" d="M90 150V228a22 22 0 0 0 22 22H248a22 22 0 0 0 22-22V150" stroke="#C9D6D6" stroke-width="4"/>
+    <path id="fau" pathLength="1" d="M250 150V92a32 32 0 0 0-32-32H196v22" stroke="#C9D6D6" stroke-width="4"/>
+    <!-- caño de la pileta a la grasera y caño de salida (huecos) -->
+    <path id="pipeO" pathLength="1" d="M180 250V420H421" stroke="#93A9B0" stroke-width="32" stroke-linecap="butt"/>
+    <path id="pipeI" pathLength="1" d="M180 246V420H421" stroke="#071C26" stroke-width="24" stroke-linecap="butt"/>
+    <path id="outO" pathLength="1" d="M699 470H960" stroke="#93A9B0" stroke-width="32" stroke-linecap="butt"/>
+    <path id="outI" pathLength="1" d="M699 470H960" stroke="#071C26" stroke-width="24" stroke-linecap="butt"/>
+    <path id="back" pathLength="1" d="M424 420H180V252" stroke="rgba(95,208,193,.75)" stroke-width="16"/>
+    <path id="flowP" d="M180 252V420H430" stroke="#5FD0C1" stroke-width="7" stroke-dasharray="10 26"/>
+    <path id="flowO" d="M690 470H960" stroke="#5FD0C1" stroke-width="7" stroke-dasharray="10 26"/>
+    <!-- grasera -->
+    <rect id="wat" x="422" y="470" width="276" height="134" fill="rgba(19,133,127,.3)"/>
+    <rect id="gr" x="422" y="448" width="230" height="22" fill="rgba(226,205,150,.42)" stroke="rgba(226,205,150,.8)" stroke-width="2"/>
+    <g stroke="#C9D6D6" stroke-width="4">
+      <path id="box" pathLength="1" d="M420 332V590a16 16 0 0 0 16 16H684a16 16 0 0 0 16-16V332"/>
+      <path id="baf" pathLength="1" d="M652 372V560"/>
+    </g>
+    <path id="boca1" d="M416 420H423" stroke="#071C26" stroke-width="24" stroke-linecap="butt"/>
+    <path id="boca2" d="M697 470H704" stroke="#071C26" stroke-width="24" stroke-linecap="butt"/>
+    <rect id="lid" x="404" y="318" width="312" height="16" rx="5" fill="#0B2733" stroke="#C9D6D6" stroke-width="4"/>
+    <!-- olor (señal 1) -->
+    <g id="odor"></g>
+    <text id="lOlor" x="690" y="200" font-weight="800" font-size="30" letter-spacing="3" fill="#E2CD96">OLOR</text>
+    <!-- etiquetas -->
+    <g id="lPil"><path d="M274 168l60-46h14" stroke="#C9D6D6" stroke-width="2.2"/><text x="356" y="130" font-weight="800" font-size="30" letter-spacing="3" fill="#EEF3F1">PILETA</text></g>
+    <g id="lGra"><text x="728" y="604" font-weight="800" font-size="30" letter-spacing="3" fill="#EEF3F1">GRASERA</text></g>
+    <g id="lGrs"><path id="lGrsL" d="M630 458l82-60h12" stroke="#E2CD96" stroke-width="2.2"/><text x="732" y="404" font-weight="800" font-size="30" letter-spacing="3" fill="#E2CD96">GRASA</text>
+      <text x="732" y="436" font-weight="500" font-size="22" fill="#C9D6D6">se junta acá</text></g>
+    <g id="lDes"><text x="734" y="536" font-weight="700" font-size="24" letter-spacing="2" fill="#5FD0C1">AL DESAGÜE</text><path id="desA" d="M734 552h120m-12-10 12 10-12 10" stroke="#5FD0C1" stroke-width="3"/></g>
+    <text id="lLen" x="22" y="122" font-weight="800" font-size="30" letter-spacing="3" fill="#5FD0C1">LENTO…</text>
+    <g id="lVue"><path d="M232 398V284m-12 14 12-14 12 14" stroke="#5FD0C1" stroke-width="3.5"/><text x="252" y="316" font-weight="800" font-size="28" letter-spacing="2" fill="#5FD0C1" transform="rotate(-90 252 316)"></text>
+      <text x="44" y="122" font-weight="800" font-size="30" letter-spacing="3" fill="#5FD0C1">VUELVE ↑</text></g>
+    <g id="ok"><circle cx="560" cy="540" r="44" fill="#0B2733" stroke="#5FD0C1" stroke-width="4"/><path id="okp" pathLength="1" d="M539 540l14 14 29-29" stroke="#5FD0C1" stroke-width="5.5"/></g>
+    <!-- se tapa: la pileta rebalsa y la entrada de la grasera queda bloqueada -->
+    <g id="rebal" fill="#5FD0C1"><circle cx="84" r="7"/><circle cx="80" r="6"/><circle cx="276" r="7"/><circle cx="281" r="6"/></g>
+    <g id="tapX"><circle cx="392" cy="420" r="34" fill="#2A1E12" stroke="#E2CD96" stroke-width="5"/><path d="M378 406l28 28m0-28-28 28" stroke="#E2CD96" stroke-width="6"/></g>
+  </svg>
+    <!-- cierre -->
+    <svg id="sym" class="abs" viewBox="20 -10 992 910" style="left:300px;top:420px;width:480px"></svg>
+    <div id="nm" class="abs" style="left:80px;right:80px;top:930px;text-align:center"><div class="h" style="font-size:62px">A. Servicios Integrales<br><span style="color:var(--agua)">Catoira</span></div></div>
+    <div id="zn" class="abs lab" style="left:0;right:0;top:1130px;text-align:center;color:var(--gris)">Montevideo · Ciudad de la Costa</div>
+    <div id="cta" class="abs" style="left:0;right:0;top:1210px;text-align:center"><span class="pill"><svg viewBox="0 0 24 24"><path d="M8 17.2H6.6A2.6 2.6 0 0 1 4 14.6V6.8a2.6 2.6 0 0 1 2.6-2.6h10.8A2.6 2.6 0 0 1 20 6.8v7.8a2.6 2.6 0 0 1-2.6 2.6H12.4L8 20.6z"/></svg>Escribinos · 098 965 054</span></div>
+  </div></div></div>
+  <div id="cap" class="cap"></div>
+</div>
+<script>
+const Q=new URLSearchParams(location.search);
+const C=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), P=(t,a,b)=>C((t-a)/(b-a));
+const io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, out=x=>1-Math.pow(1-x,3), inn=x=>x*x*x, outB=x=>{const c=1.4;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const $=id=>document.getElementById(id);
+const draw=(el,p)=>el.setAttribute('stroke-dasharray',`${p} 1`);
+const vis=(el,o)=>el.style.opacity=o;
+let W=[], DUR=22;
+// el segundo de una palabra del guion (tal cual, con su puntuación); vez = qué aparición
+const T=(p,vez=0)=>{const l=W.filter(w=>w.p===p); if(!l[vez]) throw new Error('no está la palabra '+p); return l[vez].ini-2/60;};
+let ES, HEADS, CORTES, GOLPES, TT;
+
+// titulares: cambian en una palabra; lab = señal N de 3
+const HEAD_DEF=[[null,'Tu grasera|te avisa antes|de *taparse.*',104],['Una:','Olor feo en la|*cocina o el patio.*',90,1],['Dos:','La pileta|*desagota lento.*',100,2],
+  ['Tres:','Gorgotea o el agua|*vuelve a subir.*',86,3],['¿Y','¿Y si no|hacés *nada?*',118],['Se','*Se tapa.*',150],['Y','Y ahí ya es|una *urgencia.*',104],['Una','Una limpieza|a tiempo|*lo evita.*',104]];
+const headHTML=s=>{let em=false;return s.split('|').map(l=>l.split(' ').map(w=>{const o=w.startsWith('*'),c=w.endsWith('*');w=w.replace(/\*/g,'');if(o)em=true;
+  const r=`<span class="w"${em?' style="color:var(--agua)"':''}>${w}</span>`;if(c)em=false;return r;}).join(' ')).join('<br>');};
+const labHTML=n=>n?`Señal ${n} de 3<i>${[1,2,3].map(k=>`<s${k<=n?' class="on"':''}></s>`).join('')}</i>`:'';
+
+// subtítulos de 1–2 palabras: las de 1–2 letras van con la siguiente
+const grupos=()=>{const g=[];for(let i=0;i<W.length;i++){const w=W[i],corta=w.p.replace(/[¿?¡!.,:;]/g,'').length<=2&&!/[.,?!:;]$/.test(w.p);
+  if(corta&&i+1<W.length){g.push({t:w.p+' '+W[i+1].p,ini:w.ini});i++;}else g.push({t:w.p,ini:w.ini});}return g;};
+let GR=[];
+
+// olor: las rayitas onduladas de siempre, pero cada una aparece suave en la fuente, sube despacio y se desvanece arriba.
+// Una por lugar, cada una con su ritmo, así siempre hay olor saliendo.
+const NS='http://www.w3.org/2000/svg', VOLUTAS=[];
+[[[118,158],150,'M0 0c-12-18 12-36 0-54s12-36 0-54',46],[[500,560,620],312,'M0 0c-14-20 14-40 0-60s14-40 0-60',62]].forEach(([xs,y,d,h],si)=>
+  xs.forEach((x,i)=>{const g=document.createElementNS(NS,'g');
+    g.innerHTML=`<path d="${d}" stroke="#E2CD96" stroke-width="4.5"/>`; $('odor').appendChild(g);
+    VOLUTAS.push({g,x,y,h,ph:(i*.34+si*.17)%1});}));
+
+window.renderAt=async function(t){
+  // ---- fondo vivo
+  const lx=60+12*Math.sin(t*.35), ly=24+6*Math.cos(t*.3);
+  $('bg').style.background=`radial-gradient(64% 42% at ${lx}% ${ly}%,rgba(19,133,127,.48),rgba(19,133,127,.16) 46%,rgba(19,133,127,0) 76%),radial-gradient(75% 52% at ${14-4*Math.sin(t*.2)}% 104%,rgba(13,52,92,.95),rgba(13,52,92,.35) 50%,rgba(13,52,92,0) 78%),linear-gradient(180deg,#05202B,#04141C 58%,#030F15)`;
+  $('grid').style.transform=`translate(${-t*9}px,${-t*14}px)`;
+  $('gridmask').style.webkitMaskImage=`radial-gradient(78% 60% at ${lx}% ${ly}%,#000 0%,rgba(0,0,0,.4) 55%,transparent 88%)`;
+
+  // ---- escena actual (por palabra) y barrido en cada corte: desenfoque lateral, el cambio pasa en el pico
+  let k=0; for(let i=0;i<CORTES.length;i++) if(t>=CORTES[i]) k=i;
+  let dx=0,bl=0; const B=.13;
+  CORTES.forEach((c,i)=>{ if(!i) return; const d=t-c;
+    if(d>-B&&d<0){const u=inn((d+B)/B); dx=-360*u; bl=70*u;} else if(d>=0&&d<B){const u=1-out(d/B); dx=360*u; bl=Math.max(bl,70*u);} });
+  $('whip').style.transform=`translateX(${dx}px)`; $('hbs').setAttribute('stdDeviation',`${bl.toFixed(1)} 0`); $('whip').style.filter=bl>.5?'url(#hb)':'none';
+
+  // ---- cámara: empuje continuo en cada escena + acercón de golpe en la palabra clave + sacudón en "tapa"
+  const c0=CORTES[k], c1=k+1<CORTES.length?CORTES[k+1]:DUR, lp=P(t,c0,c1);
+  let sc=1+.04*lp; GOLPES.forEach(g=>{ if(g>c0&&g<=t&&g<c1) sc*=1.06; });
+  const sh=t>=TT&&t<TT+.4?(1-(t-TT)/.4):0;
+  // el zoom va sobre la ilustración (y el cierre); el titular, que está pegado al margen, solo hace un golpe chico desde la izquierda
+  $('cams').style.transformOrigin='540px 1040px';
+  $('cams').style.transform=`scale(${sc})`;
+  $('head').style.transformOrigin='0 0'; $('head').style.transform=`scale(${1+(sc-1)*.35})`;
+  $('stage').style.transform=`translate(${sh*14*Math.sin(t*90)}px,${sh*10*Math.cos(t*77)}px)`;
+
+  // ---- titular y etiqueta de la escena (entran rápido, palabra por palabra)
+  let h=null; HEADS.forEach(x=>{ if(t>=x.t) h=x; });
+  const ce=t>=ES.cierre;
+  if(h && !ce){ if($('head').dataset.k!==h.s){ $('head').innerHTML=headHTML(h.s); $('head').style.fontSize=h.fs+'px'; $('head').dataset.k=h.s; $('lab').innerHTML=labHTML(h.lab); }
+    [...$('head').querySelectorAll('.w')].forEach((w,i)=>{const p=out(P(t,h.t+i*.035,h.t+i*.035+.22)); w.style.opacity=p; w.style.transform=`translateY(${(1-p)*28}px) scale(${.94+.06*p})`;});
+    vis($('lab'),h.lab?out(P(t,h.t,h.t+.2)):0); vis($('head'),1);
+  } else { vis($('head'),0); vis($('lab'),0); }
+
+  // ---- ilustración (hasta el cierre)
+  const TS1=ES.s1,TS2=ES.s2,TS3=ES.s3,TG=ES.giro,TSOL=ES.sol;
+  vis($('ill'),ce?0:1);
+  draw($('gnd'),io(P(t,.05,.7))); vis($('earth'),out(P(t,.2,.7)));
+  draw($('cnt'),io(P(t,.1,.55))); draw($('sink'),io(P(t,.15,.6))); draw($('fau'),io(P(t,.3,.7)));
+  const pp=io(P(t,.4,.95)); draw($('pipeO'),pp); draw($('pipeI'),pp);
+  draw($('box'),io(P(t,.6,1.1))); draw($('baf'),io(P(t,.9,1.2)));
+  const lid=$('lid'), lpp=P(t,.8,1.2); lid.style.transformBox='fill-box'; lid.style.transformOrigin='center'; lid.style.opacity=C(lpp*3); lid.style.transform=`translateY(${(1-outB(lpp))*-26}px)`;
+  const op=io(P(t,.95,1.35)); draw($('outO'),op); draw($('outI'),op);
+  vis($('boca1'),P(t,.9,1.0)*P(t,1.1,1.2)); vis($('boca2'),P(t,1.1,1.2)*P(t,1.35,1.45));
+  const wa=$('wat'), wIn=io(P(t,.95,1.5)); wa.style.transformBox='fill-box'; wa.style.transformOrigin='bottom'; wa.style.transform=`scaleY(${wIn})`; vis(wa,wIn);
+  const clean=io(P(t,TSOL+.05,TSOL+.7));
+  // grasa: fina → gruesa (señal 2) → llega al caño (señal 3) → lo llena todo ("se tapa")
+  const th=22+30*io(P(t,TS2+.2,TS2+1.6))+44*io(P(t,TS3+.1,TS3+.9))+34*io(P(t,TT,TT+.25));
+  const g=$('gr'); g.setAttribute('y',470-th); g.setAttribute('height',th); vis(g,out(P(t,1.1,1.4))*(1-clean));
+  $('lGrsL').setAttribute('d',`M630 ${470-th/2}l82 ${398-(470-th/2)}h12`);
+  vis($('lPil'),out(P(t,.6,.9))); vis($('lGra'),out(P(t,1.0,1.3))); vis($('lGrs'),out(P(t,1.3,1.6))*(1-clean)); vis($('lDes'),out(P(t,1.5,1.8)));
+  $('desA').style.transform=`translateX(${6*Math.sin(t*5)}px)`;
+  vis($('lCoc'),out(P(t,TS1,TS1+.3))); vis($('lPat'),out(P(t,TS1+.1,TS1+.4)));
+  // el agua de los caños: normal, lenta (señal 2), frenada (señal 3 en adelante), rápida al limpiar
+  const vel=x=>1-.75*io(P(x,TS2+.2,TS2+.8))-.25*io(P(x,TS3,TS3+.4))+2*io(P(x,TSOL+.1,TSOL+.5));
+  let off=0; for(let x=0;x<t;x+=.02) off+=vel(x)*.02;
+  const fOn=out(P(t,1.3,1.6))*(1-io(P(t,TS3+.1,TS3+.5)))+io(P(t,TSOL+.2,TSOL+.6));
+  [$('flowP'),$('flowO')].forEach(f=>{f.style.strokeDashoffset=-off*95; vis(f,C(fOn));});
+  // pileta: se llena y baja lento, sube y gorgotea, rebalsa al taparse, se vacía al limpiar
+  let lvl=250-62*io(P(t,TS2+.1,TS2+.5))+30*io(P(t,TS2+.5,TS3))-58*io(P(t,TS3+.4,TS3+1.6))-10*io(P(t,TT,TT+.3));
+  lvl=lvl+(250-lvl)*io(P(t,TSOL+.05,TSOL+.6));
+  const sw=$('sinkW'); sw.setAttribute('y',lvl); sw.setAttribute('height',Math.max(0,252-lvl));
+  vis($('lLen'),out(P(t,TS2+.4,TS2+.7))*(t<TS3?1:0));
+  // olor (señal 1)
+  const odI=io(P(t,TS1+.05,TS1+.7))*(t<TS2?1:0);
+  VOLUTAS.forEach(w=>{const ph=(t*.32+w.ph)%1, sm=x=>x*x*(3-2*x), a=sm(C(ph/.35))*(1-sm(C((ph-.55)/.45)));
+    w.g.setAttribute('transform',`translate(${w.x+3*Math.sin(t*1.6+w.ph*9)} ${w.y-4-ph*w.h})`); w.g.style.opacity=odI*a;});
+  vis($('lOlor'),out(P(t,TS1+.4,TS1+.7))*(t<TS2?1:0));
+  // vuelve (señal 3) y gorgotea
+  const bk=io(P(t,TS3+.2,TS3+1.3)); draw($('back'),bk); vis($('back'),bk>0?1-clean:0);
+  vis($('lVue'),out(P(t,TS3+.5,TS3+.8))*(t<TG?1:0));
+  const bb=out(P(t,TS3+.7,TS3+1.0))*(1-io(P(t,TSOL,TSOL+.3)));
+  [...$('sbub').children].forEach((c,i)=>{const ph=(t*1.1+i*.23)%1; c.setAttribute('cx',[118,150,190,222,246][i]+6*Math.sin(t*4+i)); c.setAttribute('cy',246-ph*(246-lvl-6)); c.style.opacity=bb*Math.sin(Math.PI*ph);});
+  // se tapa: rebalsa la pileta y aparece la cruz en la entrada
+  const reb=io(P(t,TT+.15,TT+.5))*(1-clean);
+  [...$('rebal').children].forEach((c,i)=>{const ph=((t-TT)*1.3+i*.25)%1; c.setAttribute('cy',150+ph*170); c.style.opacity=reb*Math.sin(Math.PI*ph);});
+  const xk=$('tapX'), xp=P(t,TT,TT+.3); xk.style.transformBox='fill-box'; xk.style.transformOrigin='center';
+  xk.style.opacity=C(xp*3)*(1-clean); xk.style.transform=`scale(${(.4+.6*outB(xp))*(1+.06*Math.sin(t*9)*(t>TT+.3?1:0))})`;
+  // limpieza: tilde
+  const okk=$('ok'), kp=P(t,TSOL+.55,TSOL+.95); okk.style.transformBox='fill-box'; okk.style.transformOrigin='center';
+  okk.style.opacity=C(kp*3); okk.style.transform=`scale(${.4+.6*outB(kp)})`; draw($('okp'),io(P(t,TSOL+.7,TSOL+1.0)));
+
+  // ---- cierre: el símbolo se arma rápido, nombre y botón
+  const sp=[...$('sym').querySelectorAll('path')], TC=ES.cierre;
+  sp.forEach((p,i)=>{const a=TC+i*.06,kk=out(P(t,a,a+.5));p.style.opacity=kk;p.style.transform=`translate(${(1-kk)*[-60,40,0,-40,80,0][i]}px,${(1-kk)*[60,40,-30,30,-50,-70][i]}px)`;});
+  $('sym').style.filter=`drop-shadow(0 30px 60px rgba(0,0,0,.45)) drop-shadow(0 0 ${40*out(P(t,TC+.5,TC+1.2))}px rgba(95,208,193,.35))`;
+  const fd=(id,a,dy=36)=>{const p=out(P(t,a,a+.35));$(id).style.opacity=p;$(id).style.transform=`translateY(${(1-p)*dy}px)`;};
+  ['sym','nm','zn','cta'].forEach(id=>$(id).style.visibility=ce?'visible':'hidden');
+  fd('nm',TC+.3); fd('zn',TC+.45); fd('cta',T('098')-.1);
+  $('cta').firstElementChild.style.transform=`scale(${1+.03*Math.sin((t-TC)*4)*P(t,T('098')+.3,T('098')+.6)})`;
+
+  // ---- subtítulos de 1–2 palabras
+  let cap=null; GR.forEach(x=>{ if(t>=x.ini-.03) cap=x; });
+  const fin=W[W.length-1].fin;
+  if(cap && t<fin+.4){ $('cap').textContent=cap.t; const p=out(P(t,cap.ini-.03,cap.ini+.09)); $('cap').style.opacity=1; $('cap').style.transform=`scale(${.86+.14*p})`;
+    $('cap').classList.toggle('on',/^(tapa|urgencia|lento|limpieza|taparse)/i.test(cap.t.replace(/[¿?¡!.,:;]/g,'')) ); }
+  else $('cap').style.opacity=0;
+};
+
+Promise.all([fetch('audio/r01b-grasera-palabras.json').then(r=>r.json()),fetch('simbolo-limpio.json').then(r=>r.json())]).then(async([pal,j])=>{
+  W=pal.palabras; DUR=W[W.length-1].fin+1.4; window.DUR=DUR;
+  ES={s1:T('Una:'),s2:T('Dos:'),s3:T('Tres:'),giro:T('¿Y'),sol:T('Una'),cierre:T('Escribinos')}; TT=T('Se')+2/60;
+  CORTES=[0,ES.s1,ES.s2,ES.s3,ES.giro,ES.sol,ES.cierre];
+  GOLPES=[T('taparse.'),T('cocina'),T('lento.'),T('vuelve'),T('tapa.'),T('urgencia.')].map(x=>x+2/60);
+  HEADS=HEAD_DEF.map(([p,s,fs,lab])=>({t:p?T(p):0,s,fs,lab}));
+  GR=grupos();
+  window.MBLUR=CORTES.slice(1).map(c=>[c-.14,c+.14]);
+  const parts=j.d.split(/(?<=Z)\s*/).filter(Boolean);
+  $('sym').innerHTML=`<defs><linearGradient id="sg" gradientUnits="userSpaceOnUse" x1="80" y1="846" x2="940" y2="70"><stop offset="0" stop-color="#3E8FE0"/><stop offset=".48" stop-color="#2FB3A5"/><stop offset="1" stop-color="#8FE8DB"/></linearGradient></defs>`+parts.map(d=>`<path fill="url(#sg)" d="${d}"/>`).join('');
+  await document.fonts.ready;
+  await window.renderAt(+(Q.get('t')||0));
+  window.__ready=true;
+}).catch(e=>window.__error=String(e));
+</script></body></html>

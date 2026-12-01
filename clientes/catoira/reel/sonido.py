@@ -7,6 +7,8 @@
 2) Mezclar (con el MP4 ya renderizado):  python3 clientes/catoira/reel/sonido.py r01-grasera mezcla musica.mp3  (o '-' sin música)
    Voz adelante, música abajo que baja sola cuando habla la voz (sidechain), efectos de earshot y -14 LUFS (Instagram).
    Sale <reel>-final.mp4 (el video no se re-codifica).
+3) Reels atados a palabras (r01b…):  python3 clientes/catoira/reel/sonido.py r01b-grasera palabras -
+   Voz ×1,1 de palabras.py + efectos anclados a palabras (CUES_PAL), sin música, -14 LUFS.
 """
 import os, re, sys, json, subprocess, tempfile
 
@@ -148,6 +150,43 @@ def mezcla(reel, musica):
        '-b:a', '256k', '-shortest', '-movflags', '+faststart', final)
     print('ok', final, os.path.getsize(final) // 1024 // 1024, 'MB')
 
+# ---------------------------------------------------------------- reels atados a palabras (palabras.py), sin música
+# cue: (efecto, palabra tal cual en el guion, vez, segundos de corrimiento, dB). 'corte' = whoosh en cada barrido.
+CUES_PAL = {
+    'r01b-grasera': [('hit', 'Tu', 0, 0, -14),
+        *[('whf', w, v, 0, -10) for w, v in (('Una:', 0), ('Dos:', 0), ('Tres:', 0), ('¿Y', 0), ('Una', 0), ('Escribinos', 0))],
+        *[('pop', w, 0, .02, -13) for w in ('Una:', 'Dos:', 'Tres:')],
+        ('drip', 'lento.', 0, 0, -16), ('drip', 'lento.', 0, .35, -18),
+        ('bub', 'gorgotea,', 0, 0, -15), ('bub', 'gorgotea,', 0, .25, -17), ('bub', 'gorgotea,', 0, .5, -16),
+        ('thud', 'tapa.', 0, 0, -9), ('ok', 'evita.', 0, -.2, -12), ('cta', '098', 0, -.1, -15)],
+}
+BANCO.update({'whf': ('whoosh_fast/tight', ['--apex', '0.16'], 0.16), 'thud': ('cut_hit/kick', [], 0.013)})
+
+def mezcla_palabras(reel, _):
+    video = os.path.join(HERE, reel + '.mp4'); D = dur(video)
+    pal = json.load(open(os.path.join(HERE, 'audio', reel + '-palabras.json')))['palabras']
+    def T(p, vez):
+        l = [w for w in pal if w['p'] == p]
+        return l[vez]['ini']
+    voz = os.path.join(HERE, 'audio', reel + '-voz.wav')
+    tmp = tempfile.mkdtemp(); wav = {}; cues = CUES_PAL[reel]
+    for k in {c[0] for c in cues}:
+        sid, opts, _ = BANCO[k]; wav[k] = os.path.join(tmp, k + '.wav')
+        sh('earshot', 'sfx', 'render', sid, '-o', wav[k], '--sr', str(SR), *opts)
+    ins = ['-i', voz]; fil = []
+    for i, (k, p, vez, dt, db) in enumerate(cues):
+        ins += ['-i', wav[k]]; ms = max(0, round((T(p, vez) + dt - BANCO[k][2]) * 1000))
+        fil.append(f'[{i + 1}:a]aformat=sample_rates={SR}:channel_layouts=stereo,volume={db}dB,adelay={ms}|{ms}[s{i}]')
+    fil.append(f'[0:a]aformat=sample_rates={SR}:channel_layouts=stereo[voz]')
+    fil.append('[voz]' + ''.join(f'[s{i}]' for i in range(len(cues))) + f'amix=inputs={len(cues) + 1}:normalize=0,apad,'
+               f'atrim=0:{D:.3f},loudnorm=I=-14:TP=-1.5:LRA=9,aresample={SR}[out]')
+    mix = os.path.join(OUT, reel + '-mezcla.wav'); os.makedirs(OUT, exist_ok=True)
+    sh('ffmpeg', '-y', '-v', 'error', *ins, '-filter_complex', ';'.join(fil), '-map', '[out]', '-c:a', 'pcm_s24le', mix)
+    final = os.path.join(HERE, reel + '-final.mp4')
+    sh('ffmpeg', '-y', '-v', 'error', '-i', video, '-i', mix, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac',
+       '-b:a', '256k', '-shortest', '-movflags', '+faststart', final)
+    print('ok', final, os.path.getsize(final) // 1024 // 1024, 'MB')
+
 if __name__ == '__main__':
     reel, modo, arch = sys.argv[1:4]
-    {'sync': sync, 'mezcla': mezcla}[modo](reel, arch)
+    {'sync': sync, 'mezcla': mezcla, 'palabras': mezcla_palabras}[modo](reel, arch)
