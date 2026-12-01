@@ -52,8 +52,7 @@ html,body{background:#04141C}
 
   <!-- la cocina y la grasera, en corte: pileta → caño → grasera → desagüe. Acompaña del gancho a la solución -->
   <svg id="ill" class="abs ill" viewBox="0 0 920 640" style="left:80px;top:760px;width:920px" fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <defs><filter id="fumo" filterUnits="userSpaceOnUse" x="-90" y="-170" width="180" height="220"><feGaussianBlur stdDeviation="5"/></filter>
-      <filter id="nube" x="-60%" y="-120%" width="220%" height="340%"><feGaussianBlur stdDeviation="14"/></filter><clipPath id="basin"><path d="M92 150V228a20 20 0 0 0 20 20H248a20 20 0 0 0 20-20V150z"/></clipPath></defs>
+    <defs><clipPath id="basin"><path d="M92 150V228a20 20 0 0 0 20 20H248a20 20 0 0 0 20-20V150z"/></clipPath></defs>
     <rect id="earth" x="0" y="330" width="920" height="310" fill="rgba(95,208,193,.045)"/>
     <path id="gnd" pathLength="1" d="M0 330H920" stroke="#93A9B0" stroke-width="2.5" opacity=".7"/>
     <text id="lCoc" x="34" y="306" font-weight="700" font-size="24" letter-spacing="3" fill="#93A9B0">COCINA</text>
@@ -138,16 +137,13 @@ const vis=(el,o)=>el.style.opacity=o;
 // escenas: [entra, sale]
 const S1=[3.3,6.5], S2=[6.75,9.9], S3=[10.15,13.3], S5=[13.55,16.5];
 
-// olor: volutas de humo para la pileta (chicas) y para la tapa de la grasera (más grandes)
-const NS='http://www.w3.org/2000/svg', VOLUTAS=[], NUBES=[];
-const VOL='M0 0c-24-18 24-34 0-50s24-34 0-50';
-[[100,150,3,92,.8,64,9],[462,312,4,196,1.1,100,13]].forEach(([x0,y,n,sp,sc,h,a],si)=>{
-  const nb=document.createElementNS(NS,'ellipse'); nb.setAttribute('rx',sp*.55); nb.setAttribute('ry',22*sc); nb.setAttribute('fill','rgba(205,200,120,.42)');
-  nb.setAttribute('filter','url(#nube)'); nb.dataset.x=x0+sp/2; nb.dataset.y=y-14*sc; $('odor').appendChild(nb); NUBES.push(nb);
-  for(let i=0;i<n;i++){const g=document.createElementNS(NS,'g');
-    g.innerHTML=`<path d="${VOL}" stroke="#D3CC86" stroke-width="30" opacity=".42" filter="url(#fumo)"/><path d="${VOL}" stroke="#ECE4AE" stroke-width="5.5"/>`;
-    $('odor').appendChild(g); VOLUTAS.push({g,x:x0+sp*(i+.5)/n,y,s:sc,h,a,ph:(i*.37+si*.19)%1});}
-});
+// olor: las rayitas onduladas de siempre, pero cada una aparece suave en la fuente, sube despacio y se desvanece arriba.
+// Una por lugar, cada una con su ritmo, así siempre hay olor saliendo.
+const NS='http://www.w3.org/2000/svg', VOLUTAS=[];
+[[[118,158],150,'M0 0c-12-18 12-36 0-54s12-36 0-54',46],[[500,560,620],312,'M0 0c-14-20 14-40 0-60s14-40 0-60',62]].forEach(([xs,y,d,h],si)=>
+  xs.forEach((x,i)=>{const g=document.createElementNS(NS,'g');
+    g.innerHTML=`<path d="${d}" stroke="#E2CD96" stroke-width="4.5"/>`; $('odor').appendChild(g);
+    VOLUTAS.push({g,x,y,h,ph:(i*.34+si*.17)%1});}));
 window.renderAt=async function(rt){ const t=warp(rt);
   const lx=60+12*Math.sin(t*.35)+(t>16.4?(-10)*io(P(t,16.4,17.8)):0), ly=24+6*Math.cos(t*.3)+(t>16.4?6*io(P(t,16.4,17.8)):0);
   $('bg').style.background=`radial-gradient(64% 42% at ${lx}% ${ly}%,rgba(19,133,127,.48),rgba(19,133,127,.16) 46%,rgba(19,133,127,0) 76%),radial-gradient(75% 52% at ${14-4*Math.sin(t*.2)}% 104%,rgba(13,52,92,.95),rgba(13,52,92,.35) 50%,rgba(13,52,92,0) 78%),linear-gradient(180deg,#05202B,#04141C 58%,#030F15)`;
@@ -200,12 +196,12 @@ window.renderAt=async function(rt){ const t=warp(rt);
   vis($('lLen'),out(P(t,S2[0]+1.0,S2[0]+1.4))*(1-io(P(t,S2[1]-.15,S2[1]+.25))));
 
   // señal 1: olor que sale de la pileta y de la tapa de la grasera
-  // humo: cada voluta sube en loop, ondea, se abre y se desvanece; una nube suave marca de dónde sale
-  const odOff=io(P(t,S1[1]-.2,S1[1]+.4)), odI=io(P(t,S1[0]+.35,S1[0]+1.3))*(1-odOff);
-  NUBES.forEach((n,i)=>{n.style.opacity=odI*(.75+.25*Math.sin(t*2.4+i)); n.setAttribute('transform',`translate(${n.dataset.x} ${n.dataset.y}) scale(${1+.12*Math.sin(t*1.7+i)} 1)`);});
-  VOLUTAS.forEach(w=>{const ph=(t*.5+w.ph)%1, rise=ph*w.h, sway=w.a*Math.sin(t*2.1+w.ph*11)*(.4+ph);
-    w.g.setAttribute('transform',`translate(${w.x+sway} ${w.y-rise}) scale(${w.s*(.75+.6*ph)} ${w.s})`);
-    w.g.style.opacity=odI*Math.pow(Math.sin(Math.PI*Math.min(1,ph*1.15)),1.3);});
+  // olor: entra suave con la señal 1; cada rayita nace abajo, sube lento ondeando apenas y se apaga arriba
+  const odOff=io(P(t,S1[1]-.2,S1[1]+.4)), odI=io(P(t,S1[0]+.3,S1[0]+1.4))*(1-odOff);
+  VOLUTAS.forEach(w=>{const ph=(t*.32+w.ph)%1, sm=x=>x*x*(3-2*x);
+    const a=sm(C(ph/.35))*(1-sm(C((ph-.55)/.45)));
+    w.g.setAttribute('transform',`translate(${w.x+3*Math.sin(t*1.6+w.ph*9)} ${w.y-4-ph*w.h})`);
+    w.g.style.opacity=odI*a;});
   vis($('lOlor'),out(P(t,S1[0]+1.0,S1[0]+1.4))*(1-odOff));
 
   // señal 3: el agua vuelve por el caño hasta la pileta, que gorgotea
