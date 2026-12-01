@@ -42,6 +42,7 @@ html,body{background:#04141C}
   <div id="gridmask"><div id="grid"></div></div>
   <div id="whip" class="abs" style="inset:0"><div id="stage" class="abs" style="inset:0">
     <div id="lab" class="abs lab sn" style="left:80px;top:330px"></div>
+    <div id="headOut" class="abs h" style="left:80px;top:390px;width:940px;opacity:0"></div>
     <div id="head" class="abs h" style="left:80px;top:390px;width:940px"></div>
     <div id="cams" class="abs" style="inset:0">
   <svg id="ill" class="abs ill" viewBox="0 0 920 640" style="left:80px;top:720px;width:920px" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -161,11 +162,21 @@ window.renderAt=async function(t){
   $('stage').style.transform=`translate(${sh*12*Math.sin((t-TT)*2*Math.PI*7)}px,${sh*8*Math.sin((t-TT)*2*Math.PI*9+1)}px)`;
 
   // ---- titular y etiqueta de la escena (entran rápido, palabra por palabra)
-  let h=null; HEADS.forEach(x=>{ if(t>=x.t) h=x; });
-  const ce=t>=ES.cierre;
+  // lo que cambia de golpe (qué titular, qué subtítulo, si ya es el cierre) se decide con el tiempo del cuadro, no con el de
+  // cada instante del desenfoque de movimiento: así nunca se ven dos superpuestos
+  const tf=Math.round(t*60)/60;
+  let h=null,hp=null; HEADS.forEach(x=>{ if(tf>=x.t){hp=h;h=x;} });
+  const ce=tf>=ES.cierre;
+  // titular que cambia sin corte ("Se tapa.", "Y ahí ya es…"): el anterior sale rápido hacia arriba
+  const ho=$('headOut');
+  if(h && hp && !ce && !CORTES.some(c=>Math.abs(c-h.t)<.01) && t<h.t+.16){
+    if(ho.dataset.k!==hp.s){ho.innerHTML=headHTML(hp.s); ho.style.fontSize=hp.fs+'px'; ho.dataset.k=hp.s;}
+    const q=io(P(t,h.t,h.t+.13)); ho.style.opacity=1-q; ho.style.transform=`translateY(${-40*q}px)`; ho.style.filter=`blur(${8*q}px)`;
+  } else ho.style.opacity=0;
   if(h && !ce){ if($('head').dataset.k!==h.s){ $('head').innerHTML=headHTML(h.s); $('head').style.fontSize=h.fs+'px'; $('head').dataset.k=h.s; $('lab').innerHTML=labHTML(h.lab); }
     // el gancho ya está entero en el primer cuadro (es el que frena el scroll); los demás titulares entran palabra por palabra
-    [...$('head').querySelectorAll('.w')].forEach((w,i)=>{const p=h.t===0?1:out(P(t,h.t+i*.035,h.t+i*.035+.22)); w.style.opacity=p; w.style.transform=`translateY(${(1-p)*28}px) scale(${.94+.06*p})`;});
+    const dly=CORTES.some(c=>Math.abs(c-h.t)<.01)?0:.12; // sin corte: espera a que salga el anterior
+    [...$('head').querySelectorAll('.w')].forEach((w,i)=>{const p=h.t===0?1:out(P(t,h.t+dly+i*.035,h.t+dly+i*.035+.22)); w.style.opacity=p; w.style.transform=`translateY(${(1-p)*28}px) scale(${.94+.06*p})`;});
     vis($('lab'),h.lab?out(P(t,h.t,h.t+.2)):0); vis($('head'),1);
   } else { vis($('head'),0); vis($('lab'),0); }
 
@@ -227,7 +238,7 @@ window.renderAt=async function(t){
   $('cta').firstElementChild.style.transform=`scale(${1+.03*Math.sin((t-TC)*4)*P(t,T('098')+.3,T('098')+.6)})`;
 
   // ---- subtítulos de 1–2 palabras
-  let cap=null; GR.forEach(x=>{ if(t>=x.ini-.03) cap=x; });
+  let cap=null; GR.forEach(x=>{ if(tf>=x.ini-.03) cap=x; });
   const fin=W[W.length-1].fin;
   if(cap && t<fin+.4){ $('cap').textContent=cap.t; const p=out(P(t,cap.ini-.03,cap.ini+.09)); $('cap').style.opacity=1; $('cap').style.transform=`translateY(${(1-p)*10}px) scale(${.94+.06*p})`;
     $('cap').classList.toggle('on',/^(tapa|urgencia|lento|limpieza|taparse)/i.test(cap.t.replace(/[¿?¡!.,:;]/g,'')) ); }

@@ -103,3 +103,4 @@ Primer cliente de Aicia cerrado por Workana. Objetivo: entregar impecable y cons
   - **El gancho está entero en el primer cuadro** (frena el scroll).
   - **Puntitos sueltos al inicio**: las líneas con largo 0 y punta redonda se veían como puntos; `draw()` las oculta hasta que empiezan a dibujarse (arreglado también en `r01-grasera.html`).
   - Control: después del render, ningún salto fuerte fuera de los barridos.
+- **Reel 01b, revisión final** (Guille: "que quede perfecto, sin ningún error"): lo que cambia de golpe (qué titular, qué subtítulo, si ya es el cierre) se decide con el tiempo del cuadro (`tf`), no con cada instante del desenfoque de movimiento: en los barridos ya no se ven dos subtítulos superpuestos. Los titulares que cambian sin corte ("Se tapa.", "Y ahí ya es…") hacen salida del anterior hacia arriba (0,13 s, `#headOut`) y el nuevo entra 0,12 s después, sin pisarse. El whoosh cae en el corte (2 cuadros antes de la palabra).
