@@ -132,7 +132,8 @@ const words=(id,t,tin,tout)=>{ W[id].forEach((w,i)=>{
   w.style.opacity=p*(1-q); w.style.transform=`translateY(${(1-p)*70-q*50}px)`; w.style.filter=`blur(${(1-p)*12+q*10}px)`;
 });};
 const fade=(el,t,tin,tout,dy=40,d=.6)=>{const p=out(P(t,tin,tin+d)),q=io(P(t,tout,tout+.45));el.style.opacity=p*(1-q);el.style.transform=`translateY(${(1-p)*dy-q*dy*.7}px)`;el.style.filter=`blur(${(1-p)*8+q*8}px)`;};
-const draw=(el,p)=>el.setAttribute('stroke-dasharray',`${p} 1`);
+// con largo 0 y punta redonda una línea se ve como un punto: oculta hasta que empieza a dibujarse
+const draw=(el,p)=>{el.setAttribute('stroke-dasharray',`${p} 1`); el.style.visibility=p>.001?'visible':'hidden';};
 const vis=(el,o)=>el.style.opacity=o;
 // escenas: [entra, sale]
 const S1=[3.3,6.5], S2=[6.75,9.9], S3=[10.15,13.3], S5=[13.55,16.5];

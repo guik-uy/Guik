@@ -104,7 +104,8 @@ const Q=new URLSearchParams(location.search);
 const C=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), P=(t,a,b)=>C((t-a)/(b-a));
 const io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, out=x=>1-Math.pow(1-x,3), inn=x=>x*x*x, outB=x=>{const c=1.4;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
 const $=id=>document.getElementById(id);
-const draw=(el,p)=>el.setAttribute('stroke-dasharray',`${p} 1`);
+// con largo 0 y punta redonda una línea se ve como un punto: oculta hasta que empieza a dibujarse
+const draw=(el,p)=>{el.setAttribute('stroke-dasharray',`${p} 1`); el.style.visibility=p>.001?'visible':'hidden';};
 const vis=(el,o)=>el.style.opacity=o;
 let W=[], DUR=22;
 // el segundo de una palabra del guion (tal cual, con su puntuación); vez = qué aparición
@@ -140,26 +141,31 @@ window.renderAt=async function(t){
 
   // ---- escena actual (por palabra) y barrido en cada corte: desenfoque lateral, el cambio pasa en el pico
   let k=0; for(let i=0;i<CORTES.length;i++) if(t>=CORTES[i]) k=i;
-  let dx=0,bl=0; const B=.13;
+  // la escena que sale acelera hacia la izquierda y la que entra frena desde la derecha (velocidad continua en el corte);
+  // el desenfoque sigue a la velocidad: máximo justo en el corte, cero en los extremos
+  let dx=0,bl=0; const B=.18;
   CORTES.forEach((c,i)=>{ if(!i) return; const d=t-c;
-    if(d>-B&&d<0){const u=inn((d+B)/B); dx=-360*u; bl=70*u;} else if(d>=0&&d<B){const u=1-out(d/B); dx=360*u; bl=Math.max(bl,70*u);} });
+    if(d>-B&&d<0){const x=(d+B)/B; dx=-260*x*x; bl=42*x;} else if(d>=0&&d<B){const x=1-d/B; dx=260*x*x; bl=Math.max(bl,42*x);} });
   $('whip').style.transform=`translateX(${dx}px)`; $('hbs').setAttribute('stdDeviation',`${bl.toFixed(1)} 0`); $('whip').style.filter=bl>.5?'url(#hb)':'none';
 
   // ---- cámara: empuje continuo en cada escena + acercón de golpe en la palabra clave + sacudón en "tapa"
-  const c0=CORTES[k], c1=k+1<CORTES.length?CORTES[k+1]:DUR, lp=P(t,c0,c1);
-  let sc=1+.04*lp; GOLPES.forEach(g=>{ if(g>c0&&g<=t&&g<c1) sc*=1.06; });
-  const sh=t>=TT&&t<TT+.4?(1-(t-TT)/.4):0;
+  // cámara continua (nunca salta): respira despacio (empuje y vuelta en ciclos de 7 s) y en cada palabra clave se acerca
+  // un 4 % en 0,45 s con frenada suave; después afloja de a poco
+  let sc=1+.03*(.5-.5*Math.cos(2*Math.PI*t/7));
+  GOLPES.forEach(g=>{ if(t>g){const a=out(C((t-g)/.45)); sc+=.04*a*Math.exp(-Math.max(0,t-g-.45)/1.8);} });
+  // sacudón en "tapa": amplio y suave (7–9 Hz), se apaga en 0,45 s
+  const sh=t>=TT&&t<TT+.45?Math.pow(1-(t-TT)/.45,2):0;
   // el zoom va sobre la ilustración (y el cierre); el titular, que está pegado al margen, solo hace un golpe chico desde la izquierda
   $('cams').style.transformOrigin='540px 1040px';
   $('cams').style.transform=`scale(${sc})`;
-  $('head').style.transformOrigin='0 0'; $('head').style.transform=`scale(${1+(sc-1)*.35})`;
-  $('stage').style.transform=`translate(${sh*14*Math.sin(t*90)}px,${sh*10*Math.cos(t*77)}px)`;
+  $('stage').style.transform=`translate(${sh*12*Math.sin((t-TT)*2*Math.PI*7)}px,${sh*8*Math.sin((t-TT)*2*Math.PI*9+1)}px)`;
 
   // ---- titular y etiqueta de la escena (entran rápido, palabra por palabra)
   let h=null; HEADS.forEach(x=>{ if(t>=x.t) h=x; });
   const ce=t>=ES.cierre;
   if(h && !ce){ if($('head').dataset.k!==h.s){ $('head').innerHTML=headHTML(h.s); $('head').style.fontSize=h.fs+'px'; $('head').dataset.k=h.s; $('lab').innerHTML=labHTML(h.lab); }
-    [...$('head').querySelectorAll('.w')].forEach((w,i)=>{const p=out(P(t,h.t+i*.035,h.t+i*.035+.22)); w.style.opacity=p; w.style.transform=`translateY(${(1-p)*28}px) scale(${.94+.06*p})`;});
+    // el gancho ya está entero en el primer cuadro (es el que frena el scroll); los demás titulares entran palabra por palabra
+    [...$('head').querySelectorAll('.w')].forEach((w,i)=>{const p=h.t===0?1:out(P(t,h.t+i*.035,h.t+i*.035+.22)); w.style.opacity=p; w.style.transform=`translateY(${(1-p)*28}px) scale(${.94+.06*p})`;});
     vis($('lab'),h.lab?out(P(t,h.t,h.t+.2)):0); vis($('head'),1);
   } else { vis($('head'),0); vis($('lab'),0); }
 
@@ -223,7 +229,7 @@ window.renderAt=async function(t){
   // ---- subtítulos de 1–2 palabras
   let cap=null; GR.forEach(x=>{ if(t>=x.ini-.03) cap=x; });
   const fin=W[W.length-1].fin;
-  if(cap && t<fin+.4){ $('cap').textContent=cap.t; const p=out(P(t,cap.ini-.03,cap.ini+.09)); $('cap').style.opacity=1; $('cap').style.transform=`scale(${.86+.14*p})`;
+  if(cap && t<fin+.4){ $('cap').textContent=cap.t; const p=out(P(t,cap.ini-.03,cap.ini+.09)); $('cap').style.opacity=1; $('cap').style.transform=`translateY(${(1-p)*10}px) scale(${.94+.06*p})`;
     $('cap').classList.toggle('on',/^(tapa|urgencia|lento|limpieza|taparse)/i.test(cap.t.replace(/[¿?¡!.,:;]/g,'')) ); }
   else $('cap').style.opacity=0;
 };
@@ -235,7 +241,7 @@ Promise.all([fetch('audio/r01b-grasera-palabras.json').then(r=>r.json()),fetch('
   GOLPES=[T('taparse.'),T('cocina'),T('lento.'),T('vuelve'),T('tapa.'),T('urgencia.')].map(x=>x+2/60);
   HEADS=HEAD_DEF.map(([p,s,fs,lab])=>({t:p?T(p):0,s,fs,lab}));
   GR=grupos();
-  window.MBLUR=CORTES.slice(1).map(c=>[c-.14,c+.14]);
+  window.MBLUR=CORTES.slice(1).map(c=>[c-.19,c+.19]);
   const parts=j.d.split(/(?<=Z)\s*/).filter(Boolean);
   $('sym').innerHTML=`<defs><linearGradient id="sg" gradientUnits="userSpaceOnUse" x1="80" y1="846" x2="940" y2="70"><stop offset="0" stop-color="#3E8FE0"/><stop offset=".48" stop-color="#2FB3A5"/><stop offset="1" stop-color="#8FE8DB"/></linearGradient></defs>`+parts.map(d=>`<path fill="url(#sg)" d="${d}"/>`).join('');
   await document.fonts.ready;
