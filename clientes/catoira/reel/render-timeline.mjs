@@ -22,7 +22,7 @@ const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ?
 const html = process.argv.slice(2).find(a => a.endsWith('.html')) || 'video-bsas.html';
 const DUR = +arg('dur', 22), FPS = +arg('fps', 30), POSTER = +arg('poster', 2), TEST = arg('test', '');
 
-const types = { '.html': 'text/html; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
+const types = { '.html': 'text/html; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json' };
 const server = http.createServer((req, res) => {
   const f = path.join(dir, decodeURIComponent(new URL(req.url, 'http://x').pathname));
   if (!f.startsWith(dir) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end(); }

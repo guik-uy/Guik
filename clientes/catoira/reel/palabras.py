@@ -13,6 +13,14 @@ GUIONES = {
     'r01b-grasera': 'Tu grasera te avisa antes de taparse. Una: olor feo en la cocina o en el patio. Dos: la pileta desagota lento. '
                     'Tres: gorgotea, y el agua vuelve a subir. ¿Y si no hacés nada? Se tapa. Y ahí ya es una urgencia. '
                     'Una limpieza a tiempo lo evita. Escribinos al 098 965 054.',
+    'r03-tanque': 'El agua de tu canilla pasa primero por acá: el tanque. ¿Hace cuánto no lo limpiás? Fijate en tres cosas. '
+                  'Una: si el agua sale con olor. Dos: si sale con color o con restos. Tres: si la tapa no cierra bien. '
+                  'Llega el verano y se usa más agua. Mejor que esté limpio. Limpiamos tanques en casas y edificios. '
+                  'Escribinos al 098 965 054.',
+    'r04-diagnostico': 'Antes de romper una pared, sabé dónde está la falla. Una mancha o una pérdida muchas veces nace lejos '
+                       'de donde la ves. Por eso, primero, un diagnóstico: vamos al lugar y buscamos el origen. Te llevás un '
+                       'plan claro: lo urgente y lo preventivo. Sirve como segunda opinión, o antes de comprar una propiedad. '
+                       'Escribinos al 098 965 054.',
 }
 
 def norm(s):

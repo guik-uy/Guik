@@ -1,0 +1,115 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Catoira · reel 04 · visita diagnóstica</title>
+<!-- Reel 04 (martes 22/12, servicio): "Antes de romper, sabé dónde está la falla". Todo atado a las palabras de la voz
+     (audio/r04-diagnostico-palabras.json, de palabras.py) con motor-palabras.js.
+     Demo: node render-timeline.mjs r04-diagnostico.html --demo --fps 30 · Final: node render-timeline.mjs r04-diagnostico.html --fresh --fps 60 --sub 4 --poster 1.2 --crf 16
+     Sonido: python3 sonido.py r04-diagnostico palabras - -->
+<link rel="stylesheet" href="motor-palabras.css">
+</head><body>
+<div class="story" data-file="r04-diagnostico.png" data-video="r04-diagnostico.mp4">
+  <!-- una pared con una mancha; por dentro, el caño con la pérdida lejos de la mancha -->
+  <svg id="ill" class="abs ill" viewBox="0 0 920 640" style="left:80px;top:720px;width:920px" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <defs>
+      <pattern id="lad" width="120" height="60" patternUnits="userSpaceOnUse"><path d="M0 0H120M0 30H120M60 0V30M0 30V60M120 30V60" stroke="rgba(147,169,176,.2)" stroke-width="2"/></pattern>
+      <radialGradient id="mg" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#9C7A45" stop-opacity=".8"/><stop offset=".7" stop-color="#B08A4A" stop-opacity=".5"/><stop offset="1" stop-color="#B08A4A" stop-opacity=".22"/></radialGradient>
+      <clipPath id="cPa"><rect x="42" y="42" width="836" height="516"/></clipPath>
+    </defs>
+    <g id="muro">
+      <rect id="paredF" x="40" y="40" width="840" height="520" fill="url(#lad)"/>
+      <rect id="paredF2" x="40" y="40" width="840" height="520" fill="rgba(201,214,214,.04)"/>
+      <path id="mancha" d="M236 350C262 346 270 368 290 372C312 378 306 404 302 424C298 448 316 466 296 484C276 502 256 488 236 498C214 508 194 492 182 476C166 456 150 444 160 420C168 400 160 380 180 366C196 354 214 354 236 350ZM200 490C198 512 204 530 210 542C216 528 216 508 214 492ZM262 494C262 508 266 520 270 528C274 518 274 506 272 494Z" fill="url(#mg)"/>
+      <!-- rayos X: se oscurece la pared y se ve el caño de adentro -->
+      <rect id="rx" x="42" y="42" width="836" height="516" fill="rgba(4,20,28,.62)"/>
+      <g clip-path="url(#cPa)">
+        <path id="canoO" pathLength="1" d="M900 150H470V30" stroke="#93A9B0" stroke-width="22" stroke-linecap="butt"/>
+        <path id="canoI" pathLength="1" d="M900 150H470V30" stroke="#1D4A52" stroke-width="12" stroke-linecap="butt"/>
+        <path id="fuga" pathLength="1" d="M700 164C700 240 600 262 500 300S300 330 248 404" stroke="rgba(176,138,74,.55)" stroke-width="12" stroke-dasharray="1 1"/>
+        <g id="gotas" fill="#D9B77A"></g>
+      </g>
+      <path id="pared" pathLength="1" d="M40 560V40H880V560" stroke="#C9D6D6" stroke-width="4"/>
+      <circle id="fugaP" cx="700" cy="150" r="16" stroke="#E2CD96" stroke-width="4"/>
+      <text id="lMan" x="166" y="334" font-weight="800" font-size="28" letter-spacing="3" fill="#E2CD96">LA MANCHA</text>
+      <text id="lCan" x="812" y="196" text-anchor="middle" font-weight="700" font-size="22" letter-spacing="3" fill="#93A9B0">CAÑO</text>
+      <text id="lPer" x="700" y="112" text-anchor="middle" font-weight="800" font-size="28" letter-spacing="3" fill="#E2CD96">LA PÉRDIDA</text>
+      <g id="diana" stroke="#5FD0C1" stroke-width="4"><circle cx="700" cy="150" r="30"/><circle cx="700" cy="150" r="52" stroke-width="3" opacity=".6"/><path d="M700 86v22M700 192v22M636 150h22M742 150h22"/></g>
+      <text id="lOri" x="700" y="74" text-anchor="middle" font-weight="800" font-size="30" letter-spacing="3" fill="#5FD0C1">EL ORIGEN</text>
+      <text id="preg" x="234" y="452" text-anchor="middle" font-weight="900" font-size="96" fill="#EEF3F1" font-family="Montserrat">?</text>
+    </g>
+    <path id="piso" pathLength="1" d="M0 560H920" stroke="#93A9B0" stroke-width="2.5"/>
+    <!-- maza que duda (gancho) -->
+    <g id="maza"><path d="M0 0V-252" stroke="#A9864E" stroke-width="15"/><path d="M0 0V-252" stroke="#C9A468" stroke-width="5" opacity=".6"/><rect x="-78" y="-310" width="156" height="66" rx="12" fill="#7E949B" stroke="#C9D6D6" stroke-width="5"/><path d="M-60 -296H60" stroke="#EEF3F1" stroke-width="5" opacity=".55"/></g>
+    <!-- lejos -->
+    <g id="dist"><path id="distL" pathLength="1" d="M254 604H684" stroke="#5FD0C1" stroke-width="4"/><path d="M270 592l-16 12 16 12M668 592l16 12-16 12" stroke="#5FD0C1" stroke-width="4"/>
+      <text x="469" y="592" text-anchor="middle" font-weight="800" font-size="26" letter-spacing="4" fill="#5FD0C1">LEJOS</text></g>
+    <!-- lupa (diagnóstico) -->
+    <g id="lupa"><circle r="50" fill="rgba(95,208,193,.1)" stroke="#5FD0C1" stroke-width="7"/><path d="M36 36l46 46" stroke="#5FD0C1" stroke-width="12"/></g>
+    <!-- el plan -->
+    <g id="plan">
+      <rect x="170" y="70" width="580" height="440" rx="28" fill="#0B2733" stroke="#5FD0C1" stroke-width="3"/>
+      <text x="224" y="146" font-weight="700" font-size="26" letter-spacing="4" fill="#5FD0C1">TU PLAN</text>
+      <g id="r1"><circle cx="240" cy="236" r="14" fill="#E2CD96"/><text x="276" y="252" font-weight="800" font-size="46" fill="#EEF3F1" font-family="Montserrat">Lo urgente</text>
+        <rect x="276" y="278" width="330" height="12" rx="6" fill="rgba(201,214,214,.18)"/><rect x="276" y="300" width="230" height="12" rx="6" fill="rgba(201,214,214,.18)"/></g>
+      <g id="r2"><circle cx="240" cy="372" r="14" fill="#5FD0C1"/><text x="276" y="388" font-weight="800" font-size="46" fill="#EEF3F1" font-family="Montserrat">Lo preventivo</text>
+        <rect x="276" y="414" width="330" height="12" rx="6" fill="rgba(201,214,214,.18)"/><rect x="276" y="436" width="260" height="12" rx="6" fill="rgba(201,214,214,.18)"/></g>
+    </g>
+    <!-- segunda opinión / antes de comprar -->
+    <g id="casa"><path id="casaL" pathLength="1" d="M150 540V318L322 176L494 318V540ZM290 540V440H354V540M200 360h56v50h-56zM390 360h56v50h-56z" stroke="#C9D6D6" stroke-width="5" fill="rgba(201,214,214,.05)"/></g>
+    <g id="ch1"><rect x="556" y="226" width="336" height="70" rx="35" fill="#0B2733" stroke="#5FD0C1" stroke-width="3"/><text x="724" y="271" text-anchor="middle" font-weight="800" font-size="25" letter-spacing="2" fill="#EEF3F1">SEGUNDA OPINIÓN</text></g>
+    <g id="ch2"><rect x="556" y="326" width="336" height="70" rx="35" fill="#0B2733" stroke="#5FD0C1" stroke-width="3"/><text x="724" y="371" text-anchor="middle" font-weight="800" font-size="25" letter-spacing="2" fill="#EEF3F1">ANTES DE COMPRAR</text></g>
+  </svg>
+</div>
+<script>
+const REEL={
+  pal:'audio/r04-diagnostico-palabras.json',
+  heads:[[null,'Antes de romper,|sabé dónde está|la *falla.*',98],['Una','Una mancha nace|*lejos* de donde|la ves.',104],['Por','Primero, un|*diagnóstico.*',112],
+    ['vamos','Vamos y buscamos|el *origen.*',100],['Te','Te llevás un|*plan claro.*',116],['Sirve','Segunda opinión,|o antes de|*comprar.*',100]],
+  capOn:/^(falla|lejos|diagnóstico|origen|plan|claro|urgente|preventivo|comprar)/i,
+  escenas:T=>{const e={sabe:T('sabé'),falla:T('falla.'),s1:T('Una'),lejos:T('lejos'),dia:T('Por'),vamos:T('vamos'),origen:T('origen.'),
+      plan:T('Te'),urg:T('urgente'),prev:T('preventivo.'),sirve:T('Sirve'),seg:T('segunda'),comp:T('comprar'),cierre:T('Escribinos')};
+    e.cortes=[0,e.s1,e.dia,e.plan,e.sirve,e.cierre]; e.golpes=[e.falla,e.lejos,T('diagnóstico:'),e.origen,T('claro:'),e.comp]; return e;},
+  setup(){ const NS='http://www.w3.org/2000/svg';
+    this.gotas=[...Array(6)].map((_,i)=>{const c=document.createElementNS(NS,'circle'); c.setAttribute('r',7); $('gotas').appendChild(c); return {c,ph:i/6};});
+    this.fp=$('fuga'); this.fl=(()=>{const p=document.createElementNS(NS,'path'); p.setAttribute('d',this.fp.getAttribute('d')); return p;})();
+    $('ill').appendChild(Object.assign(this.fl,{})); this.fl.style.display='none'; this.L=this.fl.getTotalLength();
+  },
+  ilus(t,E){
+    const at=k=>{const p=this.fl.getPointAtLength(C(k)*this.L); return [p.x,p.y];};
+    // pared y mancha (siempre); se va en "Sirve"
+    const fuera=io(P(t,E.sirve-.05,E.sirve+.01));
+    vis($('muro'),1-fuera);
+    draw($('pared'),io(P(t,.05,.6))); vis($('paredF'),out(P(t,.15,.6))); vis($('paredF2'),out(P(t,.15,.6))); draw($('piso'),io(P(t,.1,.5)));
+    const mp=out(P(t,.25,.9)), mc=$('mancha'); mc.style.transformBox='fill-box'; mc.style.transformOrigin='50% 40%';
+    mc.style.transform=`scale(${(.5+.5*mp)*(1+.025*Math.sin(t*2))})`; mc.style.opacity=mp;
+    vis($('lMan'),out(P(t,.6,.9))*(1-io(P(t,E.plan-.05,E.plan+.01))));
+    // gancho: la maza duda frente a la mancha; en "sabé" se va y aparece la pregunta
+    const mz=$('maza'), mzIn=out(P(t,.2,.6)), mzOut=io(P(t,E.sabe,E.sabe+.3));
+    const ang=-24+10*Math.sin(t*3.2)*(1-mzOut);
+    mz.setAttribute('transform',`translate(${590+60*mzOut} 556) rotate(${ang-30*(1-mzIn)})`); mz.style.opacity=mzIn*(1-mzOut);
+    const pq=$('preg'); pop(pq,P(t,E.falla-.1,E.falla+.25)); pq.style.opacity=C(P(t,E.falla-.1,E.falla+.25)*3)*(1-io(P(t,E.s1-.05,E.s1+.01)));
+    // rayos X: aparece el caño de adentro y el agua que viaja de la pérdida a la mancha
+    const xr=io(P(t,E.s1+.05,E.s1+.45)); vis($('rx'),xr*(1-.3*io(P(t,E.plan,E.plan+.4))));
+    const cp=io(P(t,E.s1+.1,E.s1+.6)); draw($('canoO'),cp); draw($('canoI'),cp);
+    const fg=io(P(t,E.s1+.5,E.s1+1.4)); draw($('fuga'),fg);
+    this.gotas.forEach(g=>{const ph=(t*.45+g.ph)%1; if(ph>fg){g.c.style.opacity=0;return;} const [x,y]=at(ph); g.c.setAttribute('cx',x); g.c.setAttribute('cy',y); g.c.style.opacity=xr*Math.sin(Math.PI*ph)*.9;});
+    const fpI=out(P(t,E.s1+.45,E.s1+.75)), fpc=$('fugaP'); fpc.setAttribute('r',16+6*Math.sin(t*5)); vis(fpc,fpI*(1-io(P(t,E.origen,E.origen+.2))));
+    vis($('lCan'),out(P(t,E.s1+.4,E.s1+.7))); vis($('lPer'),out(P(t,E.s1+.6,E.s1+.9))*(1-io(P(t,E.origen-.05,E.origen+.1))));
+    // lejos: la distancia entre la pérdida y la mancha
+    const dp=io(P(t,E.lejos,E.lejos+.35)); draw($('distL'),dp); vis($('dist'),C(dp*4)*(1-io(P(t,E.dia-.05,E.dia+.01))));
+    // diagnóstico: la lupa sale de la mancha y sigue el recorrido del agua hasta la pérdida; en "origen" la marca
+    const lu=$('lupa'), lin=out(P(t,E.dia+.1,E.dia+.45)), lk=io(P(t,E.vamos,E.origen+.05)), lOut=io(P(t,E.plan-.05,E.plan+.01));
+    const [lx,ly]=at(1-lk); const lsc=.6+.4*lin;
+    lu.setAttribute('transform',`translate(${lx+6*Math.sin(t*2.4)*(1-lk)} ${ly+5*Math.cos(t*2)*(1-lk)}) scale(${lsc})`); lu.style.opacity=lin*(1-lOut)*(1-io(P(t,E.origen+.1,E.origen+.4))*.65);
+    const dn=$('diana'); pop(dn,P(t,E.origen,E.origen+.3),.2); $('diana').style.opacity=C(P(t,E.origen,E.origen+.3)*3)*(1-lOut*.0);
+    $('diana').querySelectorAll('circle')[1].setAttribute('r',52+5*Math.sin(t*4));
+    vis($('lOri'),out(P(t,E.origen+.1,E.origen+.4))*(1-io(P(t,E.plan-.05,E.plan+.01))));
+    // el plan: la tarjeta sube y se prenden lo urgente y lo preventivo
+    const pl=$('plan'), pp=P(t,E.plan+.05,E.plan+.45), pOut=io(P(t,E.sirve-.05,E.sirve+.01));
+    pl.style.opacity=C(pp*3)*(1-pOut); pl.setAttribute('transform',`translate(0 ${(1-outB(pp))*80})`);
+    [['r1',E.urg],['r2',E.prev]].forEach(([id,a])=>{const k=out(P(t,a-.05,a+.3)); $(id).style.opacity=.25+.75*k; $(id).setAttribute('transform',`translate(${(1-k)*-20} 0)`);});
+    // segunda opinión / antes de comprar
+    draw($('casaL'),io(P(t,E.sirve+.05,E.sirve+.7))); vis($('casa'),C(P(t,E.sirve,E.sirve+.1)*4));
+    pop($('ch1'),P(t,E.seg-.05,E.seg+.3)); pop($('ch2'),P(t,E.comp-.05,E.comp+.3));
+  }
+};
+</script>
+<script src="motor-palabras.js"></script>
+</body></html>

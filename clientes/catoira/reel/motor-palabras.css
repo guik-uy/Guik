@@ -1,0 +1,30 @@
+/* Estilos de los reels de Catoira (los mismos del reel 01) + subtítulos. Los usa motor-palabras.js */
+@font-face{font-family:Montserrat;src:url(fonts/montserrat-latin-wght-normal.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-wght-normal.woff2) format('woff2');font-weight:100 900}
+:root{--agua:#5FD0C1;--hueso:#EEF3F1;--gris:#93A9B0;--suave:#C9D6D6}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#04141C}
+.story{position:relative;width:1080px;height:1920px;overflow:hidden;background:#04141C;color:var(--hueso);font-family:Inter,sans-serif}
+#bg{position:absolute;inset:0}
+#grid{position:absolute;inset:-240px;background-image:
+ linear-gradient(rgba(150,220,210,.11) 1px,transparent 1px),linear-gradient(90deg,rgba(150,220,210,.11) 1px,transparent 1px),
+ linear-gradient(rgba(150,220,210,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(150,220,210,.045) 1px,transparent 1px);
+ background-size:120px 120px,120px 120px,24px 24px,24px 24px}
+#gridmask{position:absolute;inset:0;overflow:hidden}
+.abs{position:absolute}
+.h{font-family:Montserrat;font-weight:800;letter-spacing:-.035em;line-height:1.02}
+.w{display:inline-block;will-change:transform,opacity,filter}
+.lede{font:400 40px/1.4 Inter;color:var(--suave)}
+.lede b{color:var(--hueso);font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:18px;background:linear-gradient(180deg,#77DCCD,#4FC2B3);color:#04141C;font:700 40px/1 Inter;padding:32px 50px;border-radius:999px;box-shadow:0 24px 60px -18px rgba(95,208,193,.6),inset 0 1px 0 rgba(255,255,255,.5)}
+.pill svg{width:44px;height:44px;stroke:#04141C;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lab{font:700 26px/1 Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--agua)}
+.sn{display:flex;align-items:center;gap:22px}
+.sn i{display:flex;gap:8px}
+.sn i s{display:block;width:44px;height:6px;border-radius:3px;background:rgba(95,208,193,.22)}
+.sn i s.on{background:var(--agua)}
+.ill text{font-family:Inter}
+.cap{position:absolute;left:0;right:0;top:1400px;text-align:center;font:900 84px/1 Montserrat;letter-spacing:-.01em;color:#fff;
+  -webkit-text-stroke:12px #04141C;paint-order:stroke fill;text-shadow:0 7px 0 rgba(0,0,0,.45);white-space:nowrap}
+.cap.on{color:var(--agua)}
+

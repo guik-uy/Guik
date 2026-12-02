@@ -161,6 +161,21 @@ CUES_PAL = {
         ('thud', 'tapa.', 0, 0, -9), ('ok', 'evita.', 0, -.2, -12), ('cta', '098', 0, -.1, -15)],
 }
 BANCO.update({'whf': ('whoosh_fast/tight', ['--apex', '0.16'], 0.16), 'thud': ('cut_hit/kick', [], 0.013)})
+BANCO.update({'tapa': ('knock/plastic', [], 0.0), 'brillo': ('mallet/celesta', [], 0.0), 'lupa': ('fit/whoosh.short/bamboo_swish', [], 0.13),
+              'clic': ('click/soft', [], 0.004)})
+CUES_PAL['r03-tanque'] = [('hit', 'El', 0, 0, -14),
+    *[('whf', w, 0, -2 / 60, -10) for w in ('Fijate', 'Una:', 'Dos:', 'Tres:', 'Llega', 'Limpiamos', 'Escribinos')],
+    ('pop', 'acá:', 0, .1, -14), ('thud', 'tanque.', 0, 0, -11),
+    *[('pop', w, 0, .02, -13) for w in ('Una:', 'Dos:', 'Tres:')],
+    ('drip', 'restos.', 0, 0, -16), ('drip', 'restos.', 0, .3, -18),
+    ('tapa', 'tapa', 0, 0, -12), ('tapa', 'tapa', 0, .2, -15),
+    ('brillo', 'verano', 0, 0, -15), ('ok', 'limpio.', 0, 0, -12),
+    ('pop', 'casas', 0, 0, -15), ('pop', 'edificios.', 0, 0, -15), ('cta', '098', 0, -.1, -15)]
+CUES_PAL['r04-diagnostico'] = [('hit', 'Antes', 0, 0, -14),
+    *[('whf', w, 0, -2 / 60, -10) for w in ('Una', 'Por', 'Te', 'Sirve', 'Escribinos')],
+    ('pop', 'falla.', 0, 0, -13), ('drip', 'pérdida', 0, .1, -16), ('drip', 'pérdida', 0, .4, -18), ('thud', 'lejos', 0, 0, -11),
+    ('lupa', 'vamos', 0, 0, -13), ('thud', 'origen.', 0, 0, -11), ('clic', 'urgente', 0, 0, -12), ('clic', 'preventivo.', 0, 0, -12),
+    ('pop', 'segunda', 0, 0, -14), ('pop', 'comprar', 0, 0, -14), ('cta', '098', 0, -.1, -15)]
 
 def mezcla_palabras(reel, _):
     video = os.path.join(HERE, reel + '.mp4'); D = dur(video)

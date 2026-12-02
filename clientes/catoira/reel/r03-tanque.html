@@ -1,0 +1,141 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Catoira · reel 03 · tanque de agua</title>
+<!-- Reel 03 (viernes 18/12, consejo): "El agua de tu canilla pasa primero por acá". Todo atado a las palabras de la voz
+     (audio/r03-tanque-palabras.json, de palabras.py) con motor-palabras.js.
+     Demo: node render-timeline.mjs r03-tanque.html --demo --fps 30 · Final: node render-timeline.mjs r03-tanque.html --fresh --fps 60 --sub 4 --poster 1.2 --crf 16
+     Sonido: python3 sonido.py r03-tanque palabras - -->
+<link rel="stylesheet" href="motor-palabras.css">
+</head><body>
+<div class="story" data-file="r03-tanque.png" data-video="r03-tanque.mp4">
+  <!-- corte: el tanque en la azotea → caño → tu canilla y un vaso -->
+  <svg id="ill" class="abs ill" viewBox="0 0 920 640" style="left:80px;top:720px;width:920px" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <defs>
+      <clipPath id="cTq"><rect x="112" y="102" width="316" height="186" rx="20"/></clipPath>
+      <clipPath id="cVa"><path d="M733 556L743 630H793L803 556z"/></clipPath>
+    </defs>
+    <!-- azotea -->
+    <rect id="losaF" x="0" y="300" width="600" height="24" fill="rgba(95,208,193,.06)"/>
+    <path id="losa" pathLength="1" d="M0 300H600M600 324H0" stroke="#93A9B0" stroke-width="2.5"/>
+    <text id="lAzo" x="18" y="360" font-weight="700" font-size="22" letter-spacing="3" fill="#93A9B0">AZOTEA</text>
+    <!-- caño del tanque a la canilla -->
+    <path id="pO" pathLength="1" d="M270 288V470H692" stroke="#93A9B0" stroke-width="24" stroke-linecap="butt"/>
+    <path id="pI" pathLength="1" d="M270 288V470H692" stroke="#071C26" stroke-width="16" stroke-linecap="butt"/>
+    <path id="flow" d="M270 292V470H694" stroke="#5FD0C1" stroke-width="5" stroke-dasharray="10 22"/>
+    <!-- tanque -->
+    <path id="patas" pathLength="1" d="M160 290V300M380 290V300" stroke="#93A9B0" stroke-width="9" stroke-linecap="butt"/>
+    <g clip-path="url(#cTq)">
+      <rect id="tqW" x="100" y="130" width="340" height="170" fill="rgba(95,208,193,.38)"/>
+      <path id="tqS" d="M100 130H440" stroke="#C9F2EC" stroke-width="3" opacity=".7"/>
+      <g id="part" fill="#C7A46A"></g>
+      <g id="sed" fill="#B8975A"></g>
+    </g>
+    <path id="tq" pathLength="1" d="M110 100V268a22 22 0 0 0 22 22H408a22 22 0 0 0 22-22V100" stroke="#C9D6D6" stroke-width="4"/>
+    <g id="polvo" fill="#C7A46A"></g>
+    <rect id="tapa" x="98" y="82" width="344" height="18" rx="6" fill="#0B2733" stroke="#C9D6D6" stroke-width="4"/>
+    <!-- canilla, chorro y vaso -->
+    <path id="fau" pathLength="1" d="M688 470H742a26 26 0 0 1 26 26V514" stroke="#C9D6D6" stroke-width="14" stroke-linecap="butt"/>
+    <path id="fauH" pathLength="1" d="M716 462V438M700 438H732" stroke="#C9D6D6" stroke-width="6"/>
+    <path id="chorro" d="M768 516V628" stroke="#5FD0C1" stroke-width="6" stroke-dasharray="16 10"/>
+    <g clip-path="url(#cVa)"><rect id="vaW" x="728" y="630" width="80" height="0" fill="rgba(95,208,193,.38)"/><g id="partV" fill="#C7A46A"></g></g>
+    <path id="vaso" pathLength="1" d="M731 554L742 632H794L805 554" stroke="#C9D6D6" stroke-width="4"/>
+    <!-- olor (señal 1) -->
+    <g id="odor"></g>
+    <text id="lOlor" x="826" y="500" font-weight="800" font-size="30" letter-spacing="3" fill="#E2CD96">OLOR</text>
+    <!-- etiquetas -->
+    <g id="lTan"><path d="M436 172H462" stroke="#C9D6D6" stroke-width="2.2"/><text x="470" y="182" font-weight="800" font-size="30" letter-spacing="3" fill="#EEF3F1">TANQUE</text></g>
+    <text id="lCan" x="716" y="622" text-anchor="end" font-weight="800" font-size="28" letter-spacing="3" fill="#EEF3F1">TU CANILLA</text>
+    <g id="lRes"><path d="M404 276l58-14h8" stroke="#E2CD96" stroke-width="2.2"/><text x="474" y="272" font-weight="800" font-size="30" letter-spacing="3" fill="#E2CD96">RESTOS</text></g>
+    <g id="lTap"><path d="M444 76l20-14h8" stroke="#E2CD96" stroke-width="2.2"/><text x="476" y="70" font-weight="800" font-size="30" letter-spacing="3" fill="#E2CD96">TAPA ABIERTA</text></g>
+    <!-- "acá" -->
+    <g id="aca"><path id="acaL" pathLength="1" d="M700 40C640 40 560 70 452 128" stroke="#5FD0C1" stroke-width="5"/><path id="acaP" d="M476 129L452 128L465 108" stroke="#5FD0C1" stroke-width="5"/>
+      <text x="712" y="52" font-weight="800" font-size="36" letter-spacing="3" fill="#5FD0C1">ACÁ</text></g>
+    <!-- las 3 cosas -->
+    <g id="m1"><circle cx="846" cy="588" r="24" fill="#5FD0C1"/><text x="846" y="598" text-anchor="middle" font-weight="800" font-size="28" fill="#04141C">1</text></g>
+    <g id="m2"><circle cx="380" cy="214" r="24" fill="#5FD0C1"/><text x="380" y="224" text-anchor="middle" font-weight="800" font-size="28" fill="#04141C">2</text></g>
+    <g id="m3"><circle cx="66" cy="72" r="24" fill="#5FD0C1"/><text x="66" y="82" text-anchor="middle" font-weight="800" font-size="28" fill="#04141C">3</text></g>
+    <!-- verano -->
+    <g id="sol" stroke="#E2CD96" stroke-width="5"><circle cx="820" cy="110" r="32" fill="rgba(226,205,150,.18)"/>
+      <g id="rayos"><path d="M820 56V40M820 164V180M766 110H750M874 110H890M782 72l-11-11M858 148l11 11M858 72l11-11M782 148l-11 11"/></g></g>
+    <!-- casas y edificios -->
+    <g id="casa" stroke="#5FD0C1" stroke-width="4.5"><path d="M664 196V148L708 112L752 148V196Z" fill="rgba(95,208,193,.1)"/><path d="M696 196V168H720V196"/></g>
+    <g id="edif" stroke="#5FD0C1" stroke-width="4.5"><rect x="790" y="60" width="84" height="136" rx="4" fill="rgba(95,208,193,.1)"/>
+      <path d="M808 84h14M842 84h14M808 110h14M842 110h14M808 136h14M842 136h14M820 196v-26h24v26"/></g>
+    <!-- limpio -->
+    <g id="ok"><circle cx="270" cy="196" r="46" fill="#0B2733" stroke="#5FD0C1" stroke-width="4"/><path id="okp" pathLength="1" d="M248 196l15 15 30-30" stroke="#5FD0C1" stroke-width="6"/></g>
+  </svg>
+</div>
+<script>
+const REEL={
+  pal:'audio/r03-tanque-palabras.json',
+  heads:[[null,'El agua de|tu canilla pasa|primero por *acá.*',100],[['el',0],'*El tanque.*',150],['¿Hace','¿Hace cuánto|no lo *limpiás?*',112],
+    ['Fijate','Fijate en|*tres cosas.*',120],['Una:','El agua sale|*con olor.*',110,1],['Dos:','Sale con color|*o con restos.*',100,2],
+    ['Tres:','La tapa no|*cierra bien.*',110,3],['Llega','Llega el verano:|se usa *más agua.*',96],['Mejor','Mejor que esté|*limpio.*',112],
+    ['Limpiamos','Limpiamos|tanques en casas|y *edificios.*',100]],
+  capOn:/^(tanque|olor|restos|tapa|verano|limpio|edificios|casas)/i,
+  escenas:T=>{const e={aca:T('acá:'),tanque:T('tanque.'),fij:T('Fijate'),s1:T('Una:'),s2:T('Dos:'),s3:T('Tres:'),ver:T('Llega'),sol:T('Mejor'),
+      lim:T('Limpiamos'),casas:T('casas'),edif:T('edificios.'),cierre:T('Escribinos')};
+    e.cortes=[0,e.fij,e.s1,e.s2,e.s3,e.ver,e.lim,e.cierre]; e.golpes=[e.tanque,T('olor.'),T('restos.'),T('tapa'),T('verano'),T('limpio.')]; return e;},
+  setup(){
+    const NS='http://www.w3.org/2000/svg', mk=(par,tag,at)=>{const e=document.createElementNS(NS,tag); for(const k in at) e.setAttribute(k,at[k]); $(par).appendChild(e); return e;};
+    // olor que sube suave del vaso
+    this.vol=[752,770,788].map((x,i)=>{const g=mk('odor','g',{}); g.innerHTML='<path d="M0 0c-10-14 10-28 0-42s10-28 0-42" stroke="#E2CD96" stroke-width="4.5"/>'; return {g,x,y:548,h:58,ph:i*.34};});
+    // restos: sedimento en el fondo y partículas que flotan
+    let s=7; const rnd=()=>(s=(s*9301+49297)%233280)/233280;
+    this.sed=[...Array(22)].map((_,i)=>mk('sed','ellipse',{cx:126+i*13.5+rnd()*8,cy:280+rnd()*6,rx:4+rnd()*5,ry:2.5+rnd()*2.5}));
+    this.part=[...Array(14)].map(()=>({e:mk('part','circle',{r:2.5+rnd()*3}),x:130+rnd()*280,y:rnd(),ph:rnd()*6}));
+    this.partV=[...Array(5)].map(()=>({e:mk('partV','circle',{r:2+rnd()*2}),x:745+rnd()*45,y:rnd(),ph:rnd()*6}));
+    // lo que entra por la tapa abierta (polvo y hojitas)
+    this.polvo=[...Array(7)].map((_,i)=>({e:mk('polvo','ellipse',{rx:5+rnd()*3,ry:2.5}),x:122+rnd()*70,ph:i/7}));
+  },
+  ilus(t,E){
+    // dibujo de entrada
+    draw($('losa'),io(P(t,.05,.6))); vis($('losaF'),out(P(t,.2,.6))); vis($('lAzo'),out(P(t,.5,.8)));
+    draw($('tq'),io(P(t,.1,.6))); draw($('patas'),io(P(t,.4,.6)));
+    const tp=$('tapa'), tpp=P(t,.45,.85);
+    const clean=io(P(t,E.sol+.05,E.sol+.7)), dirty=io(P(t,E.s2+.15,E.s2+.8))*(1-clean);
+    // tapa: cae en su lugar al principio; en la señal 3 se levanta torcida (no cierra) y vuelve al limpiar
+    const abre=io(P(t,E.s3+.1,E.s3+.6))*(1-io(P(t,E.sol+.1,E.sol+.5))), tiemb=abre*1.2*Math.sin(t*7);
+    tp.style.transformBox='view-box'; tp.style.transformOrigin='442px 91px'; tp.style.opacity=C(tpp*3);
+    tp.style.transform=`translateY(${(1-outB(tpp))*-26}px) rotate(${-13*abre+tiemb}deg)`;
+    const pp=io(P(t,.5,1.0)); draw($('pO'),pp); draw($('pI'),pp);
+    draw($('fau'),io(P(t,.85,1.15))); draw($('fauH'),io(P(t,1.0,1.2))); draw($('vaso'),io(P(t,.9,1.25)));
+    vis($('lTan'),out(P(t,.6,.9))); vis($('lCan'),out(P(t,1.0,1.3)));
+    // agua: limpia → con color (señal 2) → limpia; el tanque baja en verano y se vuelve a llenar
+    const mix=(a,b,k)=>a.map((x,i)=>x+(b[i]-x)*k), col=k=>{const c=mix([95,208,193,.38],[176,138,74,.55],k);return `rgba(${c[0]|0},${c[1]|0},${c[2]|0},${c[3].toFixed(3)})`;};
+    const wIn=io(P(t,.55,1.2)), lvl=288-(158-58*io(P(t,E.ver+.3,E.ver+1.8))*(1-io(P(t,E.sol+.2,E.sol+1.0))))*wIn+2*Math.sin(t*2.2);
+    $('tqW').setAttribute('y',lvl); $('tqW').setAttribute('fill',col(dirty)); $('tqS').setAttribute('d',`M100 ${lvl+1}H440`); vis($('tqS'),wIn*.7);
+    const vel=x=>1+1.4*io(P(x,E.ver+.2,E.ver+.8))*(1-io(P(x,E.sol,E.sol+.6)))-.5*io(P(x,E.s3,E.s3+.5))*(1-io(P(x,E.ver,E.ver+.4)));
+    let off=0; for(let x=0;x<t;x+=.02) off+=vel(x)*.02;
+    const fOn=out(P(t,1.0,1.3)); $('flow').style.strokeDashoffset=-off*90; vis($('flow'),fOn); $('flow').setAttribute('stroke',col(dirty).replace(/[\d.]+\)$/,'1)'));
+    const chOn=out(P(t,1.15,1.35)); $('chorro').style.strokeDashoffset=-off*160; vis($('chorro'),chOn); $('chorro').setAttribute('stroke',col(dirty).replace(/[\d.]+\)$/,'1)'));
+    const vl=630-64*io(P(t,1.25,2.2)); $('vaW').setAttribute('y',vl); $('vaW').setAttribute('height',630-vl); $('vaW').setAttribute('fill',col(dirty));
+    // restos (señal 2): sedimento en el fondo y partículas que flotan, en el tanque y en el vaso
+    this.sed.forEach((e,i)=>e.style.opacity=io(P(t,E.s2+.2+i*.015,E.s2+.6+i*.015))*(1-clean));
+    this.part.forEach(p=>{p.e.setAttribute('cx',p.x+10*Math.sin(t*.9+p.ph)); p.e.setAttribute('cy',lvl+12+((p.y+t*.05)%1)*(270-lvl)); p.e.style.opacity=dirty*.9;});
+    this.partV.forEach(p=>{p.e.setAttribute('cx',p.x+4*Math.sin(t*1.3+p.ph)); p.e.setAttribute('cy',vl+6+((p.y+t*.12)%1)*(626-vl)); p.e.style.opacity=dirty;});
+    vis($('lRes'),out(P(t,E.s2+.5,E.s2+.8))*(t<E.s3?1:0));
+    // olor (señal 1): sube suave del vaso; después queda más tenue hasta que se limpia
+    const od=io(P(t,E.s1+.05,E.s1+.7))*(1-.5*io(P(t,E.s2,E.s2+.4)))*(1-clean);
+    this.vol.forEach(w=>{const ph=(t*.32+w.ph)%1, a=sm(C(ph/.35))*(1-sm(C((ph-.55)/.45)));
+      w.g.setAttribute('transform',`translate(${w.x+3*Math.sin(t*1.6+w.ph*9)} ${w.y-4-ph*w.h})`); w.g.style.opacity=od*a;});
+    vis($('lOlor'),out(P(t,E.s1+.4,E.s1+.7))*(t<E.s2?1:0));
+    // tapa abierta (señal 3): entra polvo y hojitas
+    this.polvo.forEach(p=>{const ph=((t-E.s3)*.55+p.ph)%1; p.e.setAttribute('cx',p.x+8*Math.sin(ph*9+p.ph*7)); p.e.setAttribute('cy',20+ph*(lvl-20));
+      p.e.setAttribute('transform',`rotate(${ph*300} ${p.x} ${20+ph*(lvl-20)})`); p.e.style.opacity=t>E.s3?abre*Math.sin(Math.PI*ph):0;});
+    vis($('lTap'),out(P(t,E.s3+.5,E.s3+.8))*(t<E.ver?1:0));
+    // "acá": la flecha marca el tanque
+    const ap=io(P(t,E.aca,E.aca+.35)), aOff=1-io(P(t,E.fij-.05,E.fij+.01)); draw($('acaL'),ap); vis($('aca'),C(ap*4)*aOff);
+    $('acaP').style.opacity=C((ap-.8)*5);
+    // las 3 cosas: aparecen en "Fijate"; en cada señal se prende la suya
+    [['m1',E.s1],['m2',E.s2],['m3',E.s3]].forEach(([id,ts],i)=>{const a=E.fij+.25+i*.18; pop($(id),P(t,a,a+.3));
+      const act=t<E.s1||(t>=ts&&t<[E.s2,E.s3,E.ver][i]); $(id).style.opacity=C(P(t,a,a+.3)*3)*(act?1:.35)*(1-io(P(t,E.ver-.05,E.ver+.01)));});
+    // verano: sale el sol y el tanque baja; casas y edificios al final
+    const so=P(t,E.ver+.1,E.ver+.5); pop($('sol'),so); $('sol').style.opacity=C(so*3)*(1-io(P(t,E.lim-.05,E.lim+.01)));
+    $('rayos').style.transformBox='fill-box'; $('rayos').style.transformOrigin='center'; $('rayos').style.transform=`rotate(${t*14}deg)`;
+    pop($('casa'),P(t,E.casas-.05,E.casas+.3)); pop($('edif'),P(t,E.edif-.05,E.edif+.3));
+    // limpio: tilde
+    const kp=P(t,E.sol+.55,E.sol+.95); pop($('ok'),kp); draw($('okp'),io(P(t,E.sol+.7,E.sol+1.0)));
+  }
+};
+</script>
+<script src="motor-palabras.js"></script>
+</body></html>
