@@ -10,7 +10,7 @@ import difflib, json, os, re, subprocess, sys, unicodedata
 HERE = os.path.dirname(os.path.abspath(__file__))
 RITMO = 1.1
 GUIONES = {
-    'r01b-grasera': 'Tu grasera te avisa antes de taparse. Una: olor feo en la cocina o en el patio. Dos: la pileta desagota lento. '
+    'r01b-grasera': 'Tu grasera te avisa antes de taparse. Uno: olor feo en la cocina o en el patio. Dos: la pileta desagota lento. '
                     'Tres: gorgotea, y el agua vuelve a subir. ¿Y si no hacés nada? Se tapa. Y ahí ya es una urgencia. '
                     'Una limpieza a tiempo lo evita. Escribinos al 098 965 054.',
     'r03-tanque': 'El agua de tu canilla pasa primero por acá: el tanque. ¿Hace cuánto no lo limpiás? Fijate en tres cosas. '

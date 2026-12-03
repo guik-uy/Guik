@@ -154,8 +154,8 @@ def mezcla(reel, musica):
 # cue: (efecto, palabra tal cual en el guion, vez, segundos de corrimiento, dB). 'corte' = whoosh en cada barrido.
 CUES_PAL = {
     'r01b-grasera': [('hit', 'Tu', 0, 0, -14),
-        *[('whf', w, v, -2 / 60, -10) for w, v in (('Una:', 0), ('Dos:', 0), ('Tres:', 0), ('¿Y', 0), ('Una', 0), ('Escribinos', 0))],
-        *[('pop', w, 0, .02, -13) for w in ('Una:', 'Dos:', 'Tres:')],
+        *[('whf', w, v, -2 / 60, -10) for w, v in (('Uno:', 0), ('Dos:', 0), ('Tres:', 0), ('¿Y', 0), ('Una', 0), ('Escribinos', 0))],
+        *[('pop', w, 0, .02, -13) for w in ('Uno:', 'Dos:', 'Tres:')],
         ('drip', 'lento.', 0, 0, -16), ('drip', 'lento.', 0, .35, -18),
         ('bub', 'gorgotea,', 0, 0, -15), ('bub', 'gorgotea,', 0, .25, -17), ('bub', 'gorgotea,', 0, .5, -16),
         ('thud', 'tapa.', 0, 0, -9), ('ok', 'evita.', 0, -.2, -12), ('cta', '098', 0, -.1, -15)],

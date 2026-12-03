@@ -114,7 +114,7 @@ const T=(p,vez=0)=>{const l=W.filter(w=>w.p===p); if(!l[vez]) throw new Error('n
 let ES, HEADS, CORTES, GOLPES, TT;
 
 // titulares: cambian en una palabra; lab = señal N de 3
-const HEAD_DEF=[[null,'Tu grasera|te avisa antes|de *taparse.*',104],['Una:','Olor feo en la|*cocina o el patio.*',90,1],['Dos:','La pileta|*desagota lento.*',100,2],
+const HEAD_DEF=[[null,'Tu grasera|te avisa antes|de *taparse.*',104],['Uno:','Olor feo en la|*cocina o el patio.*',90,1],['Dos:','La pileta|*desagota lento.*',100,2],
   ['Tres:','Gorgotea o el agua|*vuelve a subir.*',86,3],['¿Y','¿Y si no|hacés *nada?*',118],['Se','*Se tapa.*',150],['Y','Y ahí ya es|una *urgencia.*',104],['Una','Una limpieza|a tiempo|*lo evita.*',104]];
 const headHTML=s=>{let em=false;return s.split('|').map(l=>l.split(' ').map(w=>{const o=w.startsWith('*'),c=w.endsWith('*');w=w.replace(/\*/g,'');if(o)em=true;
   const r=`<span class="w"${em?' style="color:var(--agua)"':''}>${w}</span>`;if(c)em=false;return r;}).join(' ')).join('<br>');};
@@ -247,7 +247,7 @@ window.renderAt=async function(t){
 
 Promise.all([fetch('audio/r01b-grasera-palabras.json').then(r=>r.json()),fetch('simbolo-limpio.json').then(r=>r.json())]).then(async([pal,j])=>{
   W=pal.palabras; DUR=W[W.length-1].fin+1.4; window.DUR=DUR;
-  ES={s1:T('Una:'),s2:T('Dos:'),s3:T('Tres:'),giro:T('¿Y'),sol:T('Una'),cierre:T('Escribinos')}; TT=T('Se')+2/60;
+  ES={s1:T('Uno:'),s2:T('Dos:'),s3:T('Tres:'),giro:T('¿Y'),sol:T('Una'),cierre:T('Escribinos')}; TT=T('Se')+2/60;
   CORTES=[0,ES.s1,ES.s2,ES.s3,ES.giro,ES.sol,ES.cierre];
   GOLPES=[T('taparse.'),T('cocina'),T('lento.'),T('vuelve'),T('tapa.'),T('urgencia.')].map(x=>x+2/60);
   HEADS=HEAD_DEF.map(([p,s,fs,lab])=>({t:p?T(p):0,s,fs,lab}));

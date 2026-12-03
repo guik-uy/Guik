@@ -116,7 +116,7 @@ Primer cliente de Aicia cerrado por Workana. Objetivo: entregar impecable y cons
 - **Entrega a Guille (2/12)**: carpeta "Reels diciembre - Catoira" con los reels 1 (01b), 3 y 4, sus portadas sin subtítulo (`reel/portadas/`, `node reel/portadas/portadas.mjs <carpeta reel> <salida>`, t = 1,9 / 2,3 / 1,3) y `reel/descripciones-reels-diciembre.txt` (descripción + hashtags de cada reel; la del 2 se escribe con el material de Fernando).
 
 ## Repaso final del reel 1 antes de subirlo (3/12)
-- Guille pidió un último repaso del video, la portada y la bio "para que esté todo perfecto". Se sube el **viernes 4 a las 19:30** (programado; Guille tiene gym). El archivo que tiene Guille es idéntico a `reel/r01b-grasera-final.mp4` (mismo md5).
+- Guille pidió un último repaso del video, la portada y la bio "para que esté todo perfecto". Se sube el **viernes 4 a las 19:30** (programado; Guille tiene gym). El archivo que tiene Guille es idéntico a `reel/r01b-grasera-final.mp4` (mismo md5). Después se cambió "Una:" por "Uno:" (sección siguiente).
 - **Archivo**: H.264 High 1080×1920, 60 fps constantes, yuv420p bt709, AAC 48 kHz estéreo, `moov` al principio (faststart), 21,7 s, 18,7 MB. −14,1 LUFS, pico real −1,5 dBTP. Sin cuadros negros ni congelados.
 - **Cuadros**: los únicos saltos son los 6 barridos, en sus palabras (`python3 reel/qa/saltos.py <video> <palabras.json>`). Textos revisados cuadro a cuadro: sin errores. Contenido entre y 328 y 1494 (fuera de lo que tapa la interfaz arriba y abajo).
 - **Interfaz de Instagram**: `node clientes/catoira/reel/qa/vista-instagram.mjs <video> <portada> "<primera línea>" t1 t2 t3 <salida.png> ["Reel N"]` → vista de ejemplo (interfaz aproximada) con 3 momentos del reel y la grilla del perfil (`reel/qa/vista-instagram-reel-1.png`). Los botones de la derecha pueden rozar la punta de "AL DESAGÜE"/"GRASERA" (terminan en x≈1000): mínimo, no se cambia. En los próximos reels, las etiquetas a la izquierda de x≈930.
@@ -125,3 +125,18 @@ Primer cliente de Aicia cerrado por Workana. Objetivo: entregar impecable y cons
 - **Descripción**: 440 caracteres, 5 hashtags (el límite que se informa desde diciembre 2025), sin caracteres raros, coincide con lo que dice el video.
 - **Bio**: desde la sesión Instagram está bloqueado (y sin iniciar sesión no muestra la bio): se le pidió a Guille una captura del perfil para compararla con la del kit.
 - Detalle que queda así: el titular de la señal 3 dice "Gorgotea **o** el agua vuelve a subir" y la voz "gorgotea, **y** el agua…" (las dos son señales; no vale un render nuevo).
+
+## Reel 1: "Una:" → "Uno:" (3/12)
+- Guille pidió cambiar el "Una:" de la señal 1 por "Uno:", en la voz y en el subtítulo. El "Una limpieza a tiempo lo evita" del final queda igual. En el reel 3 queda "Una:", porque ahí concuerda con "tres cosas".
+- **Voz**: dos tomas nuevas de ElevenLabs (misma voz y modelo) de "Tu grasera te avisa antes de taparse. Uno: olor feo en la cocina o en el patio.". Se usó la A (`reel/audio/r01b-voz-uno-toma.mp3`):
+  - el reconocedor de fonemas (wav2vec2 xlsr-53 espeak) lee "u n o" en todas las ventanas, también en la mezcla final con los efectos;
+  - con la B, la "o" final quedaba ambigua ("ɐ", "ɑu");
+  - el tono sigue la misma curva que el "Una:" original (baja de ~210–250 Hz a ~120 Hz y sube a ~127 Hz).
+- **Empalme** (`reel/empalme.py`, con el comando exacto en su encabezado): se cambia solo la palabra. No se regeneró la voz ni se volvió a correr `palabras.py`, así los tiempos aprobados quedan iguales.
+  - La "U" arranca en el mismo instante (2,461 s) y el nivel está igualado (−0,8 dB).
+  - Bordes en 2,38 s (silencio con silencio) y 2,81 s (respiración con respiración), con fundidos de 25 ms y sin clics.
+  - Cambian 22.289 muestras (2,355–2,835 s). El resto de la voz es idéntico.
+- **JSON y código**: en `audio/r01b-grasera-palabras.json` la palabra pasa a "Uno:" con los mismos tiempos (Whisper da 2,38–2,66 en las dos versiones). `r01b-plantilla.html`, `r01b-grasera.html`, `sonido.py` (efectos) y `palabras.py` (guion) dicen "Uno:".
+- **Video**: se volvieron a renderizar solo los cuadros 121–217. Cambian únicamente los 142–188 (2,35–3,12 s, el subtítulo); los demás salen idénticos bit a bit.
+  - Mismas especificaciones: 1080×1920, 60 fps, 21,7 s, 18,7 MB, −14,1 LUFS, −1,5 dBTP, faststart y los mismos 6 barridos.
+  - La portada (t = 1,9 s), la descripción y la vista de Instagram (1,2 / 9,7 / 18,6 s) no cambian.
