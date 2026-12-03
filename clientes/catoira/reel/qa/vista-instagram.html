@@ -1,0 +1,74 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Inter;src:url(inter-latin-wght-normal.woff2) format('woff2');font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#ECEFF1;font-family:Inter,sans-serif;width:2380px;padding:36px 40px 40px}
+h1{font-size:34px;font-weight:800;color:#0b1d26;margin-bottom:6px}
+p.sub{font-size:20px;color:#4a5a63;margin-bottom:26px}
+.row{display:flex;gap:36px;align-items:flex-start}
+.col{display:flex;flex-direction:column;gap:12px;align-items:center}
+.cap{font-size:21px;font-weight:700;color:#0b1d26}
+.cap span{font-weight:500;color:#5b6b73}
+.ph{width:540px;height:960px;position:relative;overflow:hidden;border-radius:26px;box-shadow:0 10px 30px rgba(0,0,0,.18);background:#000}
+.ph>img.v{position:absolute;inset:0;width:100%;height:100%}
+.ui{position:absolute;inset:0;width:1080px;height:1920px;transform:scale(.5);transform-origin:0 0;color:#fff;
+    text-shadow:0 1px 6px rgba(0,0,0,.45)}
+.grad{position:absolute;left:0;right:0;bottom:0;height:520px;background:linear-gradient(to bottom,rgba(0,0,0,0),rgba(0,0,0,.55))}
+.top{position:absolute;left:44px;top:92px;font-size:52px;font-weight:800;letter-spacing:-.5px}
+.cam{position:absolute;right:46px;top:92px;width:62px;height:62px}
+.rail{position:absolute;right:28px;top:1120px;width:108px;display:flex;flex-direction:column;align-items:center;gap:30px}
+.rail .it{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:26px;font-weight:600}
+.rail svg{width:66px;height:66px;filter:drop-shadow(0 1px 4px rgba(0,0,0,.5))}
+.aud{width:64px;height:64px;border-radius:12px;border:4px solid #fff;overflow:hidden;background:#0a2c4e}
+.aud img{width:100%;height:100%}
+.info{position:absolute;left:36px;right:160px;top:1590px}
+.who{display:flex;align-items:center;gap:18px;font-size:33px;font-weight:700}
+.who img{width:72px;height:72px;border-radius:50%;border:2px solid rgba(255,255,255,.8)}
+.seg{border:2px solid rgba(255,255,255,.85);border-radius:14px;padding:6px 20px;font-size:28px;font-weight:700}
+.txt{margin-top:22px;font-size:31px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.txt b{color:rgba(255,255,255,.75);font-weight:600}
+.mus{margin-top:16px;font-size:27px;opacity:.95}
+/* grilla del perfil */
+.prof{width:540px;height:960px;border-radius:26px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.18);overflow:hidden;position:relative;font-family:Inter}
+.ptop{padding:26px 22px 0;font-size:24px;font-weight:800;color:#111}
+.phead{display:flex;align-items:center;gap:22px;padding:18px 22px}
+.phead img{width:120px;height:120px;border-radius:50%}
+.stats{display:flex;gap:26px;font-size:17px;color:#111}
+.stats b{display:block;font-size:20px}
+.bio{padding:0 22px;font-size:16px;line-height:1.35;color:#111}
+.bio .cat{color:#737373}
+.tabs{display:flex;justify-content:space-around;border-top:1px solid #ddd;margin-top:16px;padding:12px 0;font-size:15px;color:#999}
+.tabs .on{color:#111;font-weight:700;border-bottom:2px solid #111;padding-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.tile{aspect-ratio:3/4;background:#d9dee1;position:relative;overflow:hidden}
+.tile img{position:absolute;width:100%;top:50%;transform:translateY(-50%)}
+.tile .ph2{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;color:#7a868c;padding:8px}
+.tile .rl{position:absolute;right:8px;top:8px;width:22px;height:22px}
+.note{font-size:18px;color:#5b6b73;max-width:2300px;margin-top:22px;line-height:1.4}
+</style></head><body>
+<h1>{{TITULO}} · Así se ve en Instagram</h1>
+<p class="sub">Vista de ejemplo: la interfaz de Instagram está dibujada aproximada (cambia un poco según el celular). Sirve para controlar que nada importante quede tapado.</p>
+<div class="row" id="row"></div>
+<p class="note">Lo importante del reel (titular, subtítulos, logo y el botón con el número) queda fuera de lo que tapa Instagram: arriba el título "Reels", a la derecha los botones y abajo el usuario y la descripción. En la grilla del perfil, Instagram muestra el centro de la portada en 3:4 y el titular entra entero. La bio es la del kit: falta compararla con la que tiene hoy el perfil.</p>
+<script>
+const heart='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9"><path d="M12 20.5s-7.5-4.6-9.3-9.1C1.5 8.2 3.6 4.8 7 4.8c2 0 3.6 1.1 5 2.9 1.4-1.8 3-2.9 5-2.9 3.4 0 5.5 3.4 4.3 6.6-1.8 4.5-9.3 9.1-9.3 9.1z"/></svg>';
+const com='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9"><path d="M20.7 16.5A9 9 0 1 0 17 20.1L21.5 21z" stroke-linejoin="round"/></svg>';
+const rep='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg>';
+const sh='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"><path d="M22 3L9.2 10.1M22 3l-7 18-3.8-8.9L2 8.6z"/></svg>';
+const more='<svg viewBox="0 0 24 24" fill="#fff"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>';
+const cam='<svg class="cam" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.8l1.5-2h6.4l1.5 2h1.8A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="13" r="3.8"/></svg>';
+function reel(src, cap, sub){return `<div class="col"><div class="ph"><img class="v" src="${src}"><div class="ui"><div class="grad"></div>
+<div class="top">Reels</div>${cam}
+<div class="rail"><div class="it">${heart}</div><div class="it">${com}</div><div class="it">${rep}</div><div class="it">${sh}</div><div class="it">${more}</div><div class="aud"><img src="avatar.png"></div></div>
+<div class="info"><div class="who"><img src="avatar.png">a.servicios.integrales<span class="seg">Seguir</span></div>
+<div class="txt">{{CAPTION}} <b>… más</b></div><div class="mus">♫ a.servicios.integrales · Audio original</div></div>
+</div></div><div class="cap">${cap} <span>${sub}</span></div></div>`}
+const prof=`<div class="col"><div class="prof"><div class="ptop">a.servicios.integrales</div>
+<div class="phead"><img src="avatar.png"><div class="stats"><div><b>–</b>publicaciones</div><div><b>–</b>seguidores</div><div><b>–</b>seguidos</div></div></div>
+<div class="bio"><b>A. Servicios Integrales Catoira · Sanitaria</b><br>Sanitaria · Construcción · Mantenimiento<br>No ponemos parches. Resolvemos de raíz.<br>📍 Montevideo y Ciudad de la Costa<br>👇 Consultá por WhatsApp<br><span style="color:#00376b;font-weight:600">wa.me/59898965054</span></div>
+<div class="tabs"><span class="on">Publicaciones</span><span>Reels</span><span>Etiquetas</span></div>
+<div class="grid"><div class="tile"><img src="portada.png"><svg class="rl" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M10 9.5v5l4.3-2.5z" fill="#fff"/></svg></div>
+<div class="tile"><div class="ph2">publicación anterior</div></div><div class="tile"><div class="ph2">publicación anterior</div></div>
+<div class="tile"><div class="ph2">publicación anterior</div></div><div class="tile"><div class="ph2"></div></div><div class="tile"><div class="ph2"></div></div></div>
+</div><div class="cap">Perfil <span>· portada en la grilla (3:4) · bio del kit</span></div></div>`;
+document.getElementById('row').innerHTML = reel('f1.png','Arranque','· {{T1}} s')+reel('f2.png','Mitad','· {{T2}} s')+reel('f3.png','Cierre','· {{T3}} s')+prof;
+</script></body></html>
