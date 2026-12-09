@@ -149,5 +149,5 @@ Primer cliente de Aicia cerrado por Workana. Objetivo: entregar impecable y cons
 
 ## Trabajos realizados (9/12)
 - `trabajos/trabajos.html` → `node clientes/catoira/render.mjs trabajos/trabajos.html` → `trabajos/<nn-trabajo>/` (carrusel 1080×1350 + historia 1080×1920; QA de zona segura). Fotos reales de Fernando en `trabajos/<nn-trabajo>/fotos/` (giradas con EXIF, autocontraste y enfoque suaves). Textos para copiar en `textos.txt`.
-- Reparto: Guille sube el carrusel y la historia a Instagram (y la suma a la destacada "Trabajos"); Fernando sube la misma historia a su estado de WhatsApp.
+- Reparto (decidido por Guille): Instagram = carrusel de 6 + UNA historia (la que va a la destacada "Trabajos", para no llenarla); WhatsApp = las 6 del carrusel en vertical 1080×1920 (`estado-1…6`, sin "Deslizá"), las sube Fernando en orden.
 - **01 · Inodoro y bidé (8/12)**: estaban separados de la pared y perdían agua; se retiraron, se cambiaron las piezas rotas que habían quedado puestas, nuevas fijaciones en el piso, recolocados y conectados contra la pared a la distancia del fabricante (palabras de Fernando). Carrusel de 6: portada antes/después → así estaba → la causa → qué hicimos (con Fernando trabajando, de espaldas) → así quedó → contacto. Hay un video de 11 s del después (no está en el repo), que sirve para el reel 2.
