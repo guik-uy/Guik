@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Trabajo realizado · Inodoro y bidé · A. Servicios Integrales Catoira</title>
+<!-- Presentación del trabajo para Fernando. Render: node clientes/catoira/propuesta/render-propuesta.mjs ../trabajos/01-inodoro-bide/presentacion.html ../trabajos/01-inodoro-bide/trabajo-inodoro-bide-catoira.pdf -->
+<style>
+@font-face{font-family:Inter;src:url(../../fonts/inter-latin-wght-normal.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:Montserrat;src:url(../../fonts/montserrat-latin-wght-normal.woff2) format('woff2');font-weight:100 900}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--noche:#04141C;--petroleo:#0A2C4E;--verde:#13857F;--agua:#5FD0C1;--hueso:#EEF3F1;--texto:#1B2A30;--gris:#55666C;--linea:#DCE6E4}
+body{font-family:Inter,sans-serif;font-size:11.2pt;line-height:1.55;color:var(--texto);background:#fff}
+.page{width:210mm;height:297mm;padding:20mm 20mm 18mm;page-break-after:always;position:relative;overflow:hidden}
+.page:last-child{page-break-after:auto}
+.kick{font:700 8.6pt/1 Inter;letter-spacing:.2em;text-transform:uppercase;color:var(--verde)}
+h1{font:800 27pt/1.08 Montserrat,sans-serif;color:var(--petroleo);letter-spacing:-.01em;margin-top:4mm}
+h1 em{font-style:normal;color:var(--verde)}
+h2{font:800 15pt/1.2 Montserrat,sans-serif;color:var(--petroleo);margin:9mm 0 3mm}
+.lead{font-size:12.6pt;color:var(--gris);margin-top:5mm;max-width:160mm}
+p+p{margin-top:3mm}
+b{color:var(--petroleo)}
+ul.l{list-style:none;margin-top:2mm}
+ul.l li{position:relative;padding-left:7mm;margin:2.2mm 0}
+ul.l li:before{content:"";position:absolute;left:0;top:2.2mm;width:3mm;height:3mm;border-radius:50%;background:var(--agua)}
+.pie{position:absolute;left:20mm;right:20mm;bottom:10mm;display:flex;justify-content:space-between;font-size:8pt;color:#8A989C;border-top:1px solid var(--linea);padding-top:3mm}
+
+/* portada */
+.portada{background:var(--noche);color:var(--hueso);padding:0}
+.portada:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 45% at 75% 30%,rgba(19,133,127,.35),transparent 70%)}
+.portada:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(95,208,193,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(95,208,193,.07) 1px,transparent 1px);background-size:12mm 12mm;-webkit-mask-image:radial-gradient(80% 70% at 70% 35%,#000,transparent 75%)}
+.portada .in{position:relative;z-index:1;padding:30mm 20mm 0}
+.portada .kick{color:var(--agua)}
+.portada h1{color:#fff;font-size:38pt;margin-top:8mm}
+.portada h1 em{color:var(--agua)}
+.portada .lead{color:#BFD0CF;font-size:14pt;max-width:140mm}
+.portada .datos{position:absolute;z-index:1;left:20mm;right:20mm;bottom:22mm;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6mm;border-top:1px solid rgba(95,208,193,.35);padding-top:7mm}
+.portada .datos span{display:block;font:700 7.8pt/1 Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--agua);margin-bottom:2.5mm}
+.portada .datos div{font-size:11pt;color:var(--hueso)}
+
+/* reel de muestra */
+.muestra{display:grid;grid-template-columns:52mm 1fr;gap:10mm;align-items:start;margin-top:7mm}
+.cel{width:52mm;border-radius:7mm;border:2.2mm solid #0d1d24;overflow:hidden;box-shadow:0 8mm 16mm -8mm rgba(4,20,28,.45)}
+.cel img{display:block;width:100%}
+.cap{font-size:8.6pt;color:var(--gris);margin-top:2.5mm;text-align:center;width:52mm}
+.ing{display:grid;grid-template-columns:1fr 1fr;gap:3.5mm}
+.ing div{border:1px solid var(--linea);border-radius:3.5mm;padding:3.5mm 4mm}
+.ing b{display:block;font:800 10.4pt/1.25 Montserrat,sans-serif;margin-bottom:1mm}
+.ing span{font-size:9.6pt;color:var(--gris);line-height:1.45;display:block}
+
+/* temas */
+.temas{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:3mm}
+.tema{background:#F3F7F6;border-radius:4mm;padding:4.5mm 5mm}
+.tema b{display:block;font:800 11pt/1.25 Montserrat,sans-serif;margin-bottom:1.2mm}
+.tema .para{font-size:8pt;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--verde);display:block;margin-bottom:1.5mm}
+.tema i{font-style:normal;display:block;font-size:9.6pt;color:var(--gris);margin-top:1.5mm;line-height:1.45}
+table.mes{width:100%;border-collapse:collapse;margin-top:3mm;font-size:10.4pt}
+table.mes td{padding:3mm 2mm;border-bottom:1px solid var(--linea);vertical-align:top}
+table.mes td:first-child{width:24mm;font-weight:800;color:var(--petroleo)}
+table.mes td:nth-child(2){width:44mm;color:var(--verde);font-weight:700}
+
+/* planes */
+.planes{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:7mm}
+.plan{border:1.5px solid var(--linea);border-radius:5mm;padding:7mm 6.5mm 6mm;position:relative}
+.plan.rec{border:2px solid var(--verde);background:linear-gradient(180deg,#F1FAF8,#fff 45%)}
+.plan .badge{position:absolute;top:-3.4mm;left:6.5mm;background:var(--verde);color:#fff;font:700 7.6pt/1 Inter;letter-spacing:.12em;text-transform:uppercase;padding:1.8mm 3mm;border-radius:2mm}
+.plan .nom{font:800 15pt/1 Montserrat,sans-serif;color:var(--petroleo)}
+.plan .frec{font-size:10pt;color:var(--gris);margin-top:2mm}
+.plan .precio{font:800 25pt/1 Montserrat,sans-serif;color:var(--petroleo);margin-top:6mm}
+.plan .precio small{font:600 10pt Inter;color:var(--gris)}
+.plan .por{font-size:9.4pt;color:var(--verde);font-weight:700;margin-top:2mm}
+.plan ul{margin-top:4mm}
+.plan li{font-size:10pt;margin:1.6mm 0}
+.incluye{margin-top:7mm;background:#F3F7F6;border-radius:4mm;padding:5mm 6mm;display:grid;grid-template-columns:1fr 1fr;gap:1mm 8mm;font-size:10pt}
+.incluye .t{grid-column:1/-1;font:800 11pt Montserrat,sans-serif;color:var(--petroleo);margin-bottom:1.5mm}
+.incluye div:not(.t){position:relative;padding-left:6mm}
+.incluye div:not(.t):before{content:"✓";position:absolute;left:0;color:var(--verde);font-weight:800}
+.suelto{margin-top:5mm;font-size:10.2pt;color:var(--gris)}
+
+/* condiciones */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:9mm}
+.pasos{counter-reset:p;margin-top:3mm}
+.pasos div{counter-increment:p;position:relative;padding-left:11mm;margin:3.5mm 0;font-size:10.6pt}
+.pasos div:before{content:counter(p);position:absolute;left:0;top:0;width:7.5mm;height:7.5mm;border-radius:50%;background:var(--petroleo);color:#fff;font:800 10pt/7.5mm Montserrat;text-align:center}
+.nota{margin-top:6mm;border-left:1.2mm solid var(--agua);background:#F1FAF8;padding:4mm 5mm;border-radius:2mm;font-size:10.2pt}
+.firma{margin-top:12mm;display:flex;justify-content:space-between;align-items:flex-end}
+.firma b{display:block;font:800 13pt Montserrat,sans-serif}
+.firma span{font-size:10pt;color:var(--gris)}
+</style>
+<style>
+.fila{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:4mm}
+.caja{background:#F3F7F6;border-radius:4mm;padding:4.5mm 5mm;font-size:10pt;color:var(--gris);line-height:1.45}
+.caja b{display:block;font:800 11pt/1.25 Montserrat,sans-serif;margin-bottom:1.2mm}
+.cita{margin-top:7mm;border-left:1.2mm solid var(--verde);background:#F1FAF8;padding:5mm 6mm;border-radius:2mm;font-size:10.6pt}
+.plan2{display:grid;grid-template-columns:1fr 50mm;gap:9mm;align-items:start;margin-top:2mm}
+.etapa{border:1.5px solid var(--linea);border-radius:4mm;padding:5mm 5.5mm;margin-top:4mm}
+.etapa .tag{font:700 7.8pt/1 Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--verde)}
+.etapa b.t{display:block;font:800 12.5pt/1.25 Montserrat,sans-serif;margin:2mm 0 1mm}
+.etapa ul.l li{font-size:10pt;margin:1.6mm 0}
+.cel.s{width:50mm}
+.cap.s{width:50mm}
+.precio1{display:flex;align-items:flex-end;gap:8mm;margin-top:7mm;border:2px solid var(--verde);background:linear-gradient(180deg,#F1FAF8,#fff 60%);border-radius:5mm;padding:7mm 7mm 6mm}
+.precio1 .n{font:800 25pt/1 Montserrat,sans-serif;color:var(--petroleo);white-space:nowrap;flex-shrink:0}
+.precio1 .n small{font:600 10pt Inter;color:var(--gris)}
+.precio1 .d{font-size:10.2pt;color:var(--gris);line-height:1.5}
+.precio1 .d b{font-family:Montserrat;font-weight:800}
+.total{margin-top:4mm;font-size:10.4pt;color:var(--gris)}
+</style>
+<style>
+.donde{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm;margin-top:4mm}
+.donde div{border:1.5px solid var(--linea);border-radius:4mm;padding:4.5mm 4.5mm 4mm;font-size:10pt;color:var(--gris);line-height:1.45}
+.donde span{display:block;font:700 7.6pt/1 Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--verde);margin-bottom:2mm}
+.donde b{display:block;font:800 12pt/1.2 Montserrat,sans-serif;margin-bottom:1.5mm}
+.donde i{display:block;font-style:normal;font-weight:700;color:var(--verde);margin-top:2.5mm}
+.hero{display:flex;gap:8mm;align-items:flex-end;justify-content:center;margin-top:9mm}
+.hero img{display:block;border-radius:3mm;box-shadow:0 8mm 16mm -8mm rgba(4,20,28,.45)}
+.hero .cel{width:50mm}
+.hero .cel img{border-radius:0;box-shadow:none;width:100%}
+.capt{font-size:8.6pt;color:var(--gris);text-align:center;margin-top:2.5mm}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-top:5mm}
+.grid3 figure{position:relative}
+.grid3 img{display:block;width:100%;border-radius:2.5mm;box-shadow:0 4mm 10mm -5mm rgba(4,20,28,.4)}
+.grid3 figcaption{font-size:8.4pt;color:var(--gris);margin-top:1.8mm;text-align:center}
+.grid3 figcaption b{color:var(--verde)}
+.est{grid-template-columns:repeat(3,44mm);justify-content:center;gap:6mm 7mm;margin-top:9mm}
+.num{position:absolute;left:-2.5mm;top:-2.5mm;width:8mm;height:8mm;border-radius:50%;background:var(--petroleo);color:#fff;font:800 10pt/8mm Montserrat;text-align:center}
+.texto{margin-top:5mm;background:#F3F7F6;border-radius:4mm;padding:4.5mm 5.5mm;font-size:9.8pt;line-height:1.5;white-space:pre-line}
+.texto .t{display:block;font:800 10.4pt Montserrat,sans-serif;color:var(--petroleo);margin-bottom:1.5mm;white-space:normal}
+</style></head>
+<body>
+<section class="page">
+  <div class="kick">Trabajo realizado · Inodoro y bidé</div>
+  <h1>Tu primer trabajo, <em>listo para publicar.</em></h1>
+  <p class="lead">Lo armé con las fotos que me pasaste. Mirá cómo queda y, si está todo bien, lo publicamos.</p>
+  <h2>Dónde sale</h2>
+  <div class="donde">
+    <div><span>Instagram</span><b>Publicación</b>6 imágenes que se deslizan, con el antes, la causa, qué hicimos y el después.<i>La subo yo.</i></div>
+    <div><span>Instagram</span><b>Historia</b>Queda guardada en la destacada "Trabajos" de tu perfil.<i>La subo yo.</i></div>
+    <div><span>WhatsApp</span><b>Estados</b>Las mismas 6 imágenes, en vertical para que se vean a pantalla completa.<i>Los subís vos.</i></div>
+  </div>
+  <div class="hero">
+    <div><img src="vista/carrusel-1-portada.jpg" style="width:84mm"><div class="capt">La primera imagen de la publicación</div></div>
+    <div><div class="cel"><img src="vista/historia-inodoro-bide.jpg"></div><div class="capt">La historia</div></div>
+  </div>
+  <div class="pie"><span>Trabajo realizado · Inodoro y bidé · A. Servicios Integrales Catoira</span><span>1 / 3</span></div>
+</section>
+
+<section class="page">
+  <div class="kick">Instagram · La subo yo</div>
+  <h1>La publicación, <em>imagen por imagen.</em></h1>
+  <div class="grid3"><figure><img src="vista/carrusel-1-portada.jpg"><figcaption><b>1</b> · Portada</figcaption></figure><figure><img src="vista/carrusel-2-antes.jpg"><figcaption><b>2</b> · Así estaba</figcaption></figure><figure><img src="vista/carrusel-3-la-causa.jpg"><figcaption><b>3</b> · La causa</figcaption></figure><figure><img src="vista/carrusel-4-que-hicimos.jpg"><figcaption><b>4</b> · Qué hicimos</figcaption></figure><figure><img src="vista/carrusel-5-despues.jpg"><figcaption><b>5</b> · Así quedó</figcaption></figure><figure><img src="vista/carrusel-6-contacto.jpg"><figcaption><b>6</b> · Contacto</figcaption></figure></div>
+  <div class="texto"><span class="t">El texto que va debajo de la publicación</span>Inodoro y bidé mal instalados: separados de la pared y perdiendo agua 💧
+Así lo resolvimos 👇
+1️⃣ Retiramos los dos artefactos.
+2️⃣ Cambiamos las piezas rotas que habían quedado puestas: por ahí perdía.
+3️⃣ Hicimos nuevas fijaciones en el piso.
+4️⃣ Los volvimos a colocar y conectar, pegados a la pared y a la distancia que recomienda el fabricante.
+¿Tu inodoro o bidé se mueve, está separado de la pared o pierde agua? Escribinos y lo vemos.
+📲 WhatsApp: 098 965 054 · 📍 Montevideo y Ciudad de la Costa</div>
+  <div class="pie"><span>Trabajo realizado · Inodoro y bidé · A. Servicios Integrales Catoira</span><span>2 / 3</span></div>
+</section>
+
+<section class="page">
+  <div class="kick">WhatsApp · Los subís vos</div>
+  <h1>Tus estados, <em>en orden.</em></h1>
+  <div class="grid3 est"><figure><span class="num">1</span><img src="vista/estado-1-portada.jpg"></figure><figure><span class="num">2</span><img src="vista/estado-2-antes.jpg"></figure><figure><span class="num">3</span><img src="vista/estado-3-la-causa.jpg"></figure><figure><span class="num">4</span><img src="vista/estado-4-que-hicimos.jpg"></figure><figure><span class="num">5</span><img src="vista/estado-5-despues.jpg"></figure><figure><span class="num">6</span><img src="vista/estado-6-contacto.jpg"></figure></div>
+  <h2 style="margin-top:7mm">Cómo subirlos</h2>
+  <div class="pasos">
+    <div>Guardá las 6 imágenes en tu celular. Te las mando por WhatsApp.</div>
+    <div>En WhatsApp, entrá a <b>Novedades</b> (donde están los estados) y agregá un estado nuevo.</div>
+    <div>Elegí las 6 imágenes <b>en orden, de la 1 a la 6</b>. En la primera, pegá el texto que te mando.</div>
+  </div>
+  <div class="pie"><span>Trabajo realizado · Inodoro y bidé · A. Servicios Integrales Catoira</span><span>3 / 3</span></div>
+</section>
+</body></html>
