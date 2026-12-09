@@ -143,6 +143,6 @@ Primer cliente de Aicia cerrado por Workana. Objetivo: entregar impecable y cons
 
 ## Propuesta "Movimiento semanal" (9/12)
 - Fernando (audios del 8/12) pidió algo corto a mitad de semana, como trabajos realizados, también para los estados de WhatsApp, fuera del presupuesto. Contó que consiguió un cliente con abono que lo tuvo en cuenta por cómo se ve su WhatsApp.
-- `propuesta/propuesta-movimiento.html` → `node clientes/catoira/propuesta/render-propuesta.mjs propuesta-movimiento.html propuesta-movimiento-catoira.pdf` (4 págs A4, misma identidad que la de reels; el render ahora acepta entrada y salida).
+- `propuesta/propuesta-movimiento.html` → `node clientes/catoira/propuesta/render-propuesta.mjs propuesta-movimiento.html propuesta-movimiento-catoira.pdf` (2 págs A4, simple y resumida a pedido de Guille; misma identidad que la de reels; el render acepta entrada y salida). Guille sube a Instagram; Fernando sube los estados de WhatsApp con la pieza que le manda Guille.
 - Fernando ya le pasó a Guille fotos y videos de trabajos hechos (no están en el repo todavía): la propuesta dice que con ese material se arranca ya.
 - Plan: de regalo, una pieza "Seguinos en Instagram" para el estado + un mensaje para lista de difusión. Todas las semanas (miércoles), 1 trabajo realizado con antes y después (plantilla `piezas/historias/trabajos-plantilla-antes-despues.png`) para Instagram y estado de WhatsApp. UYU 1.600/mes (precio sugerido, lo decide Guille); con Arranque, UYU 5.200/mes.
