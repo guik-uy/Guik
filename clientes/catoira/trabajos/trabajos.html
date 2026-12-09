@@ -1,0 +1,153 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Catoira · trabajos realizados</title>
+<!-- Trabajos realizados de Fernando: carrusel de Instagram (1080×1350) + historia (1080×1920, destacada "Trabajos" y estado de WhatsApp).
+     Render: node clientes/catoira/render.mjs trabajos/trabajos.html  → trabajos/<nn-trabajo>/*.png
+     Fotos: trabajos/<nn-trabajo>/fotos/ (fotos reales de Fernando, giradas y con un ajuste suave). -->
+<link rel="stylesheet" href="../piezas/estilo.css">
+<style>
+/* ---------- Carrusel 1080×1350 (texto dentro de 80–1000 por el recorte 3:4 de la grilla) ---------- */
+.post{width:1080px;height:1350px}
+.post .brand{position:absolute;left:80px;top:76px;display:flex;align-items:center;gap:18px}
+.post .brand .sym{width:64px}
+.post .brand b{font:800 21px/1.1 Montserrat;letter-spacing:-.005em}
+.post .brand b span{display:block;font:600 15px/1 Inter;letter-spacing:.15em;color:var(--gris);text-transform:uppercase;margin-top:7px}
+.post .tx{position:absolute;left:80px;right:80px;top:200px}
+.post .tx .lab{font-size:22px;margin-bottom:26px}
+.post .h{font-size:96px}
+.post .tx p{margin-top:30px;font:400 34px/1.4 Inter;color:var(--suave);max-width:900px}
+.post .tx p b{color:var(--hueso);font-weight:600}
+.post .ft{position:absolute;left:80px;right:80px;bottom:66px;display:flex;justify-content:space-between;font:600 19px/1 Inter;letter-spacing:.15em;text-transform:uppercase;color:var(--gris)}
+.post .ft b{color:var(--agua)}
+/* fotos reales */
+.foto{position:absolute;border-radius:26px;overflow:hidden;border:2px solid rgba(95,208,193,.32);box-shadow:0 34px 70px -28px rgba(0,0,0,.75);background:#0B2733}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.foto::after{content:"";position:absolute;inset:0;border-radius:24px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),inset 0 -80px 80px -60px rgba(4,20,28,.55)}
+.chip{position:absolute;z-index:2;left:20px;top:20px;font:700 19px/1 Inter;letter-spacing:.15em;text-transform:uppercase;padding:12px 17px;border-radius:999px;background:rgba(4,20,28,.8);color:var(--agua);border:1.5px solid rgba(95,208,193,.55)}
+.chip.ok{background:linear-gradient(180deg,#77DCCD,#4FC2B3);color:#04141C;border-color:transparent}
+.post .steps{position:absolute;left:510px;right:80px;display:flex;flex-direction:column;gap:16px}
+.post .steps .glass{display:grid;grid-template-columns:52px 1fr;gap:22px;align-items:center;padding:24px 26px;border-radius:24px}
+.post .steps i{font:800 24px/52px Montserrat;font-style:normal;width:52px;height:52px;border-radius:50%;text-align:center;color:#04141C;background:linear-gradient(180deg,#77DCCD,#4FC2B3)}
+.post .steps b{font:600 29px/1.25 Inter;letter-spacing:-.01em}
+.post .pill{position:absolute;left:80px}
+
+/* ---------- Historia 1080×1920 (zona segura de IG: y 250–1620, x 64–1016) ---------- */
+.story{width:1080px;height:1920px}
+.story .col{position:absolute;left:80px;right:80px;top:262px;bottom:300px;display:flex;flex-direction:column}
+.story .top{display:flex;align-items:center;gap:20px}
+.story .top .sym{width:62px}
+.story .top b{font:800 25px/1.15 Montserrat;letter-spacing:-.005em}
+.story .top b span{display:block;font:600 19px/1 Inter;letter-spacing:.16em;color:var(--agua);text-transform:uppercase;margin-top:7px}
+.story .h{font-size:84px;margin-top:auto}
+.story .ph{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.story .ph .foto{position:relative;height:600px}
+.story .list{margin-top:30px;display:flex;flex-direction:column;gap:12px}
+.story .it{display:grid;grid-template-columns:58px 1fr;gap:26px;align-items:center;padding:22px 30px;border-radius:26px}
+.story .it svg{width:58px;height:58px}
+.story .it b{display:block;font:600 31px/1.2 Inter;letter-spacing:-.01em}
+.story .it span{display:block;font:400 25px/1.3 Inter;color:var(--suave);margin-top:5px}
+.story .cta{margin-top:34px;margin-bottom:auto;align-self:flex-start}
+</style></head><body>
+
+<!-- ================= 01 · INODORO Y BIDÉ (8/12/2026) ================= -->
+<!-- 1 · Portada: antes y después -->
+<section class="post stage" data-file="01-inodoro-bide/carrusel-1-portada.png" data-safe="80,60,1000,1290" style="--lx:78%;--ly:14%">
+  <i class="mark tl" style="left:46px;top:46px"></i><i class="mark tr" style="right:46px;top:46px"></i><i class="mark bl" style="left:46px;bottom:46px"></i><i class="mark br" style="right:46px;bottom:46px"></i>
+  <div class="brand abs"><svg class="sym" data-sym="claro"></svg><b>A. Servicios Integrales Catoira<span>Trabajo realizado</span></b></div>
+  <div class="tx abs"><div class="h">Inodoro y bidé,<br><em>mal instalados.</em></div>
+    <p>Estaban separados de la pared y perdían agua. <b>Así lo resolvimos.</b></p></div>
+  <div class="foto" style="left:80px;top:560px;width:449px;height:640px"><span class="chip">Antes</span><img src="01-inodoro-bide/fotos/antes-arriba.jpg" style="object-position:50% 62%"></div>
+  <div class="foto" style="left:551px;top:560px;width:449px;height:640px"><span class="chip ok">Después</span><img src="01-inodoro-bide/fotos/despues-inodoro.jpg" style="object-position:50% 30%"></div>
+  <div class="ft abs"><span>Montevideo · Ciudad de la Costa</span><b>Deslizá →</b></div>
+</section>
+
+<!-- 2 · Así estaba -->
+<section class="post stage" data-file="01-inodoro-bide/carrusel-2-antes.png" data-safe="80,60,1000,1290" style="--lx:22%;--ly:14%">
+  <i class="mark tl" style="left:46px;top:46px"></i><i class="mark tr" style="right:46px;top:46px"></i><i class="mark bl" style="left:46px;bottom:46px"></i><i class="mark br" style="right:46px;bottom:46px"></i>
+  <div class="brand abs"><svg class="sym" data-sym="claro"></svg><b>A. Servicios Integrales Catoira<span>Trabajo realizado</span></b></div>
+  <div class="tx abs"><div class="lab">Antes</div><div class="h">Así <em>estaba.</em></div>
+    <p>El inodoro y el bidé quedaron <b>separados de la pared</b>, y había pérdida de agua.</p></div>
+  <div class="foto" style="left:80px;top:560px;width:920px;height:640px"><img src="01-inodoro-bide/fotos/antes-separado.jpg" style="object-position:40% 50%"></div>
+  <div class="ft abs"><span>Montevideo · Ciudad de la Costa</span><b>Deslizá →</b></div>
+</section>
+
+<!-- 3 · La causa -->
+<section class="post stage" data-file="01-inodoro-bide/carrusel-3-la-causa.png" data-safe="80,60,1000,1290" style="--lx:80%;--ly:16%">
+  <i class="mark tl" style="left:46px;top:46px"></i><i class="mark tr" style="right:46px;top:46px"></i><i class="mark bl" style="left:46px;bottom:46px"></i><i class="mark br" style="right:46px;bottom:46px"></i>
+  <div class="brand abs"><svg class="sym" data-sym="claro"></svg><b>A. Servicios Integrales Catoira<span>Trabajo realizado</span></b></div>
+  <div class="tx abs"><div class="lab">La causa</div><div class="h">Piezas rotas que<br><em>quedaron puestas.</em></div>
+    <p>Por ahí se perdía el agua. <b>Había que cambiarlas.</b></p></div>
+  <div class="foto" style="left:80px;top:600px;width:580px;height:600px"><span class="chip">En la pared</span><img src="01-inodoro-bide/fotos/causa-pared.jpg" style="object-position:4% 50%"></div>
+  <div class="foto" style="left:682px;top:600px;width:318px;height:600px"><img src="01-inodoro-bide/fotos/causa-pieza.jpg" style="object-position:50% 45%"></div>
+  <div class="ft abs"><span>Montevideo · Ciudad de la Costa</span><b>Deslizá →</b></div>
+</section>
+
+<!-- 4 · Qué hicimos -->
+<section class="post stage" data-file="01-inodoro-bide/carrusel-4-que-hicimos.png" data-safe="80,60,1000,1290" style="--lx:76%;--ly:60%;--lw:58%;--lh:45%">
+  <i class="mark tl" style="left:46px;top:46px"></i><i class="mark tr" style="right:46px;top:46px"></i><i class="mark bl" style="left:46px;bottom:46px"></i><i class="mark br" style="right:46px;bottom:46px"></i>
+  <div class="brand abs"><svg class="sym" data-sym="claro"></svg><b>A. Servicios Integrales Catoira<span>Trabajo realizado</span></b></div>
+  <div class="tx abs"><div class="lab">Qué hicimos</div><div class="h">Lo hicimos<br><em>de nuevo.</em></div></div>
+  <div class="foto" style="left:80px;top:500px;width:400px;height:700px"><img src="01-inodoro-bide/fotos/trabajando.jpg" style="object-position:40% 40%"></div>
+  <div class="steps" style="top:500px">
+    <div class="glass"><i>1</i><b>Retiramos el inodoro y el bidé.</b></div>
+    <div class="glass"><i>2</i><b>Cambiamos las piezas rotas.</b></div>
+    <div class="glass"><i>3</i><b>Hicimos nuevas fijaciones en el piso.</b></div>
+    <div class="glass"><i>4</i><b>Los volvimos a colocar y conectar, contra la pared.</b></div>
+  </div>
+  <div class="ft abs"><span>Montevideo · Ciudad de la Costa</span><b>Deslizá →</b></div>
+</section>
+
+<!-- 5 · Así quedó -->
+<section class="post stage" data-file="01-inodoro-bide/carrusel-5-despues.png" data-safe="80,60,1000,1290" style="--lx:24%;--ly:16%">
+  <i class="mark tl" style="left:46px;top:46px"></i><i class="mark tr" style="right:46px;top:46px"></i><i class="mark bl" style="left:46px;bottom:46px"></i><i class="mark br" style="right:46px;bottom:46px"></i>
+  <div class="brand abs"><svg class="sym" data-sym="claro"></svg><b>A. Servicios Integrales Catoira<span>Trabajo realizado</span></b></div>
+  <div class="tx abs"><div class="lab">Después</div><div class="h">Así <em>quedó.</em></div>
+    <p>Los dos <b>pegados a la pared</b>, a la distancia que recomienda el fabricante.</p></div>
+  <div class="foto" style="left:80px;top:560px;width:449px;height:640px"><span class="chip ok">Después</span><img src="01-inodoro-bide/fotos/despues-arriba.jpg" style="object-position:50% 40%"></div>
+  <div class="foto" style="left:551px;top:560px;width:449px;height:640px"><img src="01-inodoro-bide/fotos/despues-bide.jpg" style="object-position:50% 40%"></div>
+  <div class="ft abs"><span>Montevideo · Ciudad de la Costa</span><b>Deslizá →</b></div>
+</section>
+
+<!-- 6 · Cierre -->
+<section class="post stage" data-file="01-inodoro-bide/carrusel-6-contacto.png" data-safe="80,60,1000,1290" style="--lx:50%;--ly:46%;--lw:70%;--lh:50%">
+  <i class="mark tl" style="left:46px;top:46px"></i><i class="mark tr" style="right:46px;top:46px"></i><i class="mark bl" style="left:46px;bottom:46px"></i><i class="mark br" style="right:46px;bottom:46px"></i>
+  <div class="brand abs"><svg class="sym" data-sym="claro"></svg><b>A. Servicios Integrales Catoira<span>Sanitaria · Construcción · Mantenimiento</span></b></div>
+  <div class="tx abs" style="top:400px"><div class="h" style="font-size:104px">¿Tu inodoro se<br>mueve o <em>pierde<br>agua?</em></div>
+    <p>Contanos qué pasa y, si podés, mandanos una foto. <b>Te decimos cómo resolverlo.</b></p></div>
+  <span class="pill" style="top:1010px"><svg viewBox="0 0 24 24"><path d="M8 17.2H6.6A2.6 2.6 0 0 1 4 14.6V6.8a2.6 2.6 0 0 1 2.6-2.6h10.8A2.6 2.6 0 0 1 20 6.8v7.8a2.6 2.6 0 0 1-2.6 2.6H12.4L8 20.6z"/></svg>Escribinos · 098 965 054</span>
+  <div class="ft abs"><span>Montevideo · Ciudad de la Costa</span><b>Presupuesto a medida</b></div>
+</section>
+
+<!-- Historia: destacada "Trabajos" + estado de WhatsApp -->
+<section class="story stage" data-file="01-inodoro-bide/historia-inodoro-bide.png" data-safe="64,250,1016,1620" style="--lx:50%;--ly:40%">
+  <i class="mark tl" style="left:48px;top:150px"></i><i class="mark tr" style="right:48px;top:150px"></i><i class="mark bl" style="left:48px;bottom:200px"></i><i class="mark br" style="right:48px;bottom:200px"></i>
+  <div class="col">
+    <div class="top"><svg class="sym" data-sym="claro"></svg><b>A. Servicios Integrales Catoira<span>Trabajos · Inodoro y bidé</span></b></div>
+    <div class="h">Qué se <em>resolvió.</em></div>
+    <div class="ph">
+      <div class="foto"><span class="chip">Antes</span><img src="01-inodoro-bide/fotos/antes-arriba.jpg" style="object-position:50% 62%"></div>
+      <div class="foto"><span class="chip ok">Después</span><img src="01-inodoro-bide/fotos/despues-inodoro.jpg" style="object-position:50% 30%"></div>
+    </div>
+    <div class="list">
+      <div class="it glass"><svg class="ic" viewBox="0 0 24 24" data-ic="lupa"></svg><div><b>Qué pasaba</b><span>Separados de la pared y con pérdida de agua.</span></div></div>
+      <div class="it glass"><svg class="ic" viewBox="0 0 24 24" data-ic="llave"></svg><div><b>Qué hicimos</b><span>Cambiamos las piezas rotas y los volvimos a colocar.</span></div></div>
+      <div class="it glass"><svg class="ic" viewBox="0 0 24 24" data-ic="escudo"></svg><div><b>Cómo quedó</b><span>Fijaciones nuevas, contra la pared y a la distancia del fabricante.</span></div></div>
+    </div>
+    <span class="pill cta"><svg viewBox="0 0 24 24"><path d="M8 17.2H6.6A2.6 2.6 0 0 1 4 14.6V6.8a2.6 2.6 0 0 1 2.6-2.6h10.8A2.6 2.6 0 0 1 20 6.8v7.8a2.6 2.6 0 0 1-2.6 2.6H12.4L8 20.6z"/></svg>Escribinos · 098 965 054</span>
+  </div>
+</section>
+
+<script>
+const IC={
+ lupa:'<circle cx="10.5" cy="10.5" r="6.2"/><path d="m15.2 15.2 5.3 5.3"/>',
+ llave:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+ escudo:'<path d="M12 3.2 19 6v5.2c0 4.4-2.9 7.9-7 9.6-4.1-1.7-7-5.2-7-9.6V6z"/><path d="m8.8 12 2.2 2.2 4.2-4.2"/>',
+};
+document.querySelectorAll('svg[data-ic]').forEach(s=>s.innerHTML=IC[s.dataset.ic]);
+// Símbolo del logo (vector, mismo que en piezas/piezas.html)
+fetch('../logo/simbolo-limpio.json').then(r=>r.json()).then(j=>{
+  document.querySelectorAll('svg[data-sym]').forEach((s,i)=>{
+    s.setAttribute('viewBox','20 -10 992 910');
+    s.innerHTML=`<defs><linearGradient id="sg${i}" x1="0.08" y1="0.95" x2="0.92" y2="0.08"><stop offset="0" stop-color="#3E8FE0"/><stop offset=".48" stop-color="#2FB3A5"/><stop offset="1" stop-color="#8FE8DB"/></linearGradient></defs><path fill="url(#sg${i})" d="${j.d}"/>`;
+  });
+  Promise.all([...document.images].map(i=>i.decode().catch(()=>{}))).then(()=>document.body.dataset.ready=1);
+});
+</script></body></html>
