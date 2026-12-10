@@ -1,0 +1,68 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Catoira · estados de WhatsApp</title>
+<!-- Estados de WhatsApp de Fernando (1080×1920). "Seguinos en Instagram" con la promo del 10 % para seguidores.
+     Render: node clientes/catoira/render.mjs estados/estados.html → estados/*.png
+     La grilla muestra publicaciones reales del Instagram (portadas de los trabajos y del reel 1), recortadas a 3:4 como en el perfil. -->
+<link rel="stylesheet" href="../piezas/estilo.css">
+<style>
+.story{width:1080px;height:1920px}
+.story .col{position:absolute;left:80px;right:80px;top:262px;bottom:300px;display:flex;flex-direction:column}
+.story .top{display:flex;align-items:center;gap:20px}
+.story .top .sym{width:62px}
+.story .top b{font:800 25px/1.15 Montserrat;letter-spacing:-.005em}
+.story .top b span{display:block;font:600 19px/1 Inter;letter-spacing:.16em;color:var(--agua);text-transform:uppercase;margin-top:7px}
+.blk{margin:auto 0;display:flex;flex-direction:column}
+.blk .lab{display:flex;align-items:center;gap:14px;margin-bottom:24px}
+.blk .lab svg{width:34px;height:34px}
+.blk .h{font-size:118px}
+.blk .lede{margin-top:28px;font:400 35px/1.4 Inter;color:var(--suave)}
+.blk .lede b{color:var(--hueso);font-weight:600}
+/* grilla del perfil, como se ve en Instagram (3:4) */
+.grid3{margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tile{position:relative;aspect-ratio:3/4;border-radius:20px;overflow:hidden;border:2px solid rgba(95,208,193,.32);box-shadow:0 30px 60px -28px rgba(0,0,0,.75)}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.tile svg{position:absolute;right:14px;top:14px;width:34px;height:34px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
+/* promo */
+.promo{position:relative;margin-top:60px;display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:center;padding:46px 44px 40px;border-radius:32px;border-color:rgba(95,208,193,.42);
+ background:linear-gradient(135deg,rgba(95,208,193,.16),rgba(19,133,127,.06) 55%,rgba(255,255,255,.02))}
+.promo .tag{position:absolute;left:40px;top:-22px;font:700 19px/1 Inter;letter-spacing:.15em;text-transform:uppercase;padding:12px 18px;border-radius:999px;background:linear-gradient(180deg,#77DCCD,#4FC2B3);color:#04141C}
+.promo .pct{font:800 168px/.8 Montserrat;letter-spacing:-.05em;color:var(--agua)}
+.promo .pct small{font-size:.55em;letter-spacing:-.02em;margin-left:8px}
+.promo b{display:block;font:700 38px/1.15 Montserrat;letter-spacing:-.02em}
+.promo span{display:block;margin-top:12px;font:400 25px/1.35 Inter;color:var(--suave)}
+.blk .pill{margin-top:46px;align-self:flex-start}
+</style></head><body>
+
+<!-- Seguinos en Instagram + 10 % para seguidores -->
+<section class="story stage" data-file="seguinos-instagram.png" data-safe="64,250,1016,1620" style="--lx:72%;--ly:24%">
+  <i class="mark tl" style="left:48px;top:150px"></i><i class="mark tr" style="right:48px;top:150px"></i><i class="mark bl" style="left:48px;bottom:200px"></i><i class="mark br" style="right:48px;bottom:200px"></i>
+  <div class="col"><div class="top"><svg class="sym" data-sym="claro"></svg><b>A. Servicios Integrales Catoira<span>Sanitaria · Construcción · Mantenimiento</span></b></div><div class="blk">
+    <div class="h">Seguinos en<br><em>Instagram.</em></div>
+    <div class="lede">Trabajos reales y <b>consejos para tu casa.</b></div>
+    <div class="grid3">
+      <div class="tile"><img src="../trabajos/02-desague-terraza/carrusel-1-portada.png"><svg viewBox="0 0 24 24" data-ic="varias"></svg></div>
+      <div class="tile"><img src="../reel/portadas/portada-reel-1.png"><svg viewBox="0 0 24 24" data-ic="reel"></svg></div>
+      <div class="tile"><img src="../trabajos/01-inodoro-bide/carrusel-1-portada.png"><svg viewBox="0 0 24 24" data-ic="varias"></svg></div>
+    </div>
+    <div class="promo glass"><span class="tag">Para seguidores</span>
+      <div class="pct">10<small>%</small></div>
+      <div><b>de descuento<br>en tu próximo trabajo.</b><span>Seguinos y, cuando nos escribas, mostranos que nos seguís.</span></div>
+    </div>
+    <span class="pill"><svg viewBox="0 0 24 24" data-ic="ig"></svg>@a.servicios.integrales</span>
+  </div></div>
+</section>
+
+<script>
+const IC={
+ ig:'<rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/>',
+ varias:'<rect x="7.5" y="3" width="13.5" height="13.5" rx="2.5"/><path d="M16.5 19.5V21H5.5A2.5 2.5 0 0 1 3 18.5V7.5h1.5"/>',
+ reel:'<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8.5h18M8 3l3 5.5M14 3l3 5.5"/><path d="m10.2 12 4.6 2.7-4.6 2.7z"/>',
+};
+document.querySelectorAll('svg[data-ic]').forEach(s=>s.innerHTML=IC[s.dataset.ic]);
+fetch('../logo/simbolo-limpio.json').then(r=>r.json()).then(j=>{
+  document.querySelectorAll('svg[data-sym]').forEach((s,i)=>{
+    s.setAttribute('viewBox','20 -10 992 910');
+    s.innerHTML=`<defs><linearGradient id="sg${i}" x1="0.08" y1="0.95" x2="0.92" y2="0.08"><stop offset="0" stop-color="#3E8FE0"/><stop offset=".48" stop-color="#2FB3A5"/><stop offset="1" stop-color="#8FE8DB"/></linearGradient></defs><path fill="url(#sg${i})" d="${j.d}"/>`;
+  });
+  Promise.all([...document.images].map(i=>i.decode().catch(()=>{}))).then(()=>document.body.dataset.ready=1);
+});
+</script></body></html>
