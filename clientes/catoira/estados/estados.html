@@ -22,13 +22,13 @@
 .tile img{width:100%;height:100%;object-fit:cover;display:block}
 .tile svg{position:absolute;right:14px;top:14px;width:34px;height:34px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
 /* promo */
-.promo{position:relative;margin-top:60px;display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:center;padding:46px 44px 40px;border-radius:32px;border-color:rgba(95,208,193,.42);
+.promo{position:relative;margin-top:60px;display:grid;grid-template-columns:auto 1fr;column-gap:34px;row-gap:22px;align-items:center;padding:50px 44px 42px;border-radius:32px;border-color:rgba(95,208,193,.42);
  background:linear-gradient(135deg,rgba(95,208,193,.16),rgba(19,133,127,.06) 55%,rgba(255,255,255,.02))}
 .promo .tag{position:absolute;left:40px;top:-22px;font:700 19px/1 Inter;letter-spacing:.15em;text-transform:uppercase;padding:12px 18px;border-radius:999px;background:linear-gradient(180deg,#77DCCD,#4FC2B3);color:#04141C}
 .promo .pct{font:800 168px/.8 Montserrat;letter-spacing:-.05em;color:var(--agua)}
 .promo .pct small{font-size:.55em;letter-spacing:-.02em;margin-left:8px}
+.promo .lead{grid-column:1/-1;font:700 46px/1.1 Montserrat;letter-spacing:-.025em}
 .promo b{display:block;font:700 38px/1.15 Montserrat;letter-spacing:-.02em}
-.promo span{display:block;margin-top:12px;font:400 25px/1.35 Inter;color:var(--suave)}
 .blk .pill{margin-top:46px;align-self:flex-start}
 </style></head><body>
 
@@ -43,9 +43,10 @@
       <div class="tile"><img src="../reel/portadas/portada-reel-1.png"><svg viewBox="0 0 24 24" data-ic="reel"></svg></div>
       <div class="tile"><img src="../trabajos/01-inodoro-bide/carrusel-1-portada.png"><svg viewBox="0 0 24 24" data-ic="varias"></svg></div>
     </div>
-    <div class="promo glass"><span class="tag">Para seguidores</span>
+    <div class="promo glass"><span class="tag">Promo</span>
+      <div class="lead">Seguinos y obtené</div>
       <div class="pct">10<small>%</small></div>
-      <div><b>de descuento<br>en tu próximo trabajo.</b><span>Seguinos y, cuando nos escribas, mostranos que nos seguís.</span></div>
+      <b>de descuento<br>en tu próximo trabajo.</b>
     </div>
     <span class="pill"><svg viewBox="0 0 24 24" data-ic="ig"></svg>@a.servicios.integrales</span>
   </div></div>
