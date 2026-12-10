@@ -159,3 +159,6 @@ Primer cliente de Aicia cerrado por Workana. Objetivo: entregar impecable y cons
 - `estados/estados.html` → `node clientes/catoira/render.mjs estados/estados.html` → `estados/seguinos-instagram.png` (1080×1920).
 - Contenido: "Seguinos en *Instagram.*" / "Trabajos reales y consejos para tu casa." Debajo, una grilla de 3 publicaciones reales recortadas a 3:4, como en el perfil: el trabajo 2, el reel 1 y el trabajo 1. Tarjeta "Promo": "Seguinos y obtené 10 % de descuento en tu próximo trabajo" (Guille sacó lo de "mostranos que nos seguís"). Botón con "@a.servicios.integrales".
 - **Revisión antes de subir (10/12)**: con una recompresión simulada (720×1280, JPEG 70) los textos se siguen leyendo y la grilla aguanta. En una vista aproximada de WhatsApp, en pantallas 20:9 entra entera entre las barras. En 16:9 llena la pantalla y el texto del estado quedaba pegado al botón, así que el contenido se compactó: termina en y 1546, con aire para un texto de 1–2 líneas.
+
+## Cambio de calendario de reels (10/12)
+- Guille decidió esperar un **buen trabajo** de Fernando para el reel 2 (trabajo real), en vez de usar el del inodoro o el de la terraza. Mientras tanto: **vie 11 reel 3 (tanque)**, **vie 18 reel 4 (diagnóstico)** y el mar 22 el reel 2 si llega un buen trabajo a tiempo (si no, hay que armar otro). Actualizado en `reel/descripciones-reels-diciembre.txt`.
