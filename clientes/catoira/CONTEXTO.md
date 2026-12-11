@@ -162,3 +162,14 @@ Primer cliente de Aicia cerrado por Workana. Objetivo: entregar impecable y cons
 
 ## Cambio de calendario de reels (10/12)
 - Guille decidió esperar un **buen trabajo** de Fernando para el reel 2 (trabajo real), en vez de usar el del inodoro o el de la terraza. Mientras tanto: **vie 11 reel 3 (tanque)**, **vie 18 reel 4 (diagnóstico)** y el mar 22 el reel 2 si llega un buen trabajo a tiempo (si no, hay que armar otro). Actualizado en `reel/descripciones-reels-diciembre.txt`.
+
+## Trabajo 03 · Hidrolavado y pintura de fachada (11/12)
+- 9 fotos de Fernando (frente, balcón por fuera y por dentro, antes y después). Su audio: "la pintura de la fachada de una casa", con "el video de cuando hice el hidrolavado por dentro y todo". **El video no llegó**: pedírselo, porque puede servir para el reel del buen trabajo.
+- Fotos en `trabajos/03-pintura-fachada/fotos/`. El **número de la casa está tapado** (difuminado) en las 5 fotos donde se veía. La foto del balcón por dentro está recortada para que no salga la calle (un auto con matrícula y una persona). Script: el `prep.py` del scratchpad (autocontraste y enfoque suaves).
+- Carrusel de 6: portada antes/después del frente → así estaba (balcón) → qué hicimos ("Hidrolavamos todo, por fuera y por dentro." / "Pintamos el frente, el balcón y el muro de adelante.") → el balcón por dentro antes/después → así quedó (foto de lejos) → contacto "¿Tu fachada necesita una mano?". Además, la historia "Antes y después." y 6 estados. Textos en `textos.txt`.
+- "Por fuera y por dentro" sale del audio ("hidrolavado por dentro y todo"): falta que Fernando lo confirme.
+
+## Ícono de la destacada Servicios (11/12)
+- A Guille no le convencía la casa con la llave: la llave se veía achicada y más fina que el resto, y quedaba apretada. Se probaron una caja de herramientas, la casa redibujada y herramientas cruzadas (`piezas/opciones-icono-servicios.html` → `piezas/destacadas/opciones/`).
+- Quedó **llave y destornillador cruzados**, con el mismo trazo que los otros 3 íconos. El destornillador va adelante y cruza el mango de la llave, lejos de la cabeza, con un corte limpio (máscara). Está en `IC.servicios` de `piezas/piezas.html` → `piezas/destacadas/portada-1-servicios.png`.
+

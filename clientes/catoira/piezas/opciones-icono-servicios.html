@@ -1,0 +1,28 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Catoira · opciones del ícono de Servicios</title>
+<!-- Opciones para la portada de la destacada "Servicios" (Guille: "no me convence"). Mismo trazo (1,25 en 24) y escenario que las otras 3.
+     Render: node clientes/catoira/render.mjs piezas/opciones-icono-servicios.html → piezas/destacadas/opciones/ -->
+<link rel="stylesheet" href="estilo.css">
+<style>
+.cover{width:1080px;height:1080px;--lx:50%;--ly:50%;--lw:52%;--lh:52%;--mw:55%;--mh:55%}
+.cover .ic{position:absolute;left:50%;top:50%;width:470px;height:470px;transform:translate(-50%,-50%);stroke-width:1.25;filter:drop-shadow(0 0 28px rgba(95,208,193,.35))}
+</style></head><body>
+<!-- A · caja de herramientas: tapa inclinada, manija de barra y bandeja, para que no se lea como maletín -->
+<section class="cover stage" data-file="destacadas/opciones/servicios-a-caja.png" data-noqa><svg class="ic" viewBox="0 0 24 24">
+  <path d="M8.6 6.8V5.2a1 1 0 0 1 1-1h4.8a1 1 0 0 1 1 1v1.6"/>
+  <path d="M5.2 6.8h13.6l2.2 3.4H3z" stroke-linejoin="round"/>
+  <path d="M3 10.2v8.4a1.8 1.8 0 0 0 1.8 1.8h14.4a1.8 1.8 0 0 0 1.8-1.8v-8.4"/>
+  <path d="M7.4 10.2v2.6M16.6 10.2v2.6"/>
+</svg></section>
+<!-- B · casa + llave, redibujada: llave al mismo trazo, centrada y con aire, esquinas redondeadas -->
+<section class="cover stage" data-file="destacadas/opciones/servicios-b-casa.png" data-noqa><svg class="ic" viewBox="0 0 24 24">
+  <path d="M3 10.4 11.1 3.9a1.4 1.4 0 0 1 1.8 0L21 10.4"/>
+  <path d="M5.2 8.7v10.1a1.6 1.6 0 0 0 1.6 1.6h10.4a1.6 1.6 0 0 0 1.6-1.6V8.7"/>
+  <g transform="translate(12 14.6) rotate(0) scale(.36) translate(-12 -12)" style="stroke-width:3.47"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></g>
+</svg></section>
+<!-- C · llave y destornillador cruzados: el destornillador va adelante y cruza el mango de la llave (lejos de la cabeza), con un corte limpio -->
+<section class="cover stage" data-file="destacadas/opciones/servicios-c-herramientas.png" data-noqa><svg class="ic" viewBox="0 0 24 24">
+  <defs><mask id="corte" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff" stroke="none"/><g transform="translate(-2.4 2.4) rotate(-45 12 12)" stroke="#000" fill="#000"><path d="M12 3.4v10.2M10.9 13.6h2.2v1.5h-2.2z" stroke-width="3.6"/><rect x="10.05" y="15.1" width="3.9" height="6.4" rx="1.7" stroke-width="3.6"/></g></mask></defs>
+  <g transform="translate(.6 -.6)"><g mask="url(#corte)"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></g>
+  <g transform="translate(-2.4 2.4) rotate(-45 12 12)"><path d="M11.3 3.4h1.4M12 3.4v10.2M10.9 13.6h2.2v1.5h-2.2z"/><rect x="10.05" y="15.1" width="3.9" height="6.4" rx="1.7"/></g></g>
+</svg></section>
+</body></html>
