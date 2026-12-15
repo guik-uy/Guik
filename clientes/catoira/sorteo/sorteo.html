@@ -1,0 +1,186 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Catoira · sorteo</title>
+<!-- Sorteo "un arreglo gratis en tu casa" (diciembre 2026): publicación del feed (1080×1350), historia de Instagram y
+     estado de WhatsApp (1080×1920). Se sortea el 6 de enero. Las condiciones (qué es un arreglo chico, materiales) van en
+     la descripción, no en las imágenes, así Fernando las puede cambiar sin rehacer nada.
+     Render: node clientes/catoira/render.mjs sorteo/sorteo.html → sorteo/*.png -->
+<link rel="stylesheet" href="../piezas/estilo.css">
+<style>
+/* ---------- comunes ---------- */
+.ej{display:flex;flex-direction:column}
+.ej .it{display:flex;align-items:center;gap:20px;font:600 31px/1.2 Inter;letter-spacing:-.01em}
+.ej .it svg{flex:none;width:58px;height:58px;padding:11px;border-radius:18px;border:1.5px solid rgba(95,208,193,.38);background:rgba(95,208,193,.08)}
+.ej .q{font:400 29px/1.3 Inter;color:var(--suave)}
+.ej .ok{font:600 31px/1.25 Inter;color:var(--hueso)}
+.ej .ok em{font-style:normal;color:var(--agua)}
+.casa{display:block;overflow:visible}
+#casa .ln{fill:none;stroke:rgba(238,243,241,.9);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#casa .fino{fill:none;stroke:rgba(150,220,210,.5);stroke-width:1.6;stroke-linecap:round}
+#casa .cinta{fill:url(#cintaG);stroke:#5FD0C1;stroke-width:2.2;stroke-linejoin:round}
+#casa .moño{fill:rgba(95,208,193,.22);stroke:#5FD0C1;stroke-width:2.6;stroke-linejoin:round}
+#casa .chispa{fill:#5FD0C1}
+#casa text{font:600 15px Inter;letter-spacing:.16em;fill:#5FD0C1}
+#casa text.g{fill:#93A9B0}
+.paso3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.paso3 .glass{display:flex;flex-direction:column;gap:18px;padding:26px 26px 28px;border-radius:24px}
+.paso3 i,.pasos i{font:800 24px/52px Montserrat;font-style:normal;width:52px;height:52px;border-radius:50%;text-align:center;color:#04141C;background:linear-gradient(180deg,#77DCCD,#4FC2B3);flex:none}
+.paso3 b{font:600 28px/1.22 Inter;letter-spacing:-.01em}
+.tag{display:inline-flex;align-items:center;gap:12px;align-self:flex-start;font:700 21px/1 Inter;letter-spacing:.15em;text-transform:uppercase;padding:14px 20px;border-radius:999px;background:linear-gradient(180deg,#77DCCD,#4FC2B3);color:#04141C}
+.tag svg{width:24px;height:24px;fill:none;stroke:#04141C;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- Publicación 1080×1350 (texto dentro de 80–1000 por el recorte 3:4 de la grilla) ---------- */
+.post{width:1080px;height:1350px}
+.post .brand{position:absolute;left:80px;top:76px;display:flex;align-items:center;gap:18px}
+.post .brand .sym{width:64px}
+.post .brand b{font:800 21px/1.1 Montserrat;letter-spacing:-.005em}
+.post .brand b span{display:block;font:600 15px/1 Inter;letter-spacing:.15em;color:var(--gris);text-transform:uppercase;margin-top:7px}
+.post .col{position:absolute;left:80px;right:80px;top:192px;bottom:118px;display:flex;flex-direction:column}
+.post .h{font-size:92px;margin-top:30px}
+.post .mid{margin-top:auto;display:grid;grid-template-columns:1fr 400px;gap:20px;align-items:center}
+.post .ej{gap:18px}
+.post .casa{width:400px;height:362px}
+.post .paso3{margin-top:auto}
+.post .ft{position:absolute;left:80px;right:80px;bottom:66px;display:flex;justify-content:space-between;font:600 19px/1 Inter;letter-spacing:.15em;text-transform:uppercase;color:var(--gris)}
+.post .ft b{color:var(--agua);text-transform:none;letter-spacing:.02em;font-size:21px}
+
+/* ---------- Historia / estado 1080×1920 (zona segura de IG: y 250–1620, x 64–1016) ---------- */
+.story{width:1080px;height:1920px}
+.story .col{position:absolute;left:80px;right:80px;top:262px;bottom:370px;display:flex;flex-direction:column}
+.story .top{display:flex;align-items:center;gap:20px}
+.story .top .sym{width:62px}
+.story .top b{font:800 25px/1.15 Montserrat;letter-spacing:-.005em}
+.story .top b span{display:block;font:600 19px/1 Inter;letter-spacing:.16em;color:var(--agua);text-transform:uppercase;margin-top:7px}
+.story .blk{margin:auto 0;padding-top:40px;display:flex;flex-direction:column}
+.story .h{font-size:102px;margin-top:28px}
+.story .mid{margin-top:30px;display:grid;grid-template-columns:1fr 400px;gap:20px;align-items:center}
+.story .ej{gap:20px}
+.story .casa{width:400px;height:362px}
+.story .pasos{margin-top:34px;display:flex;flex-direction:column;gap:12px}
+.story .pasos .glass{display:grid;grid-template-columns:52px 1fr;gap:24px;align-items:center;padding:20px 28px;border-radius:24px}
+.story .pasos b{font:600 30px/1.25 Inter;letter-spacing:-.01em}
+.story .pasos b em{font-style:normal;color:var(--agua)}
+.story .pasos .lab{font-size:22px;margin-bottom:6px}
+</style></head><body>
+
+<!-- Ilustración: la casa envuelta como un regalo, en "plano técnico" -->
+<svg width="0" height="0" style="position:absolute"><defs>
+  <linearGradient id="cintaG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5FD0C1" stop-opacity=".42"/><stop offset="1" stop-color="#13857F" stop-opacity=".22"/></linearGradient>
+  <clipPath id="silueta"><path d="M30 178 210 58l180 120h-32v172H62V178z"/></clipPath>
+  <symbol id="casa" viewBox="0 0 420 380" overflow="visible">
+    <!-- cotas del plano -->
+    <path class="fino" d="M62 362v14M358 362v14M62 369h296"/>
+    <path class="fino" d="M70 364l-8 5 8 5M350 364l8 5-8 5"/>
+    <path class="fino" d="M412 178v172M406 178h12M406 350h12"/>
+    <!-- casa -->
+    <g clip-path="url(#silueta)"><rect x="62" y="178" width="296" height="172" fill="rgba(10,44,78,.55)"/><path d="M30 178 210 58l180 120z" fill="rgba(10,44,78,.35)"/></g>
+    <path class="ln" d="M300 118V76h26v58"/>
+    <path class="ln" d="M22 183 210 58l188 125"/>
+    <path class="ln" d="M62 178v172h296V178"/>
+    <path class="ln" d="M0 350h420"/>
+    <rect class="ln" x="94" y="262" width="62" height="88" rx="3"/>
+    <circle cx="144" cy="308" r="3.2" fill="rgba(238,243,241,.9)"/>
+    <rect class="ln" x="264" y="250" width="64" height="58" rx="3"/>
+    <path class="ln" d="M296 250v58M264 279h64"/>
+    <!-- cinta: vertical y horizontal -->
+    <g clip-path="url(#silueta)">
+      <rect class="cinta" x="198" y="40" width="24" height="320"/>
+      <rect class="cinta" x="50" y="204" width="320" height="24"/>
+    </g>
+    <!-- moño arriba del techo -->
+    <path class="moño" d="M206 66 189 96l-6-8-10 3 22-31zM214 66l17 30 6-8 10 3-22-31z"/>
+    <path class="moño" d="M210 58C196 34 156 22 152 42c-4 18 30 26 58 16zM210 58c14-24 54-36 58-16 4 18-30 26-58 16z"/>
+    <rect class="moño" x="201" y="49" width="18" height="18" rx="5" style="fill:#2FB3A5"/>
+    <!-- chispas -->
+    <path class="chispa" d="M352 40l3 9 9 3-9 3-3 9-3-9-9-3 9-3zM270 4l2.2 6.6 6.6 2.2-6.6 2.2-2.2 6.6-2.2-6.6-6.6-2.2 6.6-2.2zM104 112l1.8 5 5 1.8-5 1.8-1.8 5-1.8-5-5-1.8 5-1.8z" opacity=".85"/>
+    <!-- llamadas -->
+    <path class="fino" d="M150 46h-34l-16-16"/>
+    <text x="96" y="24" text-anchor="end">EL PREMIO</text>
+    <text class="g" x="210" y="398" text-anchor="middle">TU CASA</text>
+  </symbol>
+</defs></svg>
+
+<!-- Publicación del feed -->
+<section class="post stage" data-file="sorteo-publicacion.png" data-safe="80,60,1000,1290" style="--lx:74%;--ly:56%;--lw:62%;--lh:42%">
+  <i class="mark tl" style="left:46px;top:46px"></i><i class="mark tr" style="right:46px;top:46px"></i><i class="mark bl" style="left:46px;bottom:46px"></i><i class="mark br" style="right:46px;bottom:46px"></i>
+  <div class="brand abs"><svg class="sym" data-sym></svg><b>A. Servicios Integrales Catoira<span>Sanitaria · Construcción · Mantenimiento</span></b></div>
+  <div class="col">
+    <span class="tag"><svg viewBox="0 0 24 24" data-ic="regalo"></svg>Sorteo · 6 de enero</span>
+    <div class="h">Sorteamos un<br>arreglo <em>gratis<br>en tu casa.</em></div>
+    <div class="mid">
+      <div class="ej">
+        <div class="it"><svg class="ic" viewBox="0 0 24 24" data-ic="canilla"></svg>Canilla que gotea</div>
+        <div class="it"><svg class="ic" viewBox="0 0 24 24" data-ic="cisterna"></svg>Cisterna que pierde</div>
+        <div class="it"><svg class="ic" viewBox="0 0 24 24" data-ic="desague"></svg>Desagüe que no baja</div>
+      </div>
+      <svg class="casa" viewBox="0 0 420 380"><use href="#casa"/></svg>
+    </div>
+    <div class="paso3">
+      <div class="glass"><i>1</i><b>Seguí nuestra cuenta</b></div>
+      <div class="glass"><i>2</i><b>Etiquetá a 2&nbsp;amigos</b></div>
+      <div class="glass"><i>3</i><b>Compartila en tu historia</b></div>
+    </div>
+  </div>
+  <div class="ft abs"><span>Montevideo · Ciudad de la Costa</span><b>@a.servicios.integrales</b></div>
+</section>
+
+<!-- Historia de Instagram -->
+<section class="story stage" data-file="sorteo-historia.png" data-safe="64,250,1016,1620" style="--lx:70%;--ly:46%">
+  <i class="mark tl" style="left:48px;top:150px"></i><i class="mark tr" style="right:48px;top:150px"></i><i class="mark bl" style="left:48px;bottom:200px"></i><i class="mark br" style="right:48px;bottom:200px"></i>
+  <div class="col"><div class="top"><svg class="sym" data-sym></svg><b>A. Servicios Integrales Catoira<span>Sanitaria · Construcción · Mantenimiento</span></b></div><div class="blk">
+    <span class="tag"><svg viewBox="0 0 24 24" data-ic="regalo"></svg>Sorteo · 6 de enero</span>
+    <div class="h">Sorteamos un<br>arreglo <em>gratis<br>en tu casa.</em></div>
+    <div class="mid">
+      <div class="ej">
+        <div class="it"><svg class="ic" viewBox="0 0 24 24" data-ic="canilla"></svg>Canilla que gotea</div>
+        <div class="it"><svg class="ic" viewBox="0 0 24 24" data-ic="cisterna"></svg>Cisterna que pierde</div>
+        <div class="it"><svg class="ic" viewBox="0 0 24 24" data-ic="desague"></svg>Desagüe que no baja</div>
+      </div>
+      <svg class="casa" viewBox="0 0 420 380"><use href="#casa"/></svg>
+    </div>
+    <div class="pasos">
+      <div class="lab">Cómo participar</div>
+      <div class="glass"><i>1</i><b>Seguí nuestra cuenta</b></div>
+      <div class="glass"><i>2</i><b>Etiquetá a 2 amigos en la publicación</b></div>
+      <div class="glass"><i>3</i><b>Compartila en tu historia</b></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- Estado de WhatsApp (lleva a Instagram) -->
+<section class="story stage" data-file="sorteo-estado-whatsapp.png" data-safe="64,250,1016,1620" style="--lx:70%;--ly:46%">
+  <i class="mark tl" style="left:48px;top:150px"></i><i class="mark tr" style="right:48px;top:150px"></i><i class="mark bl" style="left:48px;bottom:200px"></i><i class="mark br" style="right:48px;bottom:200px"></i>
+  <div class="col"><div class="top"><svg class="sym" data-sym></svg><b>A. Servicios Integrales Catoira<span>Sanitaria · Construcción · Mantenimiento</span></b></div><div class="blk">
+    <span class="tag"><svg viewBox="0 0 24 24" data-ic="regalo"></svg>Sorteo · 6 de enero</span>
+    <div class="h">Sorteamos un<br>arreglo <em>gratis<br>en tu casa.</em></div>
+    <div class="mid">
+      <div class="ej">
+        <div class="it"><svg class="ic" viewBox="0 0 24 24" data-ic="canilla"></svg>Canilla que gotea</div>
+        <div class="it"><svg class="ic" viewBox="0 0 24 24" data-ic="cisterna"></svg>Cisterna que pierde</div>
+        <div class="it"><svg class="ic" viewBox="0 0 24 24" data-ic="desague"></svg>Desagüe que no baja</div>
+      </div>
+      <svg class="casa" viewBox="0 0 420 380"><use href="#casa"/></svg>
+    </div>
+    <div class="pasos">
+      <div class="lab">Participá en Instagram</div>
+      <div class="glass"><i>1</i><b>Seguí <em>@a.servicios.integrales</em></b></div>
+      <div class="glass"><i>2</i><b>Etiquetá a 2 amigos en la publicación del sorteo</b></div>
+      <div class="glass"><i>3</i><b>Compartila en tu historia</b></div>
+    </div>
+  </div></div>
+</section>
+
+<script>
+const IC={
+ regalo:'<rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5v8h14v-8M12 8.5v12"/><path d="M12 8.5C10.5 5 7.5 4 6.8 5.6 6.1 7.3 9 8.5 12 8.5zM12 8.5c1.5-3.5 4.5-4.5 5.2-2.9.7 1.7-2.2 2.9-5.2 2.9z"/>',
+ canilla:'<path d="M3 5.5v7"/><path d="M3 8h9.5a4.5 4.5 0 0 1 4.5 4.5V14"/><path d="M15 14h4"/><path d="M8 8V5M5.8 4.8h4.4"/><path class="f" d="M17 16.6c.9 1.2 1.5 2.1 1.5 2.8a1.5 1.5 0 0 1-3 0c0-.7.6-1.6 1.5-2.8z"/>',
+ cisterna:'<rect x="6" y="3" width="10" height="6" rx="1.2"/><path d="M4 10.5h14c0 3.4-2.4 5.8-5.6 6.1l.6 4.4H8.6l.6-4.6C6.3 15.8 4 13.6 4 10.5z"/><path class="f" d="M20 15.2c.8 1 1.3 1.8 1.3 2.4a1.3 1.3 0 0 1-2.6 0c0-.6.5-1.4 1.3-2.4z"/>',
+ desague:'<circle cx="12" cy="12" r="8.2"/><path d="M8 9h8M6.8 12h10.4M8 15h8"/>',
+};
+document.querySelectorAll('svg[data-ic]').forEach(s=>s.innerHTML=IC[s.dataset.ic]);
+fetch('../logo/simbolo-limpio.json').then(r=>r.json()).then(j=>{
+  document.querySelectorAll('svg[data-sym]').forEach((s,i)=>{
+    s.setAttribute('viewBox','20 -10 992 910');
+    s.innerHTML=`<defs><linearGradient id="sg${i}" x1="0.08" y1="0.95" x2="0.92" y2="0.08"><stop offset="0" stop-color="#3E8FE0"/><stop offset=".48" stop-color="#2FB3A5"/><stop offset="1" stop-color="#8FE8DB"/></linearGradient></defs><path fill="url(#sg${i})" d="${j.d}"/>`;
+  });
+  Promise.all([...document.images].map(i=>i.decode().catch(()=>{}))).then(()=>document.body.dataset.ready=1);
+});
+</script></body></html>

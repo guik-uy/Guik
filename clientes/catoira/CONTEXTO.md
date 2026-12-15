@@ -173,3 +173,10 @@ Primer cliente de Aicia cerrado por Workana. Objetivo: entregar impecable y cons
 - A Guille no le convencía la casa con la llave: la llave se veía achicada y más fina que el resto, y quedaba apretada. Se probaron una caja de herramientas, la casa redibujada y herramientas cruzadas (`piezas/opciones-icono-servicios.html` → `piezas/destacadas/opciones/`).
 - Quedó **llave y destornillador cruzados**, con el mismo trazo que los otros 3 íconos. El destornillador va adelante y cruza el mango de la llave, lejos de la cabeza, con un corte limpio (máscara). Está en `IC.servicios` de `piezas/piezas.html` → `piezas/destacadas/portada-1-servicios.png`.
 
+
+## Sorteo · un arreglo gratis en tu casa (15/12)
+- Guille quería algo distinto a lo que se venía subiendo. Se descartó la limpieza de tanque como premio ("algo que abarque a más personas"): el premio es **un arreglo gratis en tu casa**, que le sirve a cualquiera con casa y atrae posibles clientes (no se regala algo ajeno al rubro).
+- `sorteo/sorteo.html` → `node clientes/catoira/render.mjs sorteo/sorteo.html` → `sorteo/sorteo-publicacion.png` (1080×1350), `sorteo-historia.png` y `sorteo-estado-whatsapp.png` (1080×1920). Textos en `sorteo/textos.txt`.
+- Diseño: cápsula "Sorteo · 6 de enero", "Sorteamos un arreglo *gratis en tu casa.*", ejemplos con íconos (canilla que gotea, cisterna que pierde, desagüe que no baja), la casa envuelta como regalo en plano técnico (cinta y moño, cotas "TU CASA" y llamada "EL PREMIO"; `<symbol id="casa">`, los estilos van con `#casa` porque los de `.casa` no llegan adentro del `<use>`) y los 3 pasos: seguir, etiquetar a 2 amigos, compartirla en la historia. El estado de WhatsApp dice "Participá en Instagram" y lleva el @ en el paso 1.
+- Las condiciones (qué es un arreglo chico, materiales aparte) **van solo en la descripción**: Fernando tiene que confirmarlas antes de publicar.
+- Calendario: publicación sábado 19/12 10:30 (fijada en el perfil), historia 12:00, estado el mismo día. Sorteo el miércoles 6/1. Pendiente: recordatorio ("últimos días") y la pieza del ganador.
