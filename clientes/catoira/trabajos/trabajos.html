@@ -61,6 +61,20 @@
 .story .pasos b{font:600 31px/1.25 Inter;letter-spacing:-.01em}
 .story .blk .pill{margin-top:56px;align-self:flex-start}
 .story .lugar{font:600 20px/1 Inter;letter-spacing:.15em;text-transform:uppercase;color:var(--gris);margin-top:50px}
+/* Trabajo 04: edificio en plano técnico y pasos con tilde */
+.edif{display:block;overflow:visible}
+#edif .ln{fill:none;stroke:rgba(238,243,241,.9);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#edif .losa{stroke:rgba(238,243,241,.9);stroke-width:6;stroke-linecap:round}
+#edif .fino{fill:none;stroke:rgba(150,220,210,.5);stroke-width:1.6;stroke-linecap:round}
+#edif .mancha{fill:rgba(95,208,193,.24);stroke:#5FD0C1;stroke-width:2;stroke-linejoin:round}
+#edif .gota{fill:#5FD0C1}
+#edif text{font:600 16px Inter;letter-spacing:.16em;fill:#93A9B0}
+#edif text.a{fill:#5FD0C1}
+.hecho i{display:flex;align-items:center;justify-content:center}
+.hecho i svg{width:28px;height:28px;fill:none;stroke:#04141C;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.hecho b span{display:block;font:600 17px/1 Inter;letter-spacing:.15em;text-transform:uppercase;color:var(--agua);margin-top:10px}
+.hecho .now{border-color:rgba(95,208,193,.55);background:linear-gradient(135deg,rgba(95,208,193,.16),rgba(19,133,127,.06) 60%,rgba(255,255,255,.02))}
+.hecho .now i{background:none;border:2px solid var(--agua);color:var(--agua)}
 </style></head><body>
 
 <!-- ================= 01 · INODORO Y BIDÉ (8/12/2026) ================= -->
@@ -408,10 +422,150 @@
     <div class="lugar">Montevideo · Ciudad de la Costa</div>
   </div></div>
 </section>
+<!-- ================= 04 · PÉRDIDA DE AGUA · PRUEBA MANOMÉTRICA (16/12/2026) ================= -->
+<!-- Fernando (16/12): los llamaron por una pérdida; inspección → recomendó prueba manométrica, aprobada; al día siguiente la
+     hizo en las líneas de agua fría y caliente del baño: una reparación anterior (de otra empresa, no se nombra) dejó pérdidas
+     en la línea de agua fría, que afectaban a los apartamentos de planta baja, 1.º y 2.º piso. Falta entregar el presupuesto:
+     todavía no hay "después". Fotos: Fernando con la remera de la empresa, la bomba con el manómetro y la cámara. -->
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="edif" viewBox="0 0 700 450" overflow="visible">
+    <rect x="180" y="40" width="360" height="390" fill="rgba(10,44,78,.5)"/>
+    <path class="ln" d="M20 430h660"/>
+    <path class="ln" d="M180 430V40M540 430V40"/>
+    <path class="losa" d="M172 40h376M180 170h360M180 300h360"/>
+    <g class="ln"><rect x="420" y="74" width="80" height="62" rx="3"/><path d="M460 74v62"/><rect x="215" y="74" width="80" height="62" rx="3"/><path d="M255 74v62"/>
+      <rect x="420" y="204" width="80" height="62" rx="3"/><path d="M460 204v62"/><rect x="215" y="204" width="80" height="62" rx="3"/><path d="M255 204v62"/>
+      <rect x="420" y="334" width="80" height="62" rx="3"/><path d="M460 334v62"/><rect x="210" y="338" width="56" height="92" rx="3"/></g>
+    <g class="mancha"><path d="M290 46c14 10 34 14 52 12s30-4 46-12c-6 12-24 22-48 22s-42-8-50-22z"/><path d="M290 176c14 10 34 14 52 12s30-4 46-12c-6 12-24 22-48 22s-42-8-50-22z"/><path d="M290 306c14 10 34 14 52 12s30-4 46-12c-6 12-24 22-48 22s-42-8-50-22z"/></g>
+    <g class="gota">
+      <path d="M330 80c4 6 7 10 7 13a7 7 0 0 1-14 0c0-3 3-7 7-13z"/><path d="M356 100c3 4.5 5 7.5 5 10a5 5 0 0 1-10 0c0-2.5 2-5.5 5-10z"/><path d="M341 124c2.5 3.8 4 6.2 4 8a4 4 0 0 1-8 0c0-1.8 1.5-4.2 4-8z" opacity=".7"/>
+      <path d="M330 210c4 6 7 10 7 13a7 7 0 0 1-14 0c0-3 3-7 7-13z"/><path d="M356 230c3 4.5 5 7.5 5 10a5 5 0 0 1-10 0c0-2.5 2-5.5 5-10z"/><path d="M341 254c2.5 3.8 4 6.2 4 8a4 4 0 0 1-8 0c0-1.8 1.5-4.2 4-8z" opacity=".7"/>
+      <path d="M330 340c4 6 7 10 7 13a7 7 0 0 1-14 0c0-3 3-7 7-13z"/><path d="M356 360c3 4.5 5 7.5 5 10a5 5 0 0 1-10 0c0-2.5 2-5.5 5-10z"/><path d="M341 384c2.5 3.8 4 6.2 4 8a4 4 0 0 1-8 0c0-1.8 1.5-4.2 4-8z" opacity=".7"/>
+    </g>
+    <text x="160" y="112" text-anchor="end">2.º PISO</text><text x="160" y="242" text-anchor="end">1.º PISO</text><text x="160" y="372" text-anchor="end">PLANTA BAJA</text>
+    <path class="fino" d="M562 44h12v382h-12"/>
+    <text class="a" x="604" y="235" text-anchor="middle" transform="rotate(-90 604 235)">3 APARTAMENTOS AFECTADOS</text>
+  </symbol>
+</defs></svg>
+<section class="post stage" data-file="04-perdida-agua/carrusel-1-portada.png" data-safe="80,60,1000,1290" style="--lx:78%;--ly:14%">
+  <i class="mark tl" style="left:46px;top:46px"></i><i class="mark tr" style="right:46px;top:46px"></i><i class="mark bl" style="left:46px;bottom:46px"></i><i class="mark br" style="right:46px;bottom:46px"></i>
+  <div class="brand abs"><svg class="sym" data-sym="claro"></svg><b>A. Servicios Integrales Catoira<span>Trabajo realizado</span></b></div>
+  <div class="tx abs"><div class="h">Una pérdida,<br><em>3 apartamentos.</em></div><p>Antes de romper, medimos. <b>Así encontramos el origen.</b></p></div>
+  <div class="foto" style="left:80px;top:560px;width:449px;height:640px"><span class="chip">La prueba</span><img src="04-perdida-agua/fotos/fernando-prueba.jpg" style="object-position:50% 60%"></div>
+  <div class="foto" style="left:551px;top:560px;width:449px;height:640px"><span class="chip ok">Manómetro</span><img src="04-perdida-agua/fotos/bomba.jpg" style="object-position:30% 50%"></div>
+  <div class="ft abs"><span>Montevideo · Ciudad de la Costa</span><b>Deslizá →</b></div>
+</section>
+<section class="post stage" data-file="04-perdida-agua/carrusel-2-inspeccion.png" data-safe="80,60,1000,1290" style="--lx:76%;--ly:60%">
+  <i class="mark tl" style="left:46px;top:46px"></i><i class="mark tr" style="right:46px;top:46px"></i><i class="mark bl" style="left:46px;bottom:46px"></i><i class="mark br" style="right:46px;bottom:46px"></i>
+  <div class="brand abs"><svg class="sym" data-sym="claro"></svg><b>A. Servicios Integrales Catoira<span>Trabajo realizado</span></b></div>
+  <div class="tx abs"><div class="lab">Primero</div><div class="h">La<br><em>inspección.</em></div></div>
+  <div class="foto" style="left:80px;top:500px;width:400px;height:700px"><span class="chip">Inspección</span><img src="04-perdida-agua/fotos/camara.jpg" style="object-position:50% 50%"></div>
+  <div class="steps" style="top:500px"><div class="glass"><i>1</i><b>Nos llamaron por una pérdida y fuimos a verla.</b></div><div class="glass"><i>2</i><b>Recomendamos una prueba manométrica.</b></div><div class="glass"><i>3</i><b>La aprobaron y la hicimos al día siguiente.</b></div></div>
+  <div class="ft abs"><span>Montevideo · Ciudad de la Costa</span><b>Deslizá →</b></div>
+</section>
+<section class="post stage" data-file="04-perdida-agua/carrusel-3-la-prueba.png" data-safe="80,60,1000,1290" style="--lx:22%;--ly:14%">
+  <i class="mark tl" style="left:46px;top:46px"></i><i class="mark tr" style="right:46px;top:46px"></i><i class="mark bl" style="left:46px;bottom:46px"></i><i class="mark br" style="right:46px;bottom:46px"></i>
+  <div class="brand abs"><svg class="sym" data-sym="claro"></svg><b>A. Servicios Integrales Catoira<span>Trabajo realizado</span></b></div>
+  <div class="tx abs"><div class="lab">La prueba</div><div class="h">Prueba<br><em>manométrica.</em></div><p>Cerramos las cañerías del baño y les damos presión con una bomba.<br><b>Si el manómetro baja, hay una pérdida.</b></p></div>
+  <div class="foto" style="left:80px;top:690px;width:920px;height:510px"><span class="chip ok">Manómetro</span><img src="04-perdida-agua/fotos/bomba.jpg" style="object-position:40% 50%"></div>
+  <div class="ft abs"><span>Montevideo · Ciudad de la Costa</span><b>Deslizá →</b></div>
+</section>
+<section class="post stage" data-file="04-perdida-agua/carrusel-4-resultado.png" data-safe="80,60,1000,1290" style="--lx:50%;--ly:62%;--lw:70%;--lh:44%">
+  <i class="mark tl" style="left:46px;top:46px"></i><i class="mark tr" style="right:46px;top:46px"></i><i class="mark bl" style="left:46px;bottom:46px"></i><i class="mark br" style="right:46px;bottom:46px"></i>
+  <div class="brand abs"><svg class="sym" data-sym="claro"></svg><b>A. Servicios Integrales Catoira<span>Trabajo realizado</span></b></div>
+  <div class="tx abs"><div class="lab">El resultado</div><div class="h">El agua fría<br><em>perdía.</em></div><p>Una reparación anterior dejó pérdidas en esa cañería. <b>Afectaban a tres apartamentos.</b></p></div>
+  <svg class="edif abs" style="left:80px;top:640px;width:920px;height:591px" viewBox="0 0 700 450"><use href="#edif"/></svg>
+  <div class="ft abs"><span>Montevideo · Ciudad de la Costa</span><b>Deslizá →</b></div>
+</section>
+<section class="post stage" data-file="04-perdida-agua/carrusel-5-lo-que-sigue.png" data-safe="80,60,1000,1290" style="--lx:76%;--ly:60%">
+  <i class="mark tl" style="left:46px;top:46px"></i><i class="mark tr" style="right:46px;top:46px"></i><i class="mark bl" style="left:46px;bottom:46px"></i><i class="mark br" style="right:46px;bottom:46px"></i>
+  <div class="brand abs"><svg class="sym" data-sym="claro"></svg><b>A. Servicios Integrales Catoira<span>Trabajo realizado</span></b></div>
+  <div class="tx abs"><div class="lab">Lo que sigue</div><div class="h">Con el origen,<br><em>el presupuesto.</em></div></div>
+  <div class="foto" style="left:80px;top:500px;width:400px;height:700px"><img src="04-perdida-agua/fotos/fernando-espalda.jpg" style="object-position:50% 55%"></div>
+  <div class="steps hecho" style="top:500px">
+    <div class="glass"><i><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><b>Inspección<span>Hecha</span></b></div>
+    <div class="glass"><i><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><b>Prueba manométrica<span>Hecha</span></b></div>
+    <div class="glass now"><i>3</i><b>Presupuesto para repararla<span>Lo que sigue</span></b></div>
+  </div>
+  <div class="ft abs"><span>Montevideo · Ciudad de la Costa</span><b>Deslizá →</b></div>
+</section>
+<section class="post stage" data-file="04-perdida-agua/carrusel-6-contacto.png" data-safe="80,60,1000,1290" style="--lx:50%;--ly:46%">
+  <i class="mark tl" style="left:46px;top:46px"></i><i class="mark tr" style="right:46px;top:46px"></i><i class="mark bl" style="left:46px;bottom:46px"></i><i class="mark br" style="right:46px;bottom:46px"></i>
+  <div class="brand abs"><svg class="sym" data-sym="claro"></svg><b>A. Servicios Integrales Catoira<span>Sanitaria · Construcción · Mantenimiento</span></b></div>
+  <div class="tx abs" style="top:400px"><div class="h" style="font-size:104px">¿Tenés una<br>pérdida que<br><em>no encontrás?</em></div><p>Escribinos por WhatsApp.<br><b>Buscamos el origen antes de romper.</b></p></div>
+  <span class="pill" style="top:1010px"><svg viewBox="0 0 24 24"><path d="M8 17.2H6.6A2.6 2.6 0 0 1 4 14.6V6.8a2.6 2.6 0 0 1 2.6-2.6h10.8A2.6 2.6 0 0 1 20 6.8v7.8a2.6 2.6 0 0 1-2.6 2.6H12.4L8 20.6z"/></svg>Escribinos · 098 965 054</span>
+  <div class="ft abs"><span>Montevideo · Ciudad de la Costa</span><b>Presupuesto a medida</b></div>
+</section>
+<section class="story stage" data-file="04-perdida-agua/historia-perdida-agua.png" data-safe="64,250,1016,1620" style="--lx:50%;--ly:40%">
+  <i class="mark tl" style="left:48px;top:150px"></i><i class="mark tr" style="right:48px;top:150px"></i><i class="mark bl" style="left:48px;bottom:200px"></i><i class="mark br" style="right:48px;bottom:200px"></i>
+  <div class="col">
+    <div class="top"><svg class="sym" data-sym="claro"></svg><b>A. Servicios Integrales Catoira<span>Trabajos · Pérdida de agua</span></b></div>
+    <div class="h">Encontramos<br><em>la pérdida.</em></div>
+    <div class="ph"><div class="foto" style="height:548px"><span class="chip">La prueba</span><img src="04-perdida-agua/fotos/fernando-prueba.jpg" style="object-position:50% 60%"></div><div class="foto" style="height:548px"><span class="chip ok">Manómetro</span><img src="04-perdida-agua/fotos/bomba.jpg" style="object-position:30% 50%"></div></div>
+    <div class="list">
+      <div class="it glass"><svg class="ic" viewBox="0 0 24 24" data-ic="gota"></svg><div><b>Qué pasaba</b><span>Una pérdida afectaba a tres apartamentos.</span></div></div>
+      <div class="it glass"><svg class="ic" viewBox="0 0 24 24" data-ic="llave"></svg><div><b>Qué hicimos</b><span>Inspección y prueba manométrica de las cañerías del baño.</span></div></div>
+      <div class="it glass"><svg class="ic" viewBox="0 0 24 24" data-ic="lupa"></svg><div><b>Qué encontramos</b><span>Pérdidas en el agua fría, de una reparación anterior.</span></div></div>
+    </div>
+    <span class="pill cta"><svg viewBox="0 0 24 24"><path d="M8 17.2H6.6A2.6 2.6 0 0 1 4 14.6V6.8a2.6 2.6 0 0 1 2.6-2.6h10.8A2.6 2.6 0 0 1 20 6.8v7.8a2.6 2.6 0 0 1-2.6 2.6H12.4L8 20.6z"/></svg>Escribinos · 098 965 054</span>
+  </div>
+</section>
+
+<!-- Estados de WhatsApp del trabajo 04 -->
+<section class="story stage" data-file="04-perdida-agua/estado-1-portada.png" data-safe="64,250,1016,1620" style="--lx:78%;--ly:20%">
+  <i class="mark tl" style="left:48px;top:150px"></i><i class="mark tr" style="right:48px;top:150px"></i><i class="mark bl" style="left:48px;bottom:200px"></i><i class="mark br" style="right:48px;bottom:200px"></i>
+  <div class="col"><div class="top"><svg class="sym" data-sym="claro"></svg><b>A. Servicios Integrales Catoira<span>Trabajo realizado</span></b></div><div class="blk">
+    <div class="h">Una pérdida,<br><em>3 apartamentos.</em></div><div class="lede">Antes de romper, medimos.<br><b>Así encontramos el origen.</b></div>
+    <div class="duo"><div class="foto"><span class="chip">La prueba</span><img src="04-perdida-agua/fotos/fernando-prueba.jpg" style="object-position:50% 60%"></div><div class="foto"><span class="chip ok">Manómetro</span><img src="04-perdida-agua/fotos/bomba.jpg" style="object-position:30% 50%"></div></div>
+  </div></div>
+</section>
+<section class="story stage" data-file="04-perdida-agua/estado-2-inspeccion.png" data-safe="64,250,1016,1620" style="--lx:76%;--ly:62%">
+  <i class="mark tl" style="left:48px;top:150px"></i><i class="mark tr" style="right:48px;top:150px"></i><i class="mark bl" style="left:48px;bottom:200px"></i><i class="mark br" style="right:48px;bottom:200px"></i>
+  <div class="col"><div class="top"><svg class="sym" data-sym="claro"></svg><b>A. Servicios Integrales Catoira<span>Trabajo realizado</span></b></div><div class="blk">
+    <div class="lab">Primero</div><div class="h">La <em>inspección.</em></div>
+    <div class="duo"><div class="foto" style="height:600px"><span class="chip">Inspección</span><img src="04-perdida-agua/fotos/camara.jpg" style="object-position:50% 50%"></div><div class="foto" style="height:600px"><img src="04-perdida-agua/fotos/camara-2.jpg" style="object-position:50% 50%"></div></div>
+    <div class="pasos"><div class="glass"><i>1</i><b>Nos llamaron por una pérdida y fuimos a verla.</b></div><div class="glass"><i>2</i><b>Recomendamos una prueba manométrica.</b></div><div class="glass"><i>3</i><b>La aprobaron y la hicimos al día siguiente.</b></div></div>
+  </div></div>
+</section>
+<section class="story stage" data-file="04-perdida-agua/estado-3-la-prueba.png" data-safe="64,250,1016,1620" style="--lx:22%;--ly:20%">
+  <i class="mark tl" style="left:48px;top:150px"></i><i class="mark tr" style="right:48px;top:150px"></i><i class="mark bl" style="left:48px;bottom:200px"></i><i class="mark br" style="right:48px;bottom:200px"></i>
+  <div class="col"><div class="top"><svg class="sym" data-sym="claro"></svg><b>A. Servicios Integrales Catoira<span>Trabajo realizado</span></b></div><div class="blk">
+    <div class="lab">La prueba</div><div class="h">Prueba<br><em>manométrica.</em></div><div class="lede">Cerramos las cañerías del baño y les damos presión con una bomba.<br><b>Si el manómetro baja, hay una pérdida.</b></div>
+    <div class="foto solo" style="height:560px"><span class="chip ok">Manómetro</span><img src="04-perdida-agua/fotos/bomba.jpg" style="object-position:40% 50%"></div>
+  </div></div>
+</section>
+<section class="story stage" data-file="04-perdida-agua/estado-4-resultado.png" data-safe="64,250,1016,1620" style="--lx:50%;--ly:62%;--lw:70%;--lh:40%">
+  <i class="mark tl" style="left:48px;top:150px"></i><i class="mark tr" style="right:48px;top:150px"></i><i class="mark bl" style="left:48px;bottom:200px"></i><i class="mark br" style="right:48px;bottom:200px"></i>
+  <div class="col"><div class="top"><svg class="sym" data-sym="claro"></svg><b>A. Servicios Integrales Catoira<span>Trabajo realizado</span></b></div><div class="blk">
+    <div class="lab">El resultado</div><div class="h">El agua fría<br><em>perdía.</em></div><div class="lede">Una reparación anterior dejó pérdidas en esa cañería. <b>Afectaban a tres apartamentos.</b></div>
+    <svg class="edif" style="margin-top:60px;width:920px;height:591px" viewBox="0 0 700 450"><use href="#edif"/></svg>
+  </div></div>
+</section>
+<section class="story stage" data-file="04-perdida-agua/estado-5-lo-que-sigue.png" data-safe="64,250,1016,1620" style="--lx:76%;--ly:62%">
+  <i class="mark tl" style="left:48px;top:150px"></i><i class="mark tr" style="right:48px;top:150px"></i><i class="mark bl" style="left:48px;bottom:200px"></i><i class="mark br" style="right:48px;bottom:200px"></i>
+  <div class="col"><div class="top"><svg class="sym" data-sym="claro"></svg><b>A. Servicios Integrales Catoira<span>Trabajo realizado</span></b></div><div class="blk">
+    <div class="lab">Lo que sigue</div><div class="h">Con el origen,<br><em>el presupuesto.</em></div>
+    <div class="foto solo" style="height:560px"><img src="04-perdida-agua/fotos/fernando-espalda.jpg" style="object-position:50% 64%"></div>
+    <div class="pasos hecho">
+      <div class="glass"><i><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><b>Inspección<span>Hecha</span></b></div>
+      <div class="glass"><i><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><b>Prueba manométrica<span>Hecha</span></b></div>
+      <div class="glass now"><i>3</i><b>Presupuesto para repararla<span>Lo que sigue</span></b></div>
+    </div>
+  </div></div>
+</section>
+<section class="story stage" data-file="04-perdida-agua/estado-6-contacto.png" data-safe="64,250,1016,1620" style="--lx:50%;--ly:46%">
+  <i class="mark tl" style="left:48px;top:150px"></i><i class="mark tr" style="right:48px;top:150px"></i><i class="mark bl" style="left:48px;bottom:200px"></i><i class="mark br" style="right:48px;bottom:200px"></i>
+  <div class="col"><div class="top"><svg class="sym" data-sym="claro"></svg><b>A. Servicios Integrales Catoira<span>Sanitaria · Construcción · Mantenimiento</span></b></div><div class="blk">
+    <div class="h" style="font-size:112px">¿Tenés una<br>pérdida que<br><em>no encontrás?</em></div><div class="lede">Escribinos por WhatsApp.<br><b>Buscamos el origen antes de romper.</b></div>
+    <span class="pill"><svg viewBox="0 0 24 24"><path d="M8 17.2H6.6A2.6 2.6 0 0 1 4 14.6V6.8a2.6 2.6 0 0 1 2.6-2.6h10.8A2.6 2.6 0 0 1 20 6.8v7.8a2.6 2.6 0 0 1-2.6 2.6H12.4L8 20.6z"/></svg>Escribinos · 098 965 054</span>
+    <div class="lugar">Montevideo · Ciudad de la Costa</div>
+  </div></div>
+</section>
 <script>
 const IC={
  lupa:'<circle cx="10.5" cy="10.5" r="6.2"/><path d="m15.2 15.2 5.3 5.3"/>',
  llave:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+ gota:'<path d="M12 3.5c3.3 4.1 5.6 7.3 5.6 10.3a5.6 5.6 0 0 1-11.2 0c0-3 2.3-6.2 5.6-10.3z"/>',
  escudo:'<path d="M12 3.2 19 6v5.2c0 4.4-2.9 7.9-7 9.6-4.1-1.7-7-5.2-7-9.6V6z"/><path d="m8.8 12 2.2 2.2 4.2-4.2"/>',
 };
 document.querySelectorAll('svg[data-ic]').forEach(s=>s.innerHTML=IC[s.dataset.ic]);
