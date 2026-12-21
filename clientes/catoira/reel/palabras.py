@@ -21,6 +21,10 @@ GUIONES = {
                        'de donde la ves. Por eso, primero, un diagnóstico: vamos al lugar y buscamos el origen. Te llevás un '
                        'plan claro: lo urgente y lo preventivo. Sirve como segunda opinión, o antes de comprar una propiedad. '
                        'Escribinos al 098 965 054.',
+    'r05-tormentas': 'Se vienen tormentas fuertes. ¿Tu azotea está preparada? Así estaba esta azotea, con los desagües tapados. '
+                     'Y esto es lo que los tapaba: tierra y restos. El problema no es solo la lluvia: son los pluviales, '
+                     'los sifones y las cámaras tapadas. Limpiamos pluviales, sifones y cámaras, en casas y edificios. '
+                     'No esperes a que el agua entre. Escribinos al 098 965 054.',
 }
 
 def norm(s):
@@ -35,8 +39,11 @@ dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=d
                            capture_output=True, text=True, check=True).stdout)
 texto = GUIONES[reel]; guion = texto.split()
 from faster_whisper import WhisperModel
+import numpy as np  # se decodifica con ffmpeg (algunas versiones de PyAV no le sirven a faster-whisper)
+pcm = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', rapida, '-f', 'f32le', '-ac', '1', '-ar', '16000', '-'],
+                                   capture_output=True, check=True).stdout, dtype=np.float32)
 seg, _ = WhisperModel('small', device='cpu', compute_type='int8').transcribe(
-    rapida, language='es', word_timestamps=True, vad_filter=False, condition_on_previous_text=False, initial_prompt=texto)
+    pcm, language='es', word_timestamps=True, vad_filter=False, condition_on_previous_text=False, initial_prompt=texto)
 oidas = [(w.word.strip(), w.start, w.end) for s in seg for w in (s.words or []) if w.word.strip()]
 # cada palabra del guion con el tiempo de la palabra oída que le corresponde; las que faltan, repartidas en su hueco
 a, b = [norm(w) for w in guion], [norm(w) for w, _, _ in oidas]

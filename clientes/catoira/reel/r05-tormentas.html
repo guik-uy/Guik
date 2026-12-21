@@ -1,0 +1,212 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Catoira · reel 05 · se vienen tormentas</title>
+<!-- Reel 05 (diciembre, idea de Fernando): "Se vienen tormentas". Prevención de inundaciones con la azotea real del
+     trabajo 05 (fotos de Fernando) y un corte de la casa: azotea → pluvial → sifón → cámara → calle.
+     Todo atado a las palabras de la voz (audio/r05-tormentas-palabras.json, de palabras.py) con motor-palabras.js.
+     Versión orgánica (r05-tormentas-medios.html, enlace a este mismo archivo): arranca con la placa de @telemundouy
+     (img/medio-telemundo.jpg, aviso de MetSul) mientras dice "Se vienen tormentas fuertes". Solo orgánica: la paga va sin
+     contenido de medios (derechos y rechazo de Meta).
+     Demo: node render-timeline.mjs r05-tormentas.html --demo --fps 30 · Final: node render-timeline.mjs r05-tormentas.html --fresh --fps 60 --sub 4 --poster 0.2 --crf 16 -->
+<link rel="stylesheet" href="motor-palabras.css">
+</head><body>
+<div class="story" data-file="r05-tormentas.png" data-video="r05-tormentas.mp4">
+  <svg id="ill" class="abs ill" viewBox="0 0 920 660" style="left:80px;top:720px;width:920px;overflow:visible" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <defs>
+      <clipPath id="cF"><rect x="150" y="-60" width="620" height="720" rx="34"/></clipPath>
+      <clipPath id="cAz"><rect x="124" y="90" width="392" height="60"/></clipPath>
+      <clipPath id="cCam"><rect x="682" y="442" width="116" height="146"/></clipPath>
+      <pattern id="hatch" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V18" stroke="rgba(147,169,176,.14)" stroke-width="2"/></pattern>
+      <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset=".6" stop-color="#04141C" stop-opacity="0"/><stop offset="1" stop-color="#04141C" stop-opacity=".7"/></linearGradient>
+      <linearGradient id="shadeT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#04141C" stop-opacity=".55"/><stop offset=".22" stop-color="#04141C" stop-opacity="0"/></linearGradient>
+    </defs>
+
+    <!-- ===== la casa en corte ===== -->
+    <g id="casaG">
+      <!-- nube y rayo -->
+      <path id="nube" d="M628 92H838A38 38 0 0 0 838 16A56 56 0 0 0 730 -4A44 44 0 0 0 652 34A30 30 0 0 0 628 92Z" fill="rgba(201,214,214,.08)" stroke="#93A9B0" stroke-width="3"/>
+      <path id="rayo" d="M772 96L740 166H776L734 250" stroke="#F4E7B0" stroke-width="6"/>
+      <!-- suelo -->
+      <rect x="0" y="430" width="920" height="230" fill="url(#hatch)"/>
+      <path d="M0 430H920" stroke="#93A9B0" stroke-width="2.5"/>
+      <!-- árbol (las hojas que caen en la azotea) -->
+      <g id="arbol">
+        <path d="M66 430V214M66 300L40 270M66 262L92 236" stroke="#93A9B0" stroke-width="7"/>
+        <path d="M66 236C10 236 -6 186 22 158C10 118 50 86 88 104C120 80 168 110 156 146C184 170 160 220 120 214C104 232 84 238 66 236Z" fill="rgba(95,208,193,.07)" stroke="#6FA595" stroke-width="3.5"/>
+      </g>
+      <g id="hojasCaen" fill="#C9A85C"></g>
+      <!-- casa -->
+      <rect x="124" y="166" width="392" height="264" fill="rgba(95,208,193,.035)" stroke="#C9D6D6" stroke-width="4"/>
+      <rect x="164" y="214" width="76" height="60" rx="4" stroke="#93A9B0" stroke-width="3"/><path d="M202 214V274M164 244H240" stroke="#93A9B0" stroke-width="2"/>
+      <rect x="400" y="214" width="76" height="60" rx="4" stroke="#93A9B0" stroke-width="3"/><path d="M438 214V274M400 244H476" stroke="#93A9B0" stroke-width="2"/>
+      <rect id="puerta" x="282" y="330" width="72" height="100" rx="3" stroke="#93A9B0" stroke-width="3"/><circle cx="342" cy="384" r="3.5" fill="#93A9B0"/>
+      <!-- azotea: agua que se junta, losa y pretiles -->
+      <g clip-path="url(#cAz)"><rect id="aguaAz" x="124" y="150" width="392" height="0" fill="rgba(95,208,193,.42)"/>
+        <path id="aguaSup" d="M124 150H516" stroke="#C9F2EC" stroke-width="3" opacity="0"/></g>
+      <rect x="108" y="150" width="424" height="16" fill="rgba(147,169,176,.18)" stroke="#C9D6D6" stroke-width="4"/>
+      <rect x="108" y="116" width="16" height="34" fill="rgba(147,169,176,.18)" stroke="#C9D6D6" stroke-width="4"/>
+      <rect x="516" y="116" width="16" height="34" fill="rgba(147,169,176,.18)" stroke="#C9D6D6" stroke-width="4"/>
+      <!-- pluvial: rejilla de la azotea → bajada → sifón → cámara → calle -->
+      <path d="M500 142H572V528A26 26 0 0 0 624 528V508H684" stroke="#93A9B0" stroke-width="22" stroke-linecap="butt"/>
+      <path d="M500 142H572V528A26 26 0 0 0 624 528V508H684" stroke="#071C26" stroke-width="14" stroke-linecap="butt"/>
+      <path d="M796 540H920" stroke="#93A9B0" stroke-width="22" stroke-linecap="butt"/>
+      <path d="M796 540H920" stroke="#071C26" stroke-width="14" stroke-linecap="butt"/>
+      <path id="flow" d="M500 142H572V528A26 26 0 0 0 624 528V508H684" stroke="#5FD0C1" stroke-width="5" stroke-dasharray="10 20"/>
+      <path id="flow2" d="M798 540H920" stroke="#5FD0C1" stroke-width="5" stroke-dasharray="10 20"/>
+      <rect x="494" y="132" width="12" height="20" rx="2" fill="#0B2733" stroke="#C9D6D6" stroke-width="2.5"/>
+      <!-- cámara -->
+      <rect x="680" y="440" width="120" height="150" fill="rgba(7,28,38,.92)" stroke="#C9D6D6" stroke-width="4"/>
+      <g clip-path="url(#cCam)"><rect id="camW" x="680" y="560" width="120" height="30" fill="rgba(95,208,193,.38)"/><rect id="camSed" x="680" y="590" width="120" height="0" fill="rgba(184,151,90,.75)"/></g>
+      <rect x="672" y="426" width="136" height="14" rx="4" fill="#0B2733" stroke="#C9D6D6" stroke-width="4"/>
+      <!-- lo que tapa: hojas y tierra en la rejilla, tierra en el sifón -->
+      <g id="tapon" fill="#C9A85C" stroke="#8C7440" stroke-width="1.5"></g>
+      <g id="sedSif" fill="#B8975A"></g>
+      <!-- etiquetas -->
+      <g id="lAzo"><path id="lAzoL" pathLength="1" d="M298 64C312 86 318 104 318 132" stroke="#5FD0C1" stroke-width="4"/><path d="M308 120L318 134L328 120" stroke="#5FD0C1" stroke-width="4"/>
+        <text x="298" y="50" text-anchor="middle" font-weight="800" font-size="34" letter-spacing="3" fill="#5FD0C1">TU AZOTEA</text></g>
+      <g id="lPlu"><path d="M588 300H612" stroke="#C9D6D6" stroke-width="2.2"/><text x="620" y="310" font-weight="800" font-size="28" letter-spacing="3" fill="#EEF3F1">PLUVIAL</text></g>
+      <g id="lSif"><path d="M574 562L552 590" stroke="#C9D6D6" stroke-width="2.2"/><text x="544" y="604" text-anchor="end" font-weight="800" font-size="28" letter-spacing="3" fill="#EEF3F1">SIFÓN</text></g>
+      <g id="lCam"><text x="740" y="632" text-anchor="middle" font-weight="800" font-size="28" letter-spacing="3" fill="#EEF3F1">CÁMARA</text></g>
+      <!-- 1, 2, 3: lo que se tapa; después, tildes -->
+      <g id="m1"><circle cx="460" cy="100" r="24" fill="#E2CD96"/><text x="460" y="110" text-anchor="middle" font-weight="800" font-size="28" fill="#04141C">1</text></g>
+      <g id="m2"><circle cx="664" cy="560" r="24" fill="#E2CD96"/><text x="664" y="570" text-anchor="middle" font-weight="800" font-size="28" fill="#04141C">2</text></g>
+      <g id="m3"><circle cx="740" cy="476" r="24" fill="#E2CD96"/><text x="740" y="486" text-anchor="middle" font-weight="800" font-size="28" fill="#04141C">3</text></g>
+      <g id="k1"><circle cx="460" cy="100" r="24" fill="#5FD0C1"/><path id="k1p" pathLength="1" d="M449 100l8 8 15-15" stroke="#04141C" stroke-width="5"/></g>
+      <g id="k2"><circle cx="664" cy="560" r="24" fill="#5FD0C1"/><path id="k2p" pathLength="1" d="M653 560l8 8 15-15" stroke="#04141C" stroke-width="5"/></g>
+      <g id="k3"><circle cx="740" cy="476" r="24" fill="#5FD0C1"/><path id="k3p" pathLength="1" d="M729 476l8 8 15-15" stroke="#04141C" stroke-width="5"/></g>
+      <!-- casas y edificios -->
+      <g id="iCasa" stroke="#5FD0C1" stroke-width="4.5"><path d="M664 104V56L708 20L752 56V104Z" fill="rgba(95,208,193,.1)"/><path d="M696 104V76H720V104"/></g>
+      <g id="iEdif" stroke="#5FD0C1" stroke-width="4.5"><rect x="790" y="-30" width="84" height="134" rx="4" fill="rgba(95,208,193,.1)"/>
+        <path d="M808 -6h14M842 -6h14M808 20h14M842 20h14M808 46h14M842 46h14M820 104v-26h24v26"/></g>
+    </g>
+
+    <!-- ===== versión orgánica: lo que dicen los medios ===== -->
+    <g id="f0"><g id="f0k">
+      <clipPath id="cN"><rect x="228" y="34" width="464" height="630" rx="26"/></clipPath>
+      <rect x="228" y="34" width="464" height="630" rx="26" fill="#0B1E2A"/>
+      <image href="img/medio-telemundo.jpg" x="228" y="34" width="464" height="630" preserveAspectRatio="xMidYMid slice" clip-path="url(#cN)"/>
+      <rect x="228" y="34" width="464" height="630" rx="26" stroke="rgba(201,214,214,.4)" stroke-width="2"/></g>
+      <g transform="translate(168 150)"><rect width="330" height="52" rx="26" fill="#5FD0C1"/>
+        <text x="165" y="34" text-anchor="middle" font-weight="800" font-size="22" letter-spacing="3" fill="#04141C">LO DICEN LOS MEDIOS</text></g>
+    </g>
+
+    <!-- ===== fotos reales del trabajo 05 ===== -->
+    <g id="f1">
+      <g clip-path="url(#cF)"><g id="f1k"><image href="img/antes-inundada.jpg" x="150" y="-60" width="620" height="720" preserveAspectRatio="xMidYMid slice"/></g>
+        <rect x="150" y="-60" width="620" height="720" fill="url(#shade)"/><rect x="150" y="-60" width="620" height="720" fill="url(#shadeT)"/></g>
+      <rect x="150" y="-60" width="620" height="720" rx="34" stroke="rgba(201,214,214,.35)" stroke-width="2"/>
+      <g transform="translate(176 -36)"><rect width="236" height="52" rx="26" fill="rgba(4,20,28,.8)" stroke="rgba(95,208,193,.55)" stroke-width="2"/>
+        <text x="118" y="34" text-anchor="middle" font-weight="800" font-size="22" letter-spacing="3" fill="#5FD0C1">TRABAJO REAL</text></g>
+    </g>
+    <g id="f2">
+      <g clip-path="url(#cF)"><g id="f2k"><image href="img/lo-que-sacamos.jpg" x="150" y="-60" width="620" height="720" preserveAspectRatio="xMidYMid slice"/></g>
+        <rect x="150" y="-60" width="620" height="720" fill="url(#shade)"/><rect x="150" y="-60" width="620" height="720" fill="url(#shadeT)"/></g>
+      <rect x="150" y="-60" width="620" height="720" rx="34" stroke="rgba(201,214,214,.35)" stroke-width="2"/>
+      <g transform="translate(176 -36)"><rect width="290" height="52" rx="26" fill="#5FD0C1"/>
+        <text x="145" y="34" text-anchor="middle" font-weight="800" font-size="22" letter-spacing="3" fill="#04141C">LO QUE SACAMOS</text></g>
+    </g>
+  </svg>
+</div>
+<script>
+// versión orgánica con la placa del medio (mismo archivo, otro nombre)
+const MEDIOS=/medios/.test(location.pathname);
+if(MEDIOS){const s=document.querySelector('.story'); s.dataset.file='r05-tormentas-medios.png'; s.dataset.video='r05-tormentas-medios.mp4';}
+// relámpagos: un destello en "tormentas" y otro en "fuertes."
+const FLASH=()=>[T('tormentas')+.03,T('fuertes.')+.03];
+const flashAt=t=>FLASH().reduce((s,ti)=>s+(t>=ti?Math.exp(-(t-ti)/.13)*(.85+.15*Math.sin((t-ti)*80)):0),0);
+const REEL={
+  pal:'audio/r05-tormentas-palabras.json',
+  heads:[[null,'Se vienen|*tormentas|fuertes.*',104],['¿Tu','¿Tu azotea|está *preparada?*',100],
+    ['Así','Así estaba|esta *azotea.*',112],['desagües','Los desagües,|*tapados.*',112],
+    ['Y','Esto es lo que|los *tapaba.*',104],['tierra','*Tierra|y restos.*',128],
+    ['El','El problema no es|*solo la lluvia.*',90],['son','Pluviales, sifones|y cámaras *tapadas.*',86],
+    ['Limpiamos','Limpiamos|pluviales, sifones|y *cámaras.*',88],['casas','En casas|y *edificios.*',112],
+    ['No','No esperes a que|el agua *entre.*',94]],
+  capOn:/^(tormentas|fuertes|azotea|tapados|tierra|restos|lluvia|tapadas|edificios|entre)/i,
+  escenas:T=>{const e={tu:T('¿Tu'),asi:T('Así'),y:T('Y'),tierra:T('tierra'),el:T('El'),lluvia:T('lluvia:'),plu:T('pluviales,'),
+      sif:T('sifones'),cam:T('cámaras'),tap:T('tapadas.'),lim:T('Limpiamos'),plu2:T('pluviales,',1),sif2:T('sifones',1),cam2:T('cámaras,'),
+      casas:T('casas'),edif:T('edificios.'),no:T('No'),entre:T('entre.'),cierre:T('Escribinos'),tt:T('fuertes.')};
+    e.cortes=MEDIOS?[0,e.tu,e.asi,e.y,e.el,e.lim,e.cierre]:[0,e.asi,e.y,e.el,e.lim,e.cierre];
+    e.golpes=[T('tormentas'),T('fuertes.'),T('preparada?'),T('tapados.'),e.tierra,e.lluvia,e.tap,e.edif,e.entre]; return e;},
+  setup(){
+    const NS='http://www.w3.org/2000/svg', mk=(par,tag,at)=>{const e=document.createElementNS(NS,tag); for(const k in at) e.setAttribute(k,at[k]); $(par).appendChild(e); return e;};
+    let s=5; const rnd=()=>(s=(s*9301+49297)%233280)/233280;
+    // hojas que caen del árbol a la azotea
+    this.caen=[...Array(7)].map((_,i)=>({e:mk('hojasCaen','ellipse',{rx:7,ry:3.2}),x:96+rnd()*56,dx:40+rnd()*110,ph:i/7,v:.32+rnd()*.12}));
+    // el tapón: hojas y tierra amontonadas en la rejilla
+    this.tapon=[...Array(14)].map((_,i)=>mk('tapon','ellipse',{cx:458+rnd()*44,cy:144+rnd()*6-(i>9?6:0),rx:6+rnd()*5,ry:2.6+rnd()*2,transform:`rotate(${rnd()*60-30})`}));
+    this.tapon.forEach(e=>{const cx=+e.getAttribute('cx'),cy=+e.getAttribute('cy'); e.setAttribute('transform',`rotate(${(rnd()*60-30).toFixed(1)} ${cx} ${cy})`);});
+    this.sed=[...Array(9)].map((_,i)=>mk('sedSif','ellipse',{cx:584+i*4.4+rnd()*3,cy:546+rnd()*5,rx:4+rnd()*3,ry:2.4+rnd()*1.6}));
+  },
+  ilus(t,E){
+    const news=MEDIOS&&t<E.tu, inCasa=!news&&(t<E.asi||t>=E.el);
+    vis($('f0'),news?1:0); if(news){const k=P(t,0,E.tu); $('f0k').setAttribute('transform',`translate(460 350) rotate(${(-2+1.2*k).toFixed(2)}) scale(${(1+.04*k).toFixed(4)}) translate(-460 -350)`);}
+    vis($('casaG'),inCasa?1:0); vis($('f1'),t>=E.asi&&t<E.y?1:0); vis($('f2'),t>=E.y&&t<E.el?1:0);
+    // fotos: empuje lento (Ken Burns) durante su escena
+    const kb=(id,a,b,dy)=>{const k=P(t,a,b), sc=1.02+.08*k; $(id).setAttribute('transform',`translate(460 ${300-dy*k}) scale(${sc}) translate(-460 -300)`);};
+    kb('f1k',E.asi,E.y,10); kb('f2k',E.y,E.el,-8);
+    if(!inCasa) return;
+    const fl=flashAt(t);
+    // nube y rayo: el rayo solo existe en el destello; la nube se va cuando limpiamos
+    vis($('rayo'),C(fl*1.4)); vis($('nube'),1-io(P(t,E.lim,E.lim+.5)));
+    // hojas que caen
+    const caenOn=1-io(P(t,E.lim-.1,E.lim+.2));
+    this.caen.forEach(h=>{const ph=(t*h.v+h.ph)%1, x=h.x+h.dx*ph+8*Math.sin(ph*12+h.ph*9), y=96+50*ph;
+      h.e.setAttribute('cx',x.toFixed(1)); h.e.setAttribute('cy',y.toFixed(1)); h.e.setAttribute('transform',`rotate(${(Math.sin(ph*10+h.ph*7)*40).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})`);
+      h.e.style.opacity=caenOn*Math.sin(Math.PI*ph)*.95;});
+    // "TU AZOTEA" en la pregunta
+    const az=P(t,E.tu,E.tu+.35); vis($('lAzo'),out(az)*(t<E.asi?1:0)); draw($('lAzoL'),io(az));
+    // lo que tapa (aparece en "El problema"; se va en cada "Limpiamos …")
+    const sucio=io(P(t,E.el+.15,E.el+.55));
+    const c1=io(P(t,E.plu2,E.plu2+.45)), c2=io(P(t,E.sif2,E.sif2+.45)), c3=io(P(t,E.cam2,E.cam2+.45));
+    this.tapon.forEach((e,i)=>e.style.opacity=io(P(t,E.el+.15+i*.025,E.el+.5+i*.025))*(1-c1));
+    this.sed.forEach((e,i)=>e.style.opacity=io(P(t,E.sif-.1+i*.03,E.sif+.3+i*.03))*(1-c2));
+    // agua en la azotea: sube con la lluvia y los desagües tapados; baja cuando se destapa
+    const lvl=28*io(P(t,E.lluvia-.2,E.tap+.3))*(1-io(P(t,E.plu2+.1,E.plu2+1.6)))+1.5*Math.sin(t*3)*sucio*(1-c1);
+    $('aguaAz').setAttribute('y',150-lvl); $('aguaAz').setAttribute('height',Math.max(0,lvl));
+    $('aguaSup').setAttribute('d',`M124 ${150-lvl+1}H516`); vis($('aguaSup'),C(lvl/4)*.8);
+    // cámara: se llena de agua sucia y tierra; limpia, queda casi vacía
+    const mix=(a,b,k)=>a.map((x,i)=>x+(b[i]-x)*k);
+    const dirt=io(P(t,E.cam-.1,E.cam+.5))*(1-c3), cw=mix([95,208,193,.38],[160,128,70,.62],dirt);
+    const camLv=590-(30+70*io(P(t,E.el+.3,E.tap+.4))*(1-c3))-3*Math.sin(t*2.4);
+    $('camW').setAttribute('y',camLv); $('camW').setAttribute('height',590-camLv); $('camW').setAttribute('fill',`rgba(${cw[0]|0},${cw[1]|0},${cw[2]|0},${cw[3].toFixed(3)})`);
+    const sedH=26*io(P(t,E.cam,E.cam+.5))*(1-c3); $('camSed').setAttribute('y',590-sedH); $('camSed').setAttribute('height',sedH);
+    // el agua corre por el pluvial: en la intro despacio; tapado, quieto; destapado, corre rápido hasta la calle
+    let off=0; for(let x=0;x<t;x+=.02) off+=(x<E.el?.5:(x<E.lim?0:io(P(x,E.plu2,E.plu2+.45))*1.6))*.02;
+    $('flow').style.strokeDashoffset=-off*90; $('flow2').style.strokeDashoffset=-off*90;
+    vis($('flow'),t<E.el?.55:(t<E.lim?.25*(1-sucio*.6):.25+.75*c1)); vis($('flow2'),t<E.el?.55:(t<E.lim?.1:.1+.9*c3));
+    // etiquetas y números (problema) → tildes (limpiamos)
+    [['m1','lPlu',E.plu,c1],['m2','lSif',E.sif,c2],['m3','lCam',E.cam,c3]].forEach(([m,l,ts,cl])=>{
+      const p=P(t,ts-.05,ts+.3); pop($(m),p); $(m).style.opacity=C(p*3)*(1-cl);
+      vis($(l),out(P(t,ts,ts+.3)));});
+    [['k1','k1p',E.plu2],['k2','k2p',E.sif2],['k3','k3p',E.cam2]].forEach(([k,kp,ts])=>{pop($(k),P(t,ts+.05,ts+.4)); draw($(kp),io(P(t,ts+.2,ts+.5)));});
+    // casas y edificios
+    pop($('iCasa'),P(t,E.casas-.05,E.casas+.3)); pop($('iEdif'),P(t,E.edif-.05,E.edif+.3));
+    // "que el agua entre": la puerta se marca
+    const pu=io(P(t,E.entre-.1,E.entre+.3)); $('puerta').setAttribute('stroke',pu>0?`rgba(95,208,193,${.5+.5*pu})`:'#93A9B0'); $('puerta').setAttribute('stroke-width',3+2*pu);
+  }
+};
+</script>
+<script src="motor-palabras.js"></script>
+<script>
+// lluvia (detrás del contenido) y destello del relámpago (adelante), dibujados en cada cuadro
+(()=>{const R=window.renderAt, st=document.querySelector('.story');
+  const cv=document.createElement('canvas'); cv.width=1080; cv.height=1920; cv.style.cssText='position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none';
+  st.insertBefore(cv,$('whip'));
+  const fl=document.createElement('div'); fl.style.cssText='position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(90% 55% at 72% 30%,rgba(225,240,255,.55),rgba(225,240,255,.14) 55%,rgba(225,240,255,0) 85%)';
+  st.insertBefore(fl,$('cap'));
+  let s=11; const rnd=()=>(s=(s*9301+49297)%233280)/233280;
+  const gotas=[...Array(200)].map(()=>({x:rnd()*1500-320,y:rnd()*2300,v:1500+rnd()*700,l:44+rnd()*60,a:.1+rnd()*.24,w:1.3+rnd()*1.3}));
+  const g=cv.getContext('2d'), VI=.24;
+  window.renderAt=async function(t){
+    await R(t);
+    let ri=(t>=ES.asi&&t<ES.el)?0:(t<ES.asi?1:.8);
+    ri*=1-io(P(t,ES.cierre,ES.cierre+.5));
+    g.clearRect(0,0,1080,1920);
+    if(ri>0){ g.lineCap='round';
+      gotas.forEach(d=>{const y=((d.y+t*d.v)%2300)-160, x=d.x+(y+160)*VI;
+        g.strokeStyle=`rgba(200,236,230,${(d.a*ri).toFixed(3)})`; g.lineWidth=d.w;
+        g.beginPath(); g.moveTo(x,y); g.lineTo(x-d.l*VI,y-d.l); g.stroke();}); }
+    fl.style.opacity=C(flashAt(t)*(t<ES.asi?1:0));
+  };
+})();
+</script>
+</body></html>

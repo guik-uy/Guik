@@ -9,6 +9,8 @@
    Sale <reel>-final.mp4 (el video no se re-codifica).
 3) Reels atados a palabras (r01b…):  python3 clientes/catoira/reel/sonido.py r01b-grasera palabras -
    Voz ×1,1 de palabras.py + efectos anclados a palabras (CUES_PAL), sin música, -14 LUFS.
+   Un efecto del BANCO que empieza con '@' es un archivo propio (p. ej. de ElevenLabs, en audio/sfx/) y no usa earshot.
+   CAMAS: un fondo continuo (lluvia) en loop, con su volumen dibujado por puntos anclados a palabras.
 """
 import os, re, sys, json, subprocess, tempfile
 
@@ -177,23 +179,57 @@ CUES_PAL['r04-diagnostico'] = [('hit', 'Antes', 0, 0, -14),
     ('lupa', 'vamos', 0, 0, -13), ('thud', 'origen.', 0, 0, -11), ('clic', 'urgente', 0, 0, -12), ('clic', 'preventivo.', 0, 0, -12),
     ('pop', 'segunda', 0, 0, -14), ('pop', 'comprar', 0, 0, -14), ('cta', '098', 0, -.1, -15)]
 
+# r05 (tormentas): efectos de ElevenLabs (audio/sfx/, flow 7TLIFPnUQSggnsMTXSsP). Golpe = segundos hasta el pico, medido.
+BANCO.update({'trueno': ('@audio/sfx/trueno.mp3', [], 0.27), 'whe': ('@audio/sfx/whoosh.mp3', [], 0.41),
+              'pope': ('@audio/sfx/pop.mp3', [], 0.03)})
+CUES_PAL['r05-tormentas'] = [('trueno', 'tormentas', 0, 0, -15),
+    *[('whe', w, 0, -2 / 60, -18) for w in ('Así', 'Y', 'El', 'Limpiamos', 'Escribinos')],
+    ('pope', 'tierra', 0, 0, -3),
+    *[('pope', w, 0, .02, -4) for w in ('pluviales,', 'sifones', 'cámaras')],
+    *[('pope', w, v, .2, -5) for w, v in (('pluviales,', 1), ('sifones', 1), ('cámaras,', 0))],
+    ('pope', 'casas', 0, 0, -6), ('pope', 'edificios.', 0, 0, -6), ('pope', '098', 0, -.1, -5)]
+# cama: (archivo, [(palabra o None=segundo, vez, corrimiento, dB)]): el volumen va en línea recta entre puntos
+CAMAS = {'r05-tormentas': [('audio/sfx/lluvia.mp3', [(None, 0, 0, -13), ('Así', 0, -.1, -13), ('Así', 0, .3, -18),
+    ('El', 0, -.1, -18), ('El', 0, .3, -14), ('Limpiamos', 0, 0, -14), ('casas', 0, 0, -22), ('Escribinos', 0, 0, -24),
+    ('Escribinos', 0, 1.2, -70)])]}
+# versión orgánica (placa del medio al principio): misma voz y efectos + un barrido en el corte de "¿Tu"
+CUES_PAL['r05-tormentas-medios'] = CUES_PAL['r05-tormentas'] + [('whe', '¿Tu', 0, -2 / 60, -19)]
+CAMAS['r05-tormentas-medios'] = CAMAS['r05-tormentas']
+VOZ_DE = {'r05-tormentas-medios': 'r05-tormentas'}  # reel -> nombre de su voz y sus palabras en audio/
+
+def env_expr(puntos):
+    """volumen (lineal) de ffmpeg con eval=frame a partir de puntos (segundo, dB)"""
+    e = f'{puntos[-1][1]}'
+    for (t0, g0), (t1, g1) in reversed(list(zip(puntos, puntos[1:]))):
+        e = f'if(lt(t,{t1:.3f}),{g0}+({g1 - g0})*(t-{t0:.3f})/{max(t1 - t0, 1e-3):.3f},{e})'
+    return f"pow(10,({e})/20)"
+
 def mezcla_palabras(reel, _):
     video = os.path.join(HERE, reel + '.mp4'); D = dur(video)
-    pal = json.load(open(os.path.join(HERE, 'audio', reel + '-palabras.json')))['palabras']
+    pal = json.load(open(os.path.join(HERE, 'audio', VOZ_DE.get(reel, reel) + '-palabras.json')))['palabras']
     def T(p, vez):
         l = [w for w in pal if w['p'] == p]
         return l[vez]['ini']
-    voz = os.path.join(HERE, 'audio', reel + '-voz.wav')
+    voz = os.path.join(HERE, 'audio', VOZ_DE.get(reel, reel) + '-voz.wav')
     tmp = tempfile.mkdtemp(); wav = {}; cues = CUES_PAL[reel]
     for k in {c[0] for c in cues}:
-        sid, opts, _ = BANCO[k]; wav[k] = os.path.join(tmp, k + '.wav')
+        sid, opts, _ = BANCO[k]
+        if sid.startswith('@'): wav[k] = os.path.join(HERE, sid[1:]); continue
+        wav[k] = os.path.join(tmp, k + '.wav')
         sh('earshot', 'sfx', 'render', sid, '-o', wav[k], '--sr', str(SR), *opts)
     ins = ['-i', voz]; fil = []
     for i, (k, p, vez, dt, db) in enumerate(cues):
         ins += ['-i', wav[k]]; ms = max(0, round((T(p, vez) + dt - BANCO[k][2]) * 1000))
         fil.append(f'[{i + 1}:a]aformat=sample_rates={SR}:channel_layouts=stereo,volume={db}dB,adelay={ms}|{ms}[s{i}]')
+    camas = CAMAS.get(reel, [])
+    for j, (arch, pts) in enumerate(camas):
+        n = len(cues) + 1 + j; ins += ['-stream_loop', '-1', '-i', os.path.join(HERE, arch)]
+        pts = [((0 if p is None else T(p, vez)) + dt, db) for p, vez, dt, db in pts]
+        fil.append(f'[{n}:a]aformat=sample_rates={SR}:channel_layouts=stereo,atrim=0:{D:.3f},asetpts=N/SR/TB,'
+                   f"volume='{env_expr(pts)}':eval=frame[c{j}]")
     fil.append(f'[0:a]aformat=sample_rates={SR}:channel_layouts=stereo[voz]')
-    fil.append('[voz]' + ''.join(f'[s{i}]' for i in range(len(cues))) + f'amix=inputs={len(cues) + 1}:normalize=0,apad,'
+    fil.append('[voz]' + ''.join(f'[s{i}]' for i in range(len(cues))) + ''.join(f'[c{j}]' for j in range(len(camas))) +
+               f'amix=inputs={len(cues) + len(camas) + 1}:normalize=0,apad,'
                f'atrim=0:{D:.3f},loudnorm=I=-14:TP=-1.5:LRA=9,aresample={SR}[out]')
     mix = os.path.join(OUT, reel + '-mezcla.wav'); os.makedirs(OUT, exist_ok=True)
     sh('ffmpeg', '-y', '-v', 'error', *ins, '-filter_complex', ';'.join(fil), '-map', '[out]', '-c:a', 'pcm_s24le', mix)
