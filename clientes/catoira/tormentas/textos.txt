@@ -67,24 +67,40 @@ Trabajamos con administradoras, inmobiliarias y consorcios en limpieza de cámar
 Los medios están anunciando tormentas fuertes 🌧️ ¿Tu azotea está preparada? Limpiamos pluviales, sifones y cámaras. Escribinos 👉 098 965 054
 
 ────────────────────────────────────────
-5) PROMOCIÓN (la decide y la paga Fernando)
+5) PROMOCIÓN — paso a paso (la paga Fernando)
 ────────────────────────────────────────
-- Qué se promociona: el reel LIMPIO (sin la placa del medio: Meta puede rechazar contenido de terceros y hay riesgo de derechos).
-- Objetivo: "Más mensajes" → WhatsApp (098 965 054).
-- Público: ubicación Montevideo + Ciudad de la Costa (radio ~10–15 km), 25–65 años, sin intereses (que el algoritmo busque).
-- Presupuesto: $2.730 en total, 5 días (Meta lo reparte en unos $546 por día). Arranca hoy mismo y corre hasta el sábado 27.
-  Ojo: si la cuenta publicitaria está en dólares, Meta pide el monto en USD: poner el equivalente a $2.730 al cambio del día.
-- IMPORTANTE, para no pagar comisión: NO promocionar desde la app de Instagram o Facebook en iPhone.
-  Ahí Apple cobra un 30% extra. Hacerlo desde la compu en Meta Business Suite (business.facebook.com).
-  Si igual se quiere usar el iPhone: cargar primero el saldo desde la compu y después gastarlo desde el celular.
-- Paso a paso:
-  1. Publicar el reel limpio (r05-tormentas-final.mp4) con la descripción 1.
-  2. En la compu, entrar a business.facebook.com → Contenido → elegir el reel → "Promocionar".
-  3. Objetivo: "Más mensajes" → WhatsApp. Si WhatsApp no aparece, hay que vincular el número a la cuenta
-     (Editar perfil → Opciones de contacto / WhatsApp) o, si no se puede, elegir "Más visitas al sitio web"
-     con el enlace https://wa.me/59898965054
-  4. Público: "Crear el tuyo" → ubicación Montevideo + Ciudad de la Costa, 25–65 años, sin intereses.
-  5. Presupuesto total $2.730 y duración 5 días → Promocionar.
-- No tocar nada las primeras 48 h (Meta está aprendiendo). El jueves mirar cuántas conversaciones entraron y cuánto costó cada una.
-- Lo más importante: contestar rápido los WhatsApp que entren.
-- Mensaje automático de bienvenida en WhatsApp Business: "¡Hola! Mandanos una foto de la azotea o del desagüe y la zona, y te pasamos presupuesto."
+Qué se promociona: el reel LIMPIO (r05-tormentas-final.mp4). El de la placa del medio no: Meta puede rechazarlo.
+A quién: gente de Montevideo y Ciudad de la Costa con casa o edificio a cargo (de 30 años para arriba).
+  A las administradoras no se las busca con el anuncio: se les manda el mensaje del punto 3 por WhatsApp.
+
+ANTES
+1. Publicar el reel desde la app: portada (reel/portadas/portada-reel-5.png), descripción 1, y fijar el comentario 1b.
+2. Que el WhatsApp Business de Fernando tenga el mensaje de bienvenida (abajo) y que Fernando sepa que le van a escribir.
+
+PROMOCIÓN (NO desde la app de Instagram en iPhone: Apple cobra 30% extra)
+3. Entrar a business.facebook.com desde la compu, o desde Safari con "Solicitar sitio web de escritorio".
+   Con la cuenta de Fernando, o "Iniciar sesión con Instagram" si aparece (la contraseña la pone Fernando).
+4. Contenido → Instagram → el reel → "Promocionar".
+5. Objetivo: "Más mensajes" → WhatsApp (098 965 054).
+   Si WhatsApp no aparece: vincularlo en Configuración → WhatsApp (el código le llega a Fernando y lo pone él),
+   o elegir "Más visitas al sitio web" con el enlace https://wa.me/59898965054
+6. Público → "Crear nuevo" (no usar el automático ni el de seguidores):
+   - Ubicación: BORRAR "Uruguay" si viene puesto. Agregar Montevideo (+10 km) y Ciudad de la Costa (+10 km).
+   - Edad: 30 a 65+. Género: todos.
+   - Intereses: ninguno. Con este presupuesto, filtrar por intereses achica y encarece; el video y el objetivo de
+     mensajes ya hacen que Meta se lo muestre a quien es más probable que escriba.
+   - Guardar como "Tormentas Mvd + Costa".
+7. Dónde se ve: Instagram y Facebook (si la página está conectada). En Facebook hay más gente grande con casa.
+8. Duración 5 días, presupuesto total $2.730 (unos $546 por día). Lanzado hoy, termina el domingo 27.
+   Si la cuenta publicitaria está en dólares, poner el equivalente a $2.730 al cambio del día.
+9. Pago con la tarjeta de Fernando. En el resumen NO tiene que aparecer "cargo de servicio de Apple".
+10. "Promocionar". Queda "En revisión" y después "Activo".
+
+DESPUÉS
+- No tocar nada las primeras 48 h (Meta está aprendiendo).
+- El jueves a la tarde: mirar "Conversaciones iniciadas" y "Costo por conversación".
+  Si entra gente al WhatsApp: dejarlo así. Si hay muchas vistas y ninguna conversación: revisar que el botón lleve bien al WhatsApp.
+- Contestar rápido los WhatsApp y los comentarios (respuesta 1c), sin precios.
+
+Mensaje automático de bienvenida en WhatsApp Business:
+"¡Hola! Mandanos una foto de la azotea o del desagüe y la zona, y te pasamos presupuesto."
