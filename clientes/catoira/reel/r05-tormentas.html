@@ -7,6 +7,12 @@
      contenido de medios (derechos y rechazo de Meta).
      Demo: node render-timeline.mjs r05-tormentas.html --demo --fps 30 · Final: node render-timeline.mjs r05-tormentas.html --fresh --fps 60 --sub 4 --poster 0.2 --crf 16 -->
 <link rel="stylesheet" href="motor-palabras.css">
+<style>
+/* aviso de alerta del gancho (versión limpia): lo que dicen los medios, sin su imagen ni su logo */
+#alerta{position:absolute;left:80px;top:272px;display:flex;align-items:center;gap:18px;padding:18px 30px 18px 24px;border-radius:999px;
+  background:rgba(226,205,150,.12);border:2px solid rgba(226,205,150,.6);font:800 29px/1 Montserrat;letter-spacing:.11em;color:#E2CD96;z-index:5}
+#alerta i{width:18px;height:18px;border-radius:50%;background:#F0B45A;box-shadow:0 0 0 0 rgba(240,180,90,.6)}
+</style>
 </head><body>
 <div class="story" data-file="r05-tormentas.png" data-video="r05-tormentas.mp4">
   <svg id="ill" class="abs ill" viewBox="0 0 920 660" style="left:80px;top:720px;width:920px;overflow:visible" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -104,6 +110,7 @@
         <text x="145" y="34" text-anchor="middle" font-weight="800" font-size="22" letter-spacing="3" fill="#04141C">LO QUE SACAMOS</text></g>
     </g>
   </svg>
+  <div id="alerta"><i></i>LOS MEDIOS ALERTAN TORMENTAS</div>
 </div>
 <script>
 // versión orgánica con la placa del medio (mismo archivo, otro nombre)
@@ -138,7 +145,10 @@ const REEL={
   },
   ilus(t,E){
     const news=MEDIOS&&t<E.tu, inCasa=!news&&(t<E.asi||t>=E.el);
-    vis($('f0'),news?1:0); if(news){const k=P(t,0,E.tu); $('f0k').setAttribute('transform',`translate(460 350) rotate(${(-2+1.2*k).toFixed(2)}) scale(${(1+.04*k).toFixed(4)}) translate(-460 -350)`);}
+    vis($('f0'),news?1:0);
+    // aviso de alerta (solo la versión limpia): desde el primer cuadro hasta el corte de "Así"; el punto late
+    const al=$('alerta'); al.style.display=(!MEDIOS&&t<E.asi)?'flex':'none';
+    if(!MEDIOS&&t<E.asi){const ph=(t*1.6)%1; al.firstChild.style.boxShadow=`0 0 0 ${(ph*14).toFixed(1)}px rgba(240,180,90,${(.55*(1-ph)).toFixed(3)})`;} if(news){const k=P(t,0,E.tu); $('f0k').setAttribute('transform',`translate(460 350) rotate(${(-2+1.2*k).toFixed(2)}) scale(${(1+.04*k).toFixed(4)}) translate(-460 -350)`);}
     vis($('casaG'),inCasa?1:0); vis($('f1'),t>=E.asi&&t<E.y?1:0); vis($('f2'),t>=E.y&&t<E.el?1:0);
     // fotos: empuje lento (Ken Burns) durante su escena
     const kb=(id,a,b,dy)=>{const k=P(t,a,b), sc=1.02+.08*k; $(id).setAttribute('transform',`translate(460 ${300-dy*k}) scale(${sc}) translate(-460 -300)`);};
