@@ -183,7 +183,7 @@ CUES_PAL['r04-diagnostico'] = [('hit', 'Antes', 0, 0, -14),
 BANCO.update({'trueno': ('@audio/sfx/trueno.mp3', [], 0.27), 'whe': ('@audio/sfx/whoosh.mp3', [], 0.41),
               'pope': ('@audio/sfx/pop.mp3', [], 0.03)})
 CUES_PAL['r05-tormentas'] = [('trueno', 'tormentas', 0, 0, -15),
-    *[('whe', w, 0, -2 / 60, -18) for w in ('Así', 'Y', 'El', 'Limpiamos', 'Escribinos')],
+    *[('whe', w, 0, -2 / 60, -18) for w in ('¿Tu', 'Así', 'Y', 'El', 'Limpiamos', 'Escribinos')],
     ('pope', 'tierra', 0, 0, -3),
     *[('pope', w, 0, .02, -4) for w in ('pluviales,', 'sifones', 'cámaras')],
     *[('pope', w, v, .2, -5) for w, v in (('pluviales,', 1), ('sifones', 1), ('cámaras,', 0))],
@@ -192,8 +192,8 @@ CUES_PAL['r05-tormentas'] = [('trueno', 'tormentas', 0, 0, -15),
 CAMAS = {'r05-tormentas': [('audio/sfx/lluvia.mp3', [(None, 0, 0, -13), ('Así', 0, -.1, -13), ('Así', 0, .3, -18),
     ('El', 0, -.1, -18), ('El', 0, .3, -14), ('Limpiamos', 0, 0, -14), ('casas', 0, 0, -22), ('Escribinos', 0, 0, -24),
     ('Escribinos', 0, 1.2, -70)])]}
-# versión orgánica (placa del medio al principio): misma voz y efectos + un barrido en el corte de "¿Tu"
-CUES_PAL['r05-tormentas-medios'] = CUES_PAL['r05-tormentas'] + [('whe', '¿Tu', 0, -2 / 60, -19)]
+# versión orgánica (placa del medio al principio): misma voz y efectos
+CUES_PAL['r05-tormentas-medios'] = CUES_PAL['r05-tormentas']
 CAMAS['r05-tormentas-medios'] = CAMAS['r05-tormentas']
 VOZ_DE = {'r05-tormentas-medios': 'r05-tormentas'}  # reel -> nombre de su voz y sus palabras en audio/
 

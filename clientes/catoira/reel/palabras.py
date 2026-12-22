@@ -21,6 +21,7 @@ GUIONES = {
                        'de donde la ves. Por eso, primero, un diagnóstico: vamos al lugar y buscamos el origen. Te llevás un '
                        'plan claro: lo urgente y lo preventivo. Sirve como segunda opinión, o antes de comprar una propiedad. '
                        'Escribinos al 098 965 054.',
+    # r05: esta es la toma original (audio/r05-tormentas-voz-v1.wav). El arranque final, "Los medios están anunciando tormentas fuertes…", lo pega r05-empalme.py
     'r05-tormentas': 'Se vienen tormentas fuertes. ¿Tu azotea está preparada? Así estaba esta azotea, con los desagües tapados. '
                      'Y esto es lo que los tapaba: tierra y restos. El problema no es solo la lluvia: son los pluviales, '
                      'los sifones y las cámaras tapadas. Limpiamos pluviales, sifones y cámaras, en casas y edificios. '

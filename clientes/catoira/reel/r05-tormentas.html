@@ -1,18 +1,12 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><title>Catoira · reel 05 · se vienen tormentas</title>
-<!-- Reel 05 (diciembre, idea de Fernando): "Se vienen tormentas". Prevención de inundaciones con la azotea real del
+<!-- Reel 05 (diciembre, idea de Fernando): "Los medios están anunciando tormentas fuertes" (Guille: que arranque así). Prevención de inundaciones con la azotea real del
      trabajo 05 (fotos de Fernando) y un corte de la casa: azotea → pluvial → sifón → cámara → calle.
      Todo atado a las palabras de la voz (audio/r05-tormentas-palabras.json, de palabras.py) con motor-palabras.js.
      Versión orgánica (r05-tormentas-medios.html, enlace a este mismo archivo): arranca con la placa de @telemundouy
-     (img/medio-telemundo.jpg, aviso de MetSul) mientras dice "Se vienen tormentas fuertes". Solo orgánica: la paga va sin
+     (img/medio-telemundo.jpg, aviso de MetSul) mientras dice "Los medios están anunciando tormentas fuertes". Solo orgánica: la paga va sin
      contenido de medios (derechos y rechazo de Meta).
      Demo: node render-timeline.mjs r05-tormentas.html --demo --fps 30 · Final: node render-timeline.mjs r05-tormentas.html --fresh --fps 60 --sub 4 --poster 0.2 --crf 16 -->
 <link rel="stylesheet" href="motor-palabras.css">
-<style>
-/* aviso de alerta del gancho (versión limpia): lo que dicen los medios, sin su imagen ni su logo */
-#alerta{position:absolute;left:80px;top:272px;display:flex;align-items:center;gap:18px;padding:18px 30px 18px 24px;border-radius:999px;
-  background:rgba(226,205,150,.12);border:2px solid rgba(226,205,150,.6);font:800 29px/1 Montserrat;letter-spacing:.11em;color:#E2CD96;z-index:5}
-#alerta i{width:18px;height:18px;border-radius:50%;background:#F0B45A;box-shadow:0 0 0 0 rgba(240,180,90,.6)}
-</style>
 </head><body>
 <div class="story" data-file="r05-tormentas.png" data-video="r05-tormentas.mp4">
   <svg id="ill" class="abs ill" viewBox="0 0 920 660" style="left:80px;top:720px;width:920px;overflow:visible" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -84,6 +78,24 @@
         <path d="M808 -6h14M842 -6h14M808 20h14M842 20h14M808 46h14M842 46h14M820 104v-26h24v26"/></g>
     </g>
 
+    <!-- ===== versión limpia: la noticia, con nuestro diseño (sin imagen ni logo del medio, se puede pagar) ===== -->
+    <g id="fN"><g id="fNk">
+      <rect x="150" y="40" width="620" height="600" rx="30" fill="rgba(7,28,38,.82)" stroke="rgba(150,220,210,.3)" stroke-width="2"/>
+      <rect x="190" y="80" width="292" height="48" rx="24" fill="#5FD0C1"/>
+      <circle id="fNdot" cx="214" cy="104" r="7" fill="#04141C"/>
+      <text x="232" y="112" font-weight="800" font-size="20" letter-spacing="3" fill="#04141C">EN LAS NOTICIAS</text>
+      <path d="M664 132H726A18 18 0 0 0 726 96A26 26 0 0 0 676 86A20 20 0 0 0 652 106A13 13 0 0 0 664 132Z" stroke="#93A9B0" stroke-width="3"/>
+      <path d="M700 136L688 160H704L690 188" stroke="#E2CD96" stroke-width="4"/>
+      <g font-family="Montserrat" font-weight="800" font-size="50" letter-spacing="-1.2">
+        <text x="190" y="226" fill="#EEF3F1">MetSul advierte</text>
+        <text x="190" y="288" fill="#EEF3F1">una <tspan fill="#5FD0C1">«semana de</tspan></text>
+        <text x="190" y="350" fill="#5FD0C1">alto riesgo»</text>
+        <text x="190" y="412" fill="#EEF3F1">en Uruguay.</text></g>
+      <path d="M190 454H730" stroke="rgba(150,220,210,.22)" stroke-width="2"/>
+      <g font-size="31" font-weight="500" fill="#C9D6D6"><text x="190" y="506">Lluvias de varios meses</text><text x="190" y="546">en pocos días.</text></g>
+      <text x="190" y="606" font-size="19" font-weight="600" letter-spacing="2.4" fill="#93A9B0">FUENTE: METSUL · VÍA TELEMUNDO URUGUAY</text>
+    </g></g>
+
     <!-- ===== versión orgánica: lo que dicen los medios ===== -->
     <g id="f0"><g id="f0k">
       <clipPath id="cN"><rect x="228" y="34" width="464" height="630" rx="26"/></clipPath>
@@ -110,7 +122,6 @@
         <text x="145" y="34" text-anchor="middle" font-weight="800" font-size="22" letter-spacing="3" fill="#04141C">LO QUE SACAMOS</text></g>
     </g>
   </svg>
-  <div id="alerta"><i></i>LOS MEDIOS ALERTAN TORMENTAS</div>
 </div>
 <script>
 // versión orgánica con la placa del medio (mismo archivo, otro nombre)
@@ -121,17 +132,17 @@ const FLASH=()=>[T('tormentas')+.03,T('fuertes.')+.03];
 const flashAt=t=>FLASH().reduce((s,ti)=>s+(t>=ti?Math.exp(-(t-ti)/.13)*(.85+.15*Math.sin((t-ti)*80)):0),0);
 const REEL={
   pal:'audio/r05-tormentas-palabras.json',
-  heads:[[null,'Se vienen|*tormentas|fuertes.*',104],['¿Tu','¿Tu azotea|está *preparada?*',100],
+  heads:[[null,'Los medios|están anunciando|*tormentas fuertes.*',82],['¿Tu','¿Tu azotea|está *preparada?*',100],
     ['Así','Así estaba|esta *azotea.*',112],['desagües','Los desagües,|*tapados.*',112],
     ['Y','Esto es lo que|los *tapaba.*',104],['tierra','*Tierra|y restos.*',128],
     ['El','El problema no es|*solo la lluvia.*',90],['son','Pluviales, sifones|y cámaras *tapadas.*',86],
     ['Limpiamos','Limpiamos|pluviales, sifones|y *cámaras.*',88],['casas','En casas|y *edificios.*',112],
     ['No','No esperes a que|el agua *entre.*',94]],
-  capOn:/^(tormentas|fuertes|azotea|tapados|tierra|restos|lluvia|tapadas|edificios|entre)/i,
+  capOn:/^(medios|tormentas|fuertes|azotea|tapados|tierra|restos|lluvia|tapadas|edificios|entre)/i,
   escenas:T=>{const e={tu:T('¿Tu'),asi:T('Así'),y:T('Y'),tierra:T('tierra'),el:T('El'),lluvia:T('lluvia:'),plu:T('pluviales,'),
       sif:T('sifones'),cam:T('cámaras'),tap:T('tapadas.'),lim:T('Limpiamos'),plu2:T('pluviales,',1),sif2:T('sifones',1),cam2:T('cámaras,'),
       casas:T('casas'),edif:T('edificios.'),no:T('No'),entre:T('entre.'),cierre:T('Escribinos'),tt:T('fuertes.')};
-    e.cortes=MEDIOS?[0,e.tu,e.asi,e.y,e.el,e.lim,e.cierre]:[0,e.asi,e.y,e.el,e.lim,e.cierre];
+    e.cortes=[0,e.tu,e.asi,e.y,e.el,e.lim,e.cierre];
     e.golpes=[T('tormentas'),T('fuertes.'),T('preparada?'),T('tapados.'),e.tierra,e.lluvia,e.tap,e.edif,e.entre]; return e;},
   setup(){
     const NS='http://www.w3.org/2000/svg', mk=(par,tag,at)=>{const e=document.createElementNS(NS,tag); for(const k in at) e.setAttribute(k,at[k]); $(par).appendChild(e); return e;};
@@ -144,11 +155,11 @@ const REEL={
     this.sed=[...Array(9)].map((_,i)=>mk('sedSif','ellipse',{cx:584+i*4.4+rnd()*3,cy:546+rnd()*5,rx:4+rnd()*3,ry:2.4+rnd()*1.6}));
   },
   ilus(t,E){
-    const news=MEDIOS&&t<E.tu, inCasa=!news&&(t<E.asi||t>=E.el);
-    vis($('f0'),news?1:0);
-    // aviso de alerta (solo la versión limpia): desde el primer cuadro hasta el corte de "Así"; el punto late
-    const al=$('alerta'); al.style.display=(!MEDIOS&&t<E.asi)?'flex':'none';
-    if(!MEDIOS&&t<E.asi){const ph=(t*1.6)%1; al.firstChild.style.boxShadow=`0 0 0 ${(ph*14).toFixed(1)}px rgba(240,180,90,${(.55*(1-ph)).toFixed(3)})`;} if(news){const k=P(t,0,E.tu); $('f0k').setAttribute('transform',`translate(460 350) rotate(${(-2+1.2*k).toFixed(2)}) scale(${(1+.04*k).toFixed(4)}) translate(-460 -350)`);}
+    const news=t<E.tu, inCasa=!news&&(t<E.asi||t>=E.el);
+    vis($('fN'),news&&!MEDIOS?1:0); vis($('f0'),news&&MEDIOS?1:0);
+    if(news&&!MEDIOS){const k=P(t,0,E.tu); $('fNk').setAttribute('transform',`translate(460 340) rotate(${(-1.6+1.0*k).toFixed(2)}) scale(${(1+.04*k).toFixed(4)}) translate(-460 -340)`);
+      $('fNdot').style.opacity=(.35+.65*Math.abs(Math.cos(t*Math.PI*1.4))).toFixed(3);}
+    if(news&&MEDIOS){const k=P(t,0,E.tu); $('f0k').setAttribute('transform',`translate(460 350) rotate(${(-2+1.2*k).toFixed(2)}) scale(${(1+.04*k).toFixed(4)}) translate(-460 -350)`);}
     vis($('casaG'),inCasa?1:0); vis($('f1'),t>=E.asi&&t<E.y?1:0); vis($('f2'),t>=E.y&&t<E.el?1:0);
     // fotos: empuje lento (Ken Burns) durante su escena
     const kb=(id,a,b,dy)=>{const k=P(t,a,b), sc=1.02+.08*k; $(id).setAttribute('transform',`translate(460 ${300-dy*k}) scale(${sc}) translate(-460 -300)`);};
