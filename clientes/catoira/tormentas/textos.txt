@@ -67,9 +67,12 @@ Los medios están anunciando tormentas fuertes 🌧️ ¿Tu azotea está prepara
 - Público: ubicación Montevideo + Ciudad de la Costa (radio ~10–15 km), 25–65 años, sin intereses (que el algoritmo busque).
 - Presupuesto: $2.730 en total, 5 días (Meta lo reparte en unos $546 por día). Arranca hoy mismo y corre hasta el sábado 27.
   Ojo: si la cuenta publicitaria está en dólares, Meta pide el monto en USD: poner el equivalente a $2.730 al cambio del día.
-- Paso a paso desde Instagram:
+- IMPORTANTE, para no pagar comisión: NO promocionar desde la app de Instagram o Facebook en iPhone.
+  Ahí Apple cobra un 30% extra. Hacerlo desde la compu en Meta Business Suite (business.facebook.com).
+  Si igual se quiere usar el iPhone: cargar primero el saldo desde la compu y después gastarlo desde el celular.
+- Paso a paso:
   1. Publicar el reel limpio (r05-tormentas-final.mp4) con la descripción 1.
-  2. En el reel: "Promocionar".
+  2. En la compu, entrar a business.facebook.com → Contenido → elegir el reel → "Promocionar".
   3. Objetivo: "Más mensajes" → WhatsApp. Si WhatsApp no aparece, hay que vincular el número a la cuenta
      (Editar perfil → Opciones de contacto / WhatsApp) o, si no se puede, elegir "Más visitas al sitio web"
      con el enlace https://wa.me/59898965054
