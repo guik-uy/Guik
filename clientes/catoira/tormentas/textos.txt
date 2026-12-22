@@ -65,5 +65,16 @@ Los medios están anunciando tormentas fuertes 🌧️ ¿Tu azotea está prepara
 - Qué se promociona: el reel LIMPIO (sin la placa del medio: Meta puede rechazar contenido de terceros y hay riesgo de derechos).
 - Objetivo: "Más mensajes" → WhatsApp (098 965 054).
 - Público: ubicación Montevideo + Ciudad de la Costa (radio ~10–15 km), 25–65 años, sin intereses (que el algoritmo busque).
-- Duración: los días de tormenta (arranca ya y que corra 4–5 días). Monto: lo decide Fernando.
+- Presupuesto: $2.730 en total, 5 días (Meta lo reparte en unos $546 por día). Arranca hoy mismo y corre hasta el sábado 27.
+  Ojo: si la cuenta publicitaria está en dólares, Meta pide el monto en USD: poner el equivalente a $2.730 al cambio del día.
+- Paso a paso desde Instagram:
+  1. Publicar el reel limpio (r05-tormentas-final.mp4) con la descripción 1.
+  2. En el reel: "Promocionar".
+  3. Objetivo: "Más mensajes" → WhatsApp. Si WhatsApp no aparece, hay que vincular el número a la cuenta
+     (Editar perfil → Opciones de contacto / WhatsApp) o, si no se puede, elegir "Más visitas al sitio web"
+     con el enlace https://wa.me/59898965054
+  4. Público: "Crear el tuyo" → ubicación Montevideo + Ciudad de la Costa, 25–65 años, sin intereses.
+  5. Presupuesto total $2.730 y duración 5 días → Promocionar.
+- No tocar nada las primeras 48 h (Meta está aprendiendo). El jueves mirar cuántas conversaciones entraron y cuánto costó cada una.
+- Lo más importante: contestar rápido los WhatsApp que entren.
 - Mensaje automático de bienvenida en WhatsApp Business: "¡Hola! Mandanos una foto de la azotea o del desagüe y la zona, y te pasamos presupuesto."
