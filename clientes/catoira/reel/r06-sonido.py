@@ -1,4 +1,4 @@
-"""Sonido del reel 06 "Eso aguanta": todo sintetizado acá (música de pizzicato y tuba, voz balbuceada, gotas, cinta,
+"""Sonido del reel 06 "Eso aguanta": voz de ElevenLabs y el resto sintetizado acá (música de pizzicato y tuba, gotas, cinta,
 sorbo del mate, pato) más pop, whoosh y lluvia del banco. Sin derechos de terceros.
 Uso (Windows): python r06-sonido.py [--solo-audio]  ->  r06-eso-aguanta-final.mp4 (-14 LUFS)"""
 import numpy as np, subprocess, sys, os, json, re
@@ -48,20 +48,12 @@ for i in range(4): musica(C[i],C[i+1],i,min(i,2))
 musica(18.4,21.6,0,2)
 for m in(60,64,67,72,84): pon('mus',21.65,P(m),.45)
 pon('mus',21.65,tuba(36,.5),.5)
-# --- voz balbuceada (vocales reales de cada frase, por formantes)
-F={'a':(780,1300,2500),'e':(480,1900,2550),'i':(320,2200,2900),'o':(500,950,2450),'u':(340,800,2300)}
-def silaba(v,d,f0,f1):
-    t=tt(d); f=np.linspace(f0,f1,len(t))*(1+.015*np.sin(2*np.pi*6*t)); ph=2*np.pi*np.cumsum(f)/SR
-    src=sum(np.sin(h*ph)/h for h in range(1,26)); X=np.fft.rfft(src); q=np.fft.rfftfreq(len(src),1/SR)
-    H=sum(g/(1+((q-c)/w)**2) for c,g,w in zip(F[v],(1,.55,.25),(90,120,170))); y=np.fft.irfft(X*H,len(src))
-    return norm(y*np.minimum(1,t/.022)*np.minimum(1,(d-t)/.05))
-def frase(t0,t1,voc,ini,fin):
-    n=len(voc); p=(t1-t0)/n
-    for k,v in enumerate(voc):
-        f=ini+(fin-ini)*k/max(1,n-1)+rng.uniform(-9,9); u=k==n-2 or n==1
-        pon('voz',t0+k*p,silaba(v,p*.93,f*(1.12 if u else 1),f*(.82 if k==n-1 else 1.02)),.9 if u else .72)
-frase(.45,1.35,'eoaa',132,104); frase(4.75,5.35,'iaio',140,125); frase(5.45,6.3,'eoeaia',150,108)
-frase(8.15,9.15,'eaaaia',138,112); frase(11.0,12.2,'eiioeaa',128,140); frase(15.72,16.0,'a',112,92); frase(16.35,17.15,'aaaao',118,88)
+# --- voz real (ElevenLabs, "Claudiio Antoci", eleven_v4, una toma): cada frase va en su escena, x1,1
+raw=subprocess.run(['ffmpeg','-v','error','-i','audio/r06-voz-original.mp3','-af','atempo=1.1,highpass=f=70','-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout
+VOZ=norm(np.frombuffer(raw,np.float32).astype(float))
+for t0,a,b in((.45,.0,.98),(4.65,1.08,2.38),(5.84,2.47,3.6),(8.15,3.72,5.02),(11.0,5.17,6.42),(15.7,6.5,6.95),(16.35,7.03,7.88)):
+    y=VOZ[int(a/1.1*SR):int(b/1.1*SR)].copy(); k=int(.012*SR); y[:k]*=np.linspace(0,1,k); y[-3*k:]*=np.linspace(1,0,3*k)
+    y*=.17/np.sqrt((y[np.abs(y)>.02]**2).mean()); pon('voz',t0,y,1.)
 # --- efectos
 def gota(a=1500,b=620,d=.13):
     t=tt(d); f=b+(a-b)*np.minimum(1,t/d)**1.5; return norm(np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-t*26)*np.minimum(1,t/.002))
@@ -93,8 +85,8 @@ for k in range(26): f=rng.uniform(250,700); pon('fx',17.6+rng.uniform(0,1.5),got
 def cuac(f=900,d=.16): t=tt(d); g=f*(1+.35*np.sin(np.pi*t/d)); ph=2*np.pi*np.cumsum(g)/SR; return norm((np.sin(ph)+.6*np.sin(2*ph)+.3*np.sin(3*ph))*np.sin(np.pi*t/d)**.5)
 pon('fx',15.35,cuac(),.2,-.2); pon('fx',19.75,cuac(),.24,-.4); pon('fx',19.95,cuac(1050,.2),.24,-.4)
 # --- mezcla: la música baja sola cuando habla
-env=np.abs(bus['voz']).max(1); k=int(.12*SR); env=np.convolve(env,np.ones(k)/k,'same'); duck=1-.55*np.clip(env/.12,0,1)
-m=bus['mus']*.5*duck[:,None]+bus['voz']*.62+bus['fx']*.9
+env=np.abs(bus['voz']).max(1); k=int(.12*SR); env=np.convolve(env,np.ones(k)/k,'same'); duck=1-.68*np.clip(env/.05,0,1)
+m=bus['mus']*.5*duck[:,None]+bus['voz']*1.5+bus['fx']*.9
 import wave
 m=m/np.abs(m).max()*.9; f=int(.08*SR); m[-f:]*=np.linspace(1,0,f)[:,None]; os.makedirs('.video-out',exist_ok=True)
 with wave.open('.video-out/r06-mezcla.wav','wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((m*32767).astype('<i2').tobytes())
@@ -102,6 +94,6 @@ r=subprocess.run(['ffmpeg','-hide_banner','-i','.video-out/r06-mezcla.wav','-af'
 j=json.loads(re.search(r'\{[^{}]*\}\s*$',r[:r.rindex('}')+1]).group())
 af=f"acompressor=threshold=-20dB:ratio=3:attack=4:release=90,loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']},aresample=48000"
 subprocess.run(['ffmpeg','-v','error','-y','-i','.video-out/r06-mezcla.wav','-af',af,'audio/r06-sonido.wav'],check=True)
-print('voz/resto dB por frase:',[round(20*np.log10(np.sqrt((bus['voz'][int(a*SR):int(b*SR)]**2).mean())*.62/np.sqrt(((bus['mus']*.5*duck[:,None]+bus['fx']*.9)[int(a*SR):int(b*SR)]**2).mean())),1) for a,b in((.45,1.35),(4.75,6.3),(8.15,9.15),(11,12.2),(15.72,16),(16.35,17.15))])
+print('voz/resto dB por frase:',[round(20*np.log10(np.sqrt((bus['voz'][int(a*SR):int(b*SR)]**2).mean())*1.5/np.sqrt(((bus['mus']*.5*duck[:,None]+bus['fx']*.9)[int(a*SR):int(b*SR)]**2).mean())),1) for a,b in((.45,1.35),(4.65,6.78),(8.15,9.15),(11,12.2),(15.72,16),(16.35,17.15))])
 if '--solo-audio' not in sys.argv:
     subprocess.run(['ffmpeg','-v','error','-y','-i','r06-eso-aguanta.mp4','-i','audio/r06-sonido.wav','-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','256k','-shortest','-movflags','+faststart','r06-eso-aguanta-final.mp4'],check=True); print('ok r06-eso-aguanta-final.mp4')

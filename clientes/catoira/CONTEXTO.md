@@ -214,8 +214,17 @@ Primer cliente de Aicia cerrado por Workana. Objetivo: entregar impecable y cons
 - Textos (descripciones de las dos versiones, mensaje para administradoras, estado y la promoción): `tormentas/textos.txt`. En la descripción, "En la mayoría de las inundaciones…" de Fernando pasó a "Muchas veces…" (no hay un dato que lo respalde y va en un anuncio pago).
 
 ## Reel 06 · "Eso aguanta" · humor (23/12)
-- Guille pidió "un video distinto a lo que venimos haciendo", para llegar a mucha gente y sumar likes y seguidores. Eligió Catoira y la idea de humor. **Esperando su OK.**
+- Guille pidió "un video distinto a lo que venimos haciendo", para llegar a mucha gente y sumar likes y seguidores. Eligió Catoira y la idea de humor. Después pidió más videos del mismo tipo (reels 07 a 09) y cambiar la voz, que se escuchaba mal.
 - `reel/r06-eso-aguanta.html` (22,4 s, 1080×1920, 30 fps): dibujo animado plano con colores fuertes (a propósito no usa el estilo petróleo de los otros reels). Un solo decorado, un personaje con termo y mate, y un gato que mira a cámara. Día 1 "Eso aguanta." → día 3 "Cinta y listo. Quedó de fábrica." → día 8 "Le faltaba cinta." → día 15 "El ruidito relaja." → día 30, inundado, silencio, toma mate: "Ta. Mañana llamo." → el agua tapa la pantalla: "Etiquetá al que le puso cinta." + "Seguinos @a.servicios.integrales" + "Para cuando ya no aguante.". Se entiende sin sonido. Sin teléfono: busca compartidos y seguidores, no consultas.
-- Sonido: `reel/r06-sonido.py` (necesita numpy) sintetiza música, voz balbuceada sin palabras y efectos; usa pop, whoosh y lluvia de `audio/sfx/`. −14 LUFS. Sin voz de ElevenLabs.
+- Sonido: `reel/r06-sonido.py` (necesita numpy) sintetiza música y efectos; usa pop, whoosh y lluvia de `audio/sfx/`. −14 LUFS. La voz balbuceada del principio **se descartó: a Guille le sonó mal**. Ahora es voz real de ElevenLabs (Claudiio Antoci, eleven_v4, `audio/r06-voz-original.mp3`), una frase por escena.
 - Render: `node render-timeline.mjs r06-eso-aguanta.html --fresh --fps 30 --sub 1 --poster 1.2 --crf 15` y después `python r06-sonido.py` → `reel/r06-eso-aguanta-final.mp4`. Se puede repartir con `--part 0/4` … `3/4`. Para verlo suelto, abrir el HTML con `?play`.
 - Portada `reel/portadas/portada-reel-6.png` (t = 1,2 s) y textos en `reel/r06-descripcion.txt`.
+
+## Reels 07, 08 y 09 · humor, misma familia que el 06 (23/12)
+- Pedido de Guille: "varios videos tipo así, no iguales". Mismo dibujo y personajes (el del bigote, el gato que mira a cámara), más la abuela y el nene. Cada uno con otra estructura. **Falta el OK de Guille y que Fernando los valide antes de publicar.**
+  - `r07-yerba` (22 s): "¿Quién tiró la yerba en la pileta?", rueda de sospechosos. El culpable tiene yerba en el bigote: "Es orégano." Cierre: "Etiquetá al que tira la yerba."
+  - `r08-cinco-minutos` (22,4 s): el que mira un tutorial. 10:00 "Son cinco minutos." → 22:06 abre la canilla: se prende la canilla y sale agua por la lámpara. "Anda."
+  - `r09-vecino` (22,6 s): corte de dos pisos. Uno canta en la ducha y abajo crece la mancha ("Será humedad."). Cae con bañera y todo: "¿Tiene toalla?"
+- **Sin voz**: el 23/12 quedaban unos 24 créditos de ElevenLabs (se renuevan el 28/12). Los diálogos van en globos y se entienden sin sonido. Si se suma voz, los tiempos de cada frase están en `boca(t, …)` y `globos(t, …)` de cada HTML.
+- Personajes y helpers compartidos en `reel/humor.js` y `reel/humor.css`; cada HTML solo define `REEL = {dur, dibujar(t)}`. Sonido: `python humor-sonido.py <nombre>` (música y efectos sintetizados, −14 LUFS).
+- Render: `node render-timeline.mjs <nombre>.html --fps 30 --sub 1 --crf 15` (se reparte con `--part`) y después el sonido → `reel/<nombre>-final.mp4`. Portadas `portada-reel-7/8/9.png` y textos `r07/r08/r09-descripcion.txt`.
