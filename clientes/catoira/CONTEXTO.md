@@ -226,5 +226,10 @@ Primer cliente de Aicia cerrado por Workana. Objetivo: entregar impecable y cons
   - `r08-cinco-minutos` (22,4 s): el que mira un tutorial. 10:00 "Son cinco minutos." → 22:06 abre la canilla: se prende la canilla y sale agua por la lámpara. "Anda."
   - `r09-vecino` (22,6 s): corte de dos pisos. Uno canta en la ducha y abajo crece la mancha ("Será humedad."). Cae con bañera y todo: "¿Tiene toalla?"
 - **Sin voz**: el 23/12 quedaban unos 24 créditos de ElevenLabs (se renuevan el 28/12). Los diálogos van en globos y se entienden sin sonido. Si se suma voz, los tiempos de cada frase están en `boca(t, …)` y `globos(t, …)` de cada HTML.
+- **PENDIENTE desde el 28/12/2026 (3:25, hora de Uruguay): ponerles voz.** Guille la pidió el 23/12 y eligió esperar a que se renueven los créditos incluidos de ElevenLabs, sin pagar extra. Son unos 232 créditos con una toma por voz:
+  - El del bigote, Claudiio Antoci (`hVXoK5zuQfMOQB7NrIFY`, eleven_v4, igual que en el 06): "Yo no fui." "Es orégano." / "Son cinco minutos." "En el video salía fácil." "Ya que estamos, abrí la pared." "Sobró una pieza. Es normal." "Anda." / "¿Tiene toalla?"
+  - La abuela, propuesta Gladys (`eTpsK4oNOlqbgrysCAFj`): "Yo tomo té." / "Será humedad." "Mirá qué bien, se sirve solo." "¡Vecinooo!"
+  - El nene (falta elegir la voz): "¿Qué es una pileta?" El gato: "Miau.", con efecto de sonido.
+  - Después: cortar cada frase como en `r06-sonido.py`, sumarla en `humor-sonido.py` bajando la música, ajustar `boca(t, …)`, volver a renderizar esos tramos y pasar los archivos.
 - Personajes y helpers compartidos en `reel/humor.js` y `reel/humor.css`; cada HTML solo define `REEL = {dur, dibujar(t)}`. Sonido: `python humor-sonido.py <nombre>` (música y efectos sintetizados, −14 LUFS).
 - Render: `node render-timeline.mjs <nombre>.html --fps 30 --sub 1 --crf 15` (se reparte con `--part`) y después el sonido → `reel/<nombre>-final.mp4`. Portadas `portada-reel-7/8/9.png` y textos `r07/r08/r09-descripcion.txt`.
