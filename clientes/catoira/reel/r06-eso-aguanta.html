@@ -1,0 +1,140 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Reel 06 · Eso aguanta</title>
+<!-- Reel de humor: dibujo animado plano, un solo decorado y 30 días de "eso aguanta". Todo sale de renderAt(t).
+     Ver suelto: abrir con ?play. Render: node render-timeline.mjs r06-eso-aguanta.html --fresh --fps 30 --sub 1 --poster 1.2 --crf 15 -->
+<style>
+@font-face{font-family:Mont;src:url(fonts/montserrat-latin-wght-normal.woff2);font-weight:100 900}
+html,body{margin:0;background:#FFC94D}
+.story{position:relative;width:1080px;height:1920px;overflow:hidden;background:#FFC94D}
+svg{position:absolute;inset:0;width:1080px;height:1920px;display:block}
+text{font-family:Mont,sans-serif;font-weight:900;letter-spacing:-.02em}
+</style></head><body>
+<section class="story" data-file="r06-eso-aguanta.png" data-video="r06-eso-aguanta.mp4"><svg id="s" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg></section>
+<script>
+const K='#1C2233', SKIN='#F2B48A', AGUA='#35B4E6', AGUA2='#8FE0F7';
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), lerp=(a,b,p)=>a+(b-a)*p, pr=(t,a,b)=>cl((t-a)/(b-a));
+const io=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2, out=p=>1-Math.pow(1-p,3);
+const back=p=>p<=0?0:p>=1?1:1+2.7*Math.pow(p-1,3)+1.7*Math.pow(p-1,2);          // entra pasándose un poco
+const bounce=(t,t0,amp=1,f=3.2,d=6)=>t<t0?0:amp*Math.exp(-d*(t-t0))*Math.cos((t-t0)*f*6.283); // rebote amortiguado
+const rnd=i=>{const x=Math.sin(i*127.1+11.7)*43758.5453;return x-Math.floor(x)};
+const ST=`stroke="${K}" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"`;
+
+window.DUR=22.4;
+const C=[0,3.4,6.9,10,13.2,18.1];               // inicio de cada escena
+const DIA=[1,3,8,15,30];
+const HABLA=[[.45,1.35],[4.75,6.3],[8.15,9.15],[11.0,12.2],[15.75,15.98],[16.35,17.15]];
+window.CUE={C,HABLA};
+const esc=t=>{let i=0;for(let k=0;k<5;k++)if(t>=C[k])i=k;return i};
+
+/* ---------- decorado ---------- */
+function pared(){let g='';for(let y=640;y<980;y+=85)for(let x=-40;x<1120;x+=170){const o=(Math.round(y/85)%2)*85;g+=`<rect x="${x+o}" y="${y}" width="162" height="77" rx="8" fill="#FFF3D6"/>`}
+  return `<rect x="-200" y="-200" width="1480" height="2400" fill="#FFC94D"/><rect x="-200" y="632" width="1480" height="360" fill="#F3DDB0"/>${g}<rect x="-200" y="618" width="1480" height="16" fill="${K}"/>
+  <rect x="-200" y="1590" width="1480" height="500" fill="#C9875A"/>${[1590,1680,1800].map(y=>`<path d="M-200 ${y}H1280" stroke="#A9683F" stroke-width="7"/>`).join('')}<path d="M-200 1590H1280" stroke="${K}" stroke-width="9"/>`}
+function calendario(t,i){
+  const hoja=(d,ex='')=>`<g ${ex}><rect x="96" y="668" width="210" height="200" rx="12" fill="#fff" ${ST}/><path d="M96 722V680Q96 668 108 668H294Q306 668 306 680V722Z" fill="#E5484D" ${ST}/><text x="201" y="712" font-size="38" fill="#fff" text-anchor="middle" letter-spacing="0">DÍA</text><text x="201" y="838" font-size="116" fill="${K}" text-anchor="middle">${d}</text></g>`;
+  let g=hoja(DIA[i]); const p=(t-C[i])/.75;
+  if(i>0&&p<1)g+=hoja(DIA[i-1],`transform="translate(${-90*p} ${900*p*p-120*p}) rotate(${-38*p} 201 668)" opacity="${1-pr(p,.75,1)}"`);
+  return `<g transform="rotate(${bounce(t,C[i],i?5:0,2.2,4)} 201 660)">${g}</g><circle cx="201" cy="660" r="11" fill="${K}"/>`}
+const PIPE='M300 990V1200A75 75 0 0 0 450 1200V1165A42 42 0 0 1 492 1123H640';
+function tira(x,y,w,h,r){return `<g transform="translate(${x} ${y}) rotate(${r})"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="7" fill="#C9D1DC" stroke="${K}" stroke-width="7"/><path d="M${-w/2+14} ${-h/2+11}H${w/2-20}" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g>`}
+function mueble(t,i){
+  let c=''; const sh=i>=2?Math.sin(t*46)*(i==3?3.5:1.6):0;
+  if(i==1){const n=Math.floor(lerp(0,6,pr(t,C[1]+.1,C[1]+1.05)));for(let k=0;k<n;k++)c+=tira(375+(k-2.5)*13,1272,46,76,-14+k*6)}
+  if(i==2){const n=5+Math.floor(12*pr(t,C[2]+.05,C[2]+.9));for(let k=0;k<n;k++)c+=tira(375+(rnd(k)-.5)*84,1262+(rnd(k+40)-.5)*70,118,40,rnd(k+9)*180)}
+  if(i>=3){for(let k=0;k<44;k++){const u=k/44,x=u<.4?300+(rnd(k)-.5)*40:u<.75?375+(rnd(k)-.5)*150:lerp(450,590,rnd(k+3)),y=u<.4?lerp(1040,1210,rnd(k+7)):u<.75?1255+(rnd(k+5)-.5)*70:1130+(rnd(k+8)-.5)*50;c+=tira(x,y,112,38,rnd(k+20)*180)}}
+  return `<rect x="56" y="1010" width="590" height="584" fill="#E8604C" ${ST}/><rect x="96" y="1040" width="510" height="516" rx="10" fill="#5B2B35" ${ST}/><path d="M96 1050Q96 1040 106 1040H596Q606 1040 606 1050V1090H96Z" fill="#421D27"/>
+  <g transform="translate(${sh} ${sh*.6})"><path d="${PIPE}" fill="none" stroke="${K}" stroke-width="68"/><path d="${PIPE}" fill="none" stroke="#9FB0C2" stroke-width="50"/><path d="M286 1000V1200A89 89 0 0 0 330 1277" fill="none" stroke="#D5DEE8" stroke-width="10" stroke-linecap="round"/>
+  ${[[300,1120],[450,1185]].map(([x,y])=>`<rect x="${x-44}" y="${y-22}" width="88" height="44" rx="9" fill="#F4C542" ${ST}/>`).join('')}${c}</g>`}
+function mesada(t,i){const caida=i==4&&t>17.0?Math.pow(pr(t,17.0,17.35),2):0;
+  return `<rect x="30" y="968" width="646" height="50" rx="12" fill="#F7F3EA" ${ST}/><path d="M170 968Q170 938 200 938H440Q470 938 470 968Z" fill="#C4CFDA" ${ST}/>
+  <g transform="translate(${-30*caida} ${230*caida}) rotate(${-95*caida} 390 930)"><path d="M392 940V868Q392 828 352 828Q316 828 316 862V874" fill="none" stroke="${K}" stroke-width="44" stroke-linecap="round"/><path d="M392 940V868Q392 828 352 828Q316 828 316 862V874" fill="none" stroke="#DCE5EC" stroke-width="26" stroke-linecap="round"/><path d="M392 880H440" stroke="${K}" stroke-width="34" stroke-linecap="round"/><path d="M392 880H440" stroke="#E5484D" stroke-width="17" stroke-linecap="round"/></g>`}
+
+/* ---------- personajes ---------- */
+function gato(t,x,y,i,s=1){ // mira la pérdida, y después mira a cámara
+  const cam=[2.3,5.9,8.9,12.1,14.2][i], m=io(pr(t,cam,cam+.22)), bl=(t*.7+.2)%1<.05?.1:1, lx=lerp(-7,0,m), cola=Math.sin(t*2.4)*14, F='#4A4F63';
+  return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M44 -14Q104 -10 98 -62Q${94+cola} -96 ${116+cola} -108" fill="none" stroke="${K}" stroke-width="33" stroke-linecap="round"/><path d="M44 -14Q104 -10 98 -62Q${94+cola} -96 ${116+cola} -108" fill="none" stroke="${F}" stroke-width="16" stroke-linecap="round"/>
+  <path d="M-54 0Q-64 -104 0 -112Q64 -104 54 0Z" fill="${F}" ${ST}/><path d="M-24 0Q-28 -58 0 -62Q28 -58 24 0Z" fill="#fff"/><path d="M-34 -92Q0 -74 34 -92" stroke="#13B5A5" stroke-width="13" fill="none" stroke-linecap="round"/>
+  <g transform="translate(${lerp(-10,0,m)} ${lerp(6,0,m)}) rotate(${lerp(-9,0,m)} 0 -120)"><path d="M-62 -128L-60 -206L-22 -178H22L60 -206L62 -128Q58 -88 0 -88Q-58 -88 -62 -128Z" fill="${F}" ${ST}/>
+  ${[-27,27].map(e=>`<ellipse cx="${e}" cy="-138" rx="20" ry="${20*bl}" fill="#FFF7C2"/><ellipse cx="${e+lx}" cy="${-138+lerp(5,0,m)}" rx="${lerp(9,6,m)}" ry="${15*bl}" fill="${K}"/><path d="M${e-22} ${-138-lerp(24,11,m)}H${e+22}" stroke="${F}" stroke-width="${lerp(2,17,m)}"/>`).join('')}<path d="M-8 -116H8L0 -107Z" fill="#F59AA5"/><path d="M-12 -101Q0 ${lerp(-96,-106,m)} 12 -101" stroke="${K}" stroke-width="5" fill="none" stroke-linecap="round"/></g></g>`}
+const hablando=t=>{for(const[a,b]of HABLA)if(t>=a&&t<=b)return .35+.65*Math.abs(Math.sin((t-a)*6.283*3.1));return 0};
+const limb=(d,w,c)=>`<path d="${d}" fill="none" stroke="${K}" stroke-width="${w+18}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+function hombre(t,i,x=822,y=1600,s=1.17){
+  const h=hablando(t), sorbo=i==4?io(pr(t,14.1,14.5))*(1-io(pr(t,15.25,15.6))):0, resp=Math.sin(t*2.6)*4;
+  const sq=1+bounce(t,C[i],i?.09:0,3,6), mira=i==4?0:lerp(-11,0,io(pr(t,HABLA[i][0]-.15,HABLA[i][0]+.1)));
+  const mx=lerp(-168,-54,sorbo), my=lerp(-318+resp,-388,sorbo)+(h?-10*h:0), bl=(t*.43+.1)%1<.035||sorbo>.9?.12:1;
+  const ceja=[0,-10,-3,-8,8][i]-h*8, cab=Math.sin(t*2.6+.6)*1.6+h*3-(sorbo*5);
+  const mate=`<g transform="translate(${mx} ${my}) rotate(${lerp(-6,8,sorbo)})"><path d="M8 -30L${lerp(34,40,sorbo)} -84" stroke="${K}" stroke-width="17" stroke-linecap="round"/><path d="M8 -30L${lerp(34,40,sorbo)} -84" stroke="#E9EEF3" stroke-width="7" stroke-linecap="round"/><path d="M-32 -34Q-46 34 0 38Q46 34 32 -34Z" fill="#8A4B2A" ${ST}/><ellipse cx="0" cy="-34" rx="33" ry="12" fill="#6FA447" ${ST}/></g>`;
+  const cabeza=`<g transform="rotate(${cab} 0 -440)"><path d="M-100 -545Q-100 -650 0 -650Q100 -650 100 -545Q104 -440 0 -438Q-104 -440 -100 -545Z" fill="${SKIN}" ${ST}/><ellipse cx="103" cy="-535" rx="21" ry="29" fill="${SKIN}" ${ST}/><path d="M88 -590Q112 -575 104 -550" stroke="${K}" stroke-width="15" stroke-linecap="round" fill="none"/>
+   ${i<3?`<path d="M-26 -652Q-46 -704 -4 -692M2 -654Q4 -708 42 -682" ${ST} fill="none"/>`:''}
+   ${[-40,34].map(e=>`<ellipse cx="${e}" cy="-560" rx="23" ry="${27*bl}" fill="#fff" stroke="${K}" stroke-width="7"/><circle cx="${e+mira}" cy="${-558-(mira?-8:0)}" r="${bl<1?0:10}" fill="${K}"/><path d="M${e-26} ${-606+ceja+(e<0?-1:1)*(i==4?6:0)}Q${e} ${-618+ceja} ${e+26} ${-606+ceja}" stroke="${K}" stroke-width="15" stroke-linecap="round" fill="none"/>`).join('')}
+   ${i==2?`<g transform="translate(46 -622) rotate(28)"><rect x="-38" y="-13" width="76" height="26" rx="5" fill="#C9D1DC" stroke="${K}" stroke-width="6"/></g>`:''}
+   ${i==3?`<path d="M-116 -598Q-124 -716 0 -722Q124 -716 116 -598Q0 -640 -116 -598Z" fill="#FF8FB1" ${ST}/>${[[-60,-650],[0,-680],[62,-652],[-20,-640],[36,-690]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="9" fill="#fff"/>`).join('')}<path d="M-116 -598Q0 -640 116 -598" stroke="${K}" stroke-width="16" fill="none" stroke-linecap="round" stroke-dasharray="1 22"/>`:''}
+   ${i==4?`<path d="M-100 -572H102" stroke="${K}" stroke-width="22"/><rect x="-86" y="-612" width="166" height="96" rx="38" fill="#BFEFFF" fill-opacity=".45" stroke="#FF7A2F" stroke-width="17"/><rect x="-95" y="-621" width="184" height="114" rx="46" fill="none" stroke="${K}" stroke-width="7"/><path d="M-62 -588L-40 -600" stroke="#fff" stroke-width="10" stroke-linecap="round"/>${limb('M116 -480Q150 -500 146 -560V-716',20,'#FF7A2F')}`:''}
+   <ellipse cx="-6" cy="-470" rx="${22+h*8}" ry="${h*24}" fill="#6B1E2B" stroke="${K}" stroke-width="${h>.05?7:0}"/><path d="M-74 -474Q-58 -520 -4 -508Q52 -520 66 -474Q30 -482 -4 -488Q-36 -482 -74 -474Z" fill="#5A3A28" ${ST}/><ellipse cx="-6" cy="-522" rx="27" ry="21" fill="#E99C72" ${ST}/></g>`;
+  return `<g transform="translate(${x} ${y}) scale(${s/Math.sqrt(sq)} ${s*sq})">
+   ${limb('M-48 -170V-24',42,SKIN)}${limb('M50 -170V-24',42,SKIN)}<path d="M-92 -4Q-92 -34 -50 -34Q-16 -34 -16 -4Z" fill="#13B5A5" ${ST}/><path d="M12 -4Q12 -34 54 -34Q92 -34 92 -4Z" fill="#13B5A5" ${ST}/>
+   <path d="M-108 -230H110L116 -118H16L2 -160L-12 -118H-112Z" fill="#3558B8" ${ST}/>
+   <path d="M-86 -432Q0 -458 86 -432Q128 -340 122 -222Q0 -176 -120 -222Q-128 -340 -86 -432Z" fill="#fff" ${ST}/><path d="M-46 -444Q0 -388 46 -444" fill="${SKIN}" ${ST}/><path d="M-30 -300l14 10M28 -318l10 16M-6 -262l16 3" stroke="#C98B4F" stroke-width="9" stroke-linecap="round"/>
+   <g transform="rotate(7 130 -300)"><rect x="92" y="-420" width="74" height="212" rx="20" fill="#13857F" ${ST}/><rect x="98" y="-462" width="62" height="50" rx="10" fill="#1C2233" ${ST}/><path d="M112 -398V-240" stroke="#5FD0C1" stroke-width="11" stroke-linecap="round"/></g>${limb('M92 -404Q204 -350 176 -286Q160 -256 108 -270',36,SKIN)}
+   ${cabeza}${limb(`M-92 -398Q${lerp(-190,-176,sorbo)} ${lerp(-300,-330,sorbo)} ${mx-8} ${my+14}`,36,SKIN)}${mate}<circle cx="${mx-24}" cy="${my+12}" r="19" fill="${SKIN}" stroke="${K}" stroke-width="8"/></g>`}
+const pato=(x,y,r,s=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><path d="M-70 -20Q-84 -66 -46 -54Q-20 -46 4 -56Q-14 -124 40 -128Q92 -126 84 -72Q80 -52 66 -44Q84 26 0 26Q-60 26 -70 -20Z" fill="#FFD93B" ${ST}/><path d="M80 -92Q120 -92 116 -74Q104 -62 80 -68Z" fill="#FF7A2F" ${ST}/><circle cx="50" cy="-92" r="8" fill="${K}"/><path d="M-36 -20Q-10 6 22 -20" ${ST} fill="none"/></g>`;
+const olla=(x,y,c,w=150)=>`<path d="M${x-w/2} ${y-92}H${x+w/2}L${x+w/2-12} ${y}H${x-w/2+12}Z" fill="${c}" ${ST}/><path d="M${x-w/2-16} ${y-92}H${x+w/2+16}" stroke="${K}" stroke-width="20" stroke-linecap="round"/><path d="M${x-w/2+20} ${y-72}L${x-w/2+27} ${y-24}" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".7"/>`;
+
+/* ---------- agua ---------- */
+const gotaP=(x,y,r)=>`<path d="M${x} ${y-r*1.9}Q${x+r*1.25} ${y} ${x} ${y+r}Q${x-r*1.25} ${y} ${x} ${y-r*1.9}Z" fill="${AGUA}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>`;
+function goteo(t,x,y0,y1,per,fase){const u=((t+fase)%per)/per, crece=pr(u,0,.45), cae=pr(u,.45,.45+Math.min(.42/per*.9,.4)); if(u<.45)return gotaP(x,y0+8*crece,17*crece); if(cae<1)return gotaP(x,lerp(y0+8,y1,cae*cae),17);
+  const q=pr(u,.45+Math.min(.42/per*.9,.4),1);return q<.6?[-1,0,1].map(k=>`<circle cx="${x+k*52*q*1.6}" cy="${y1-90*q*(1-q*1.5)}" r="${9*(1-q)}" fill="${AGUA}" stroke="${K}" stroke-width="4"/>`).join(''):''}
+function chorro(t,x,y,vx,vy,w,k){ // chorro continuo: arco con brillo que corre y gotas en la punta
+  const m=1+.05*Math.sin(t*9+k), P=q=>[x+vx*q*m,y+vy*q*m+750*q*q], fin=(-vy*m+Math.sqrt(vy*vy*m*m+3000*(1600-y)))/1500; let d='';
+  for(let q=0;q<=fin;q+=fin/26)d+=(d?'L':'M')+P(q).map(v=>v.toFixed(1)).join(' ');
+  let g=`<path d="${d}" fill="none" stroke="${K}" stroke-width="${w+15}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${AGUA}" stroke-width="${w}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#D9F6FF" stroke-width="${w*.3}" stroke-linecap="round" stroke-dasharray="46 60 20 80" stroke-dashoffset="${-t*900}"/>`;
+  const [ex,ey]=P(fin);for(let n=0;n<5;n++){const u=(t*2.6+n/5)%1;g+=`<circle cx="${ex+(n-2)*46*u*1.5}" cy="${ey-150*u*(1-u)*2}" r="${13*(1-u)+2}" fill="${AGUA}" stroke="${K}" stroke-width="5"/>`}return g}
+const olas=(t,y,a,f)=>{let d=`M-200 ${y}`;for(let x=-200;x<=1280;x+=20)d+=`L${x} ${y+Math.sin(x*.012+t*2.6+f)*a+Math.sin(x*.027-t*1.7+f)*a*.5}`;return d};
+const nivel=t=>{const i=esc(t);let y=1960;if(i==3)y=lerp(1612,1578,pr(t,C[3],C[4]));if(i==4)y=lerp(1262,1238,pr(t,C[4],17.2));return lerp(y,405,io(pr(t,17.25,18.35)))};
+
+/* ---------- globo y textos ---------- */
+const TX=[['Eso aguanta.'],['Cinta y listo.','Quedó de fábrica.'],['Le faltaba cinta.'],['El ruidito relaja.'],['Ta.'],['Mañana llamo.']];
+const GL=[[0,3.3,560,430,104],[4.62,6.85,440,300,82],[8.02,9.95,520,330,96],[10.88,13.15,520,330,96],[15.66,16.24,720,400,150],[16.24,17.5,560,400,108]]; // desde, hasta, x centro, y, cuerpo
+function globo(t){let g='';GL.forEach(([a,b,cx,y,fs],k)=>{if(t<a||t>=b)return;const L=TX[k],w=Math.max(...L.map(l=>anchos[l]))*fs/100+96,h=L.length*fs*1.08+66,p=k?back(pr(t,a,a+.24)):1+bounce(t,.45,.05,3,6)*(t>.45);
+  cx=cl(cx,60+w/2,1020-w/2);const px=790,py=802,by=y+h;
+  g+=`<g transform="translate(${px} ${py}) scale(${p}) translate(${-px} ${-py})"><path d="M${px-86} ${by-20}L${px} ${Math.min(py,by+150)}L${px+6} ${by-20}Z" fill="#fff" ${ST} stroke-width="11"/><rect x="${cx-w/2}" y="${y}" width="${w}" height="${h}" rx="52" fill="#fff" stroke="${K}" stroke-width="11"/><path d="M${px-78} ${by-14}L${px-6} ${by-14}" stroke="#fff" stroke-width="20"/>${L.map((l,j)=>`<text x="${cx}" y="${y+33+fs*(.86+j*1.08)}" font-size="${fs}" text-anchor="middle" fill="${K}">${l}</text>`).join('')}</g>`});return g}
+const anchos={};
+
+/* ---------- cámara: plano general y primeros planos del caño ---------- */
+function camara(t){const i=esc(t);let z=1.02,x=540,y=960;
+  const cerca=(a,b,Z,X,Y)=>{const p=1-io(pr(t,a,b));z=lerp(z,Z+.12*pr(t,a-1.2,b),p);x=lerp(x,X,p);y=lerp(y,Y,p)};
+  if(i==0){z=1+.035*pr(t,0,3.4)} if(i==1)cerca(C[1]+1.0,C[1]+1.3,1.95,372,1235); if(i==2)cerca(C[2]+.85,C[2]+1.12,1.9,372,1235); if(i==3)z=1.02+.03*pr(t,C[3],C[4]);
+  if(i==4&&t<17.25){z=1.02+.08*io(pr(t,14.0,15.4));x=lerp(540,560,io(pr(t,14.0,15.4)));y=lerp(960,1000,io(pr(t,14.0,15.4)))} if(t>=17.25){const p=io(pr(t,17.25,18.0));z=lerp(1.1,1,p);x=lerp(560,540,p);y=lerp(1000,960,p)}
+  z*=1+(i?bounce(t,C[i],.03,2.4,7):0); const sh=i==3?Math.sin(t*50)*1.5:0; return `translate(${540+sh} 960) scale(${z}) translate(${-x} ${-y})`}
+
+function final(t){ if(t<17.9)return''; const a=k=>back(pr(t,18.25+k,18.6+k)), L=['Etiquetá al','que le puso','cinta.'];
+  const pulso=1+.025*Math.max(0,Math.sin((t-20)*5))*(t>20);
+  return L.map((l,j)=>`<g transform="translate(90 ${690+j*142}) scale(${a(j*.12)})"><text font-size="136" fill="${j==2?'#FFD93B':'#fff'}">${l}</text></g>`).join('')+
+  `<g transform="translate(540 1235) scale(${a(.75)*pulso})"><rect x="-450" y="-88" width="900" height="176" rx="88" fill="#fff" ${ST}/><g id="sym"><image href="img/r06-simbolo.png" x="-412" y="-58" width="116" height="116"/></g><text x="-268" y="-12" font-size="40" fill="#13857F" letter-spacing="0">SEGUINOS</text><text x="-268" y="42" font-size="49" fill="${K}">@a.servicios.integrales</text></g>
+  <text x="540" y="1405" font-size="42" fill="#fff" text-anchor="middle" style="font-weight:700" letter-spacing="0" opacity="${pr(t,19.4,19.7)}">Para cuando ya no aguante.</text>`}
+
+window.renderAt=t=>{
+  const i=esc(t), yA=nivel(t), sub=t>=17.25, bob=Math.sin(t*2.6)*9; let w='';
+  w+=pared()+calendario(t,i)+mueble(t,i);
+  if(i==0)w+=goteo(t,375,1318,1540,1.15,.62);
+  if(i==1&&t>C[1]+1.25)w+=goteo(t,398,1322,1540,.8,0);
+  if(i==2){w+=olla(375,1552,'#4FA3E0',170)+goteo(t,330,1330,1462,.42,0)+goteo(t,425,1330,1462,.36,.2)+chorro(t,425,1245,-235,-250,10,3)}
+  w+=mesada(t,i); if(i<4)w+=gato(t,570,966,i,.98);
+  if(i==3)w+=chorro(t,310,1180,-165,-760,20,1)+chorro(t,455,1190,75,-930,24,4)+chorro(t,380,1290,60,-300,16,6);
+  if(!(t>18.5))w+=hombre(t,i,822,1600+(i==4?bob*.4:0));
+  if(i==3)w+=olla(150,1640,'#F4C542',170)+olla(385,1668,'#E5484D',190)+olla(600,1640,'#4FA3E0',150)+goteo(t,150,1330,1560,.5,0);
+  if(i==4){const yF=t<17.25?yA:yA; const gx=235; {w+=gato(t,gx,yF+2+bob,4,1.02)+olla(gx,yF+62+bob,'#E5484D',210)}
+    w+=`<g transform="translate(${480+165*io(pr(t,17.4,18.6))+Math.sin(t)*14} ${yF+18-bob}) rotate(${12+bob})"><path d="M-46 0Q-46 -22 0 -22Q50 -22 50 0Z" fill="#13B5A5" ${ST}/></g>`;
+    // en el cierre: del agua solo asoman el esnórquel y el mate
+    if(t>18.32){const s=back(pr(t,18.3,18.75));w+=`<g transform="translate(800 ${yF+215-215*s+bob})">${limb('M96 120V-66',22,'#FF7A2F')}<path d="M85 -74h22" stroke="#fff" stroke-width="8"/>${limb('M-60 150Q-70 40 -40 -30',36,SKIN)}<g transform="translate(-30 -66) rotate(${8+bob*.6})"><path d="M8 -30L34 -84" stroke="${K}" stroke-width="17" stroke-linecap="round"/><path d="M8 -30L34 -84" stroke="#E9EEF3" stroke-width="7" stroke-linecap="round"/><path d="M-32 -34Q-46 34 0 38Q46 34 32 -34Z" fill="#8A4B2A" ${ST}/><ellipse cx="0" cy="-34" rx="33" ry="12" fill="#6FA447" ${ST}/></g></g>`}
+    const px=lerp(-140,560,io(pr(t,13.3,17.6)))-lerp(0,62,io(pr(t,17.6,18.8)));w+=pato(px,yF+4+bob*.8,bob*.7,1.05)}
+  if(yA<1900){const op=lerp(.62,1,pr(t,17.25,18.4)),c=t<17.25?AGUA:`rgb(${lerp(53,14,pr(t,17.25,18.4))},${lerp(180,140,pr(t,17.25,18.4))},${lerp(230,150,pr(t,17.25,18.4))})`,d=olas(t,yA,i==3?6:11,0);
+    w+=`<path d="${d}V2200H-200Z" fill="${c}" fill-opacity="${op}"/><path d="${d}" fill="none" stroke="${K}" stroke-width="9"/><path d="${olas(t,yA+24,i==3?5:9,.4)}" fill="none" stroke="#fff" stroke-width="8" opacity=".7" stroke-dasharray="130 90 40 70"/>`;
+    if(sub)for(let k=0;k<16;k++){const u=(t*.32+rnd(k))%1,y=lerp(1980,yA+40,u);w+=`<circle cx="${60+rnd(k+30)*960+Math.sin(t*3+k)*12}" cy="${y}" r="${8+rnd(k+60)*20}" fill="none" stroke="#fff" stroke-width="5" opacity="${.17*pr(t,17.5,18.4)}"/>`}}
+  if(i==2)w+=`<path d="M190 1622Q300 1602 470 1614Q640 1626 560 1650Q360 1676 220 1652Q130 1640 190 1622Z" fill="${AGUA}" ${ST}/>`;
+  const tit=t<3.3?`<text x="540" y="322" font-size="67" fill="${K}" text-anchor="middle">En toda casa hay</text><text x="540" y="396" font-size="67" fill="${K}" text-anchor="middle">alguien que dice:</text>`:'';
+  document.getElementById('s').innerHTML=`<g transform="${camara(t)}">${w}</g>${tit}${globo(t)}${final(t)}`};
+(async()=>{await document.fonts.load('900 100px Mont');await document.fonts.ready;const im=new Image();im.src='img/r06-simbolo.png';await im.decode().catch(()=>{});
+  const c=document.createElement('canvas').getContext('2d');c.font='900 100px Mont';TX.flat().forEach(l=>anchos[l]=c.measureText(l).width-l.length*2);
+  renderAt(+(new URLSearchParams(location.search).get('t')||0));window.__ready=true;
+  if(location.search.includes('play')){const t0=performance.now();(function f(){renderAt(((performance.now()-t0)/1000)%DUR);requestAnimationFrame(f)})()}})();
+</script></body></html>
