@@ -1,0 +1,3 @@
+@font-face{font-family:Mont;src:url(fonts/montserrat-latin-wght-normal.woff2);font-weight:100 900}
+html,body{margin:0}.story{position:relative;width:1080px;height:1920px;overflow:hidden}
+svg{position:absolute;inset:0;width:1080px;height:1920px;display:block}text{font-family:Mont,sans-serif;font-weight:900;letter-spacing:-.02em}

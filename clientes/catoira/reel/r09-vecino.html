@@ -1,0 +1,51 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Reel 09 · El vecino de arriba</title><link rel="stylesheet" href="humor.css"></head><body>
+<section class="story" data-file="r09-vecino.png" data-video="r09-vecino.mp4"><svg id="s" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg></section><script src="humor.js"></script><script>
+// corte de dos pisos: arriba el tipo se baña y canta, abajo la abuela toma té y la mancha crece hasta que la bañera cae
+const C=[0,3.5,7.0,10.6,18.1], DIA=[1,4,9,12], CAE=12.35;
+const esc=t=>{let i=0;C.forEach((c,k)=>{if(t>=c)i=k});return i};
+const L0=905, L1=985; // losa entre pisos
+function mancha(i,t){const R=[70,150,230,270][i]*(1+.02*Math.sin(t*2)),n=22;let d='';for(let k=0;k<=n;k++){const a=k/n*Math.PI,r=R*(1+.13*Math.sin(k*2.3+i));d+=`${k?'L':'M'}${(330+Math.cos(a)*r*1.25).toFixed(1)} ${(L1+6+Math.sin(a)*r*(i>1?.5:.34)).toFixed(1)}`}return `<path d="${d}Z" fill="#A9803F" opacity=".5"/><path d="${d}Z" fill="none" stroke="#7E5B27" stroke-width="7" stroke-linejoin="round" opacity=".7"/>`}
+function banera(t,x,y,r,o={}){const b=Math.sin(t*2.4)*4;let e='';for(let k=0;k<13;k++)e+=`<circle cx="${-215+k*36}" cy="${-212+Math.sin(k*1.7+t*2)*7}" r="${30+rnd(k)*16}" fill="#fff" stroke="${K}" stroke-width="7"/>`;
+  return G(x,y,o.s||1,r,`<g transform="translate(-20 ${b})">${persona(t,{x:0,y:90,s:.92,tipo:'tipo',sinPiernas:1,habla:o.habla||0,cerrados:o.canta,mira:o.mira||0,miraY:o.miraY||0,ceja:o.ceja||0,cab:o.canta?Math.sin(t*5)*8:0,izq:o.izq||[-150,-420+Math.sin(t*5)*20],enIzq:o.enIzq||'',der:[150,-250],sombrero:`<path d="M-116 -598Q-124 -716 0 -722Q124 -716 116 -598Q0 -640 -116 -598Z" fill="#FF8FB1" ${ST}/>${[[-60,-650],[0,-680],[62,-652]].map(([a,c])=>`<circle cx="${a}" cy="${c}" r="9" fill="#fff"/>`).join('')}`})}</g>
+  <path d="M-150 -30l-26 46M150 -30l26 46" stroke="${K}" stroke-width="34" stroke-linecap="round"/><path d="M-150 -30l-26 46M150 -30l26 46" stroke="#FFD93B" stroke-width="16" stroke-linecap="round"/>${e}<path d="M-262 -190H262Q250 -10 120 -8H-120Q-250 -10 -262 -190Z" fill="#fff" ${ST}/><path d="M-222 -150Q-200 -50 -110 -44" fill="none" stroke="#D5E3EE" stroke-width="16" stroke-linecap="round"/><path d="M-280 -192H280" stroke="${K}" stroke-width="42" stroke-linecap="round"/><path d="M-280 -192H280" stroke="#F3F6FA" stroke-width="24" stroke-linecap="round"/>`)}
+const nota=(x,y,r,o)=>`<g transform="translate(${x} ${y}) rotate(${r})" opacity="${o}"><path d="M14 0V-62L52 -74V-14" fill="none" stroke="${K}" stroke-width="11" stroke-linejoin="round"/><ellipse cx="0" cy="2" rx="18" ry="13" fill="${K}"/><ellipse cx="38" cy="-12" rx="18" ry="13" fill="${K}"/></g>`;
+const mesa=`<ellipse cx="330" cy="1432" rx="210" ry="34" fill="#C9875A" ${ST}/><path d="M330 1466V1585M250 1590H410" stroke="${K}" stroke-width="36" stroke-linecap="round"/><path d="M330 1466V1585M250 1590H410" stroke="#A9683F" stroke-width="18" stroke-linecap="round"/>`;
+const taza=(x,y,r,te)=>G(x,y,1,r,`<path d="M44 -52Q88 -52 78 -22Q70 0 38 -8" fill="none" stroke="${K}" stroke-width="22"/><path d="M44 -52Q88 -52 78 -22Q70 0 38 -8" fill="none" stroke="#fff" stroke-width="7"/><path d="M-52 -74H52Q50 0 20 0H-20Q-50 0 -52 -74Z" fill="#fff" ${ST}/><ellipse cx="0" cy="-74" rx="52" ry="13" fill="${te}" ${ST}/><path d="M-26 -40H26" stroke="#FF8FB1" stroke-width="11" stroke-linecap="round"/>`);
+const paraguas=(a)=>`<g transform="rotate(${a})"><path d="M0 30V-300" stroke="${K}" stroke-width="15" stroke-linecap="round"/><path d="M-230 -280Q-190 -440 0 -448Q190 -440 230 -280Q190 -312 154 -280Q110 -312 77 -280Q36 -312 0 -280Q-36 -312 -77 -280Q-110 -312 -154 -280Q-190 -312 -230 -280Z" fill="#E5484D" ${ST}/></g>`;
+REEL={dur:22.6,dibujar(t){const i=Math.min(3,esc(t)),cae=pr(t,CAE,CAE+.36),roto=t>=CAE,cayo=t>=CAE+.36,canta=!roto;
+  const yB=cayo?1592+bounce(t,CAE+.36,-26,2.6,6):lerp(895,1592,cae*cae), rB=cayo?bounce(t,CAE+.36,3,2.6,5):0;
+  let w=`<rect x="-200" y="-200" width="1480" height="${L1+200}" fill="#FFB3C7"/>`;for(let y=560;y<900;y+=84)for(let x=-40;x<1120;x+=84)w+=`<rect x="${x+3}" y="${y+3}" width="78" height="${Math.min(78,L0-y-6)}" rx="8" fill="#FFD0DD"/>`;
+  w+=`<rect x="-200" y="${L1}" width="1480" height="620" fill="#A5D6A0"/>${[...Array(12)].map((_,k)=>`<path d="M${-30+k*110} ${L1}V1590" stroke="#93C88E" stroke-width="22"/>`).join('')}<rect x="-200" y="1590" width="1480" height="600" fill="#B9774A"/><path d="M-200 1590H1280" stroke="${K}" stroke-width="9"/>`;
+  // ducha de arriba y calendario abajo
+  w+=limb('M40 880V600Q40 560 90 560H150',20,'#DCE5EC')+`<path d="M110 590Q150 540 190 590Z" fill="#DCE5EC" ${ST}/>`;if(!roto)for(let k=0;k<9;k++){const u=(t*1.8+rnd(k))%1;w+=`<path d="M${120+k*7.5} ${604+u*110}v22" stroke="${AGUA}" stroke-width="8" stroke-linecap="round"/>`}
+  const cal=(d,ex='')=>`<g ${ex}><rect x="880" y="1010" width="150" height="150" rx="10" fill="#fff" ${ST}/><path d="M880 1052V1020Q880 1010 890 1010H1020Q1030 1010 1030 1020V1052Z" fill="#E5484D" ${ST}/><text x="955" y="1045" font-size="28" fill="#fff" text-anchor="middle" letter-spacing="0">DÍA</text>${T(955,1138,84,d)}</g>`,q=(t-C[i])/.7;
+  w+=cal(DIA[i])+(i&&q<1?cal(DIA[i-1],`transform="translate(${40*q} ${700*q*q-90*q}) rotate(${34*q} 955 1010)"`):'');
+  if(!roto)w+=mancha(i,t);
+  if(!cayo)w+=mesa;
+  // abuela, con lo suyo en cada día
+  const ha=boca(t,[[1.6,2.4],[4.6,5.9],[8.2,9.3]]), mir=roto?-13:i==3?-4:0;
+  const A=[{izq:[-150,-300],enIzq:G(0,24,.8,0,taza(0,0,0,'#C9783A')),miraY:t>.9&&t<1.5?-12:0,mira:t>.9&&t<1.5?-9:0},{izq:[-150,-300],ceja:-6,mira:t<4.4?-10:0},{izq:[-120,-330],enIzq:paraguas(-4),ceja:8,miraY:t>7.9?-13:0},{izq:cayo||t<11.2?[-120,-330]:[-120,-330],enIzq:paraguas(cayo?-4:-4+(t>11.4?Math.sin(t*30)*1:0)),ceja:cayo?-16:4,miraY:t<CAE?-13:0}][i];
+  const abu=persona(t,{x:770,y:1600,s:.76,tipo:'abuela',habla:ha,mira:mir,sq:bounce(t,C[i],i?.08:0,3,6)+(cayo?bounce(t,CAE+.36,.12,3,6):0),...A});
+  if(i==1)w+=taza(330,1424,0,AGUA)+goteo(t,330,1050,1340,.62,0);
+  if(i==2){w+=taza(330,1424,0,AGUA);[150,250,330,440,545].forEach((x,k)=>w+=goteo(t,x,1080+[0,20,28,20,0][k],[1590,1395,1340,1395,1590][k],.4+.07*k,k*.13))}
+  if(i==3&&!roto)[130,210,290,370,450,540].forEach((x,k)=>w+=goteo(t,x,1100+[0,14,24,24,14,0][k],1395,.3+.04*k,k*.11));
+  if(!cayo)w+=gato(t,{x:560,y:1590,s:.86,m:io(pr(t,[2.5,6.0,9.5,11.3][i],[2.7,6.2,9.7,11.5][i])),dx:-9,dy:-9});
+  w+=abu;
+  // losa: entera, vencida o con el agujero
+  const v=[0,8,34,58+(t>11.2?Math.sin(t*42)*4:0)][i];
+  if(!roto)w+=`<path d="M-200 ${L0}H20Q330 ${L0+v*1.3} 640 ${L0}H1280V${L1}H640Q330 ${L1+v*1.6} 20 ${L1}H-200Z" fill="#D9C7A8" ${ST}/>${i==3?`<path d="M180 ${L0+20}l40 34l-22 26l46 30M330 ${L0+50}l-14 40l34 24l-10 30M470 ${L0+20}l-34 40l26 20l-30 26" fill="none" ${ST}/>`:i==2?`<path d="M330 ${L0+40}l-14 34l30 22" fill="none" ${ST}/>`:''}`;
+  else w+=`<path d="M-200 ${L0}H20L46 ${L0+30}L28 ${L0+54}L60 ${L1}H-200Z" fill="#D9C7A8" ${ST}/><path d="M1280 ${L0}H640L612 ${L0+26}L636 ${L0+50}L600 ${L1}H1280Z" fill="#D9C7A8" ${ST}/>`;
+  const hb=boca(t,[[16.15,17.0]]);
+  w+=banera(t,330,roto?yB:895+v*1.05,rB,{s:.8,canta,habla:canta?.4+.6*Math.abs(Math.sin(t*5)):hb,mira:cayo?(t<15.9&&t>13.4?12:0):0,ceja:cayo?-12:0,izq:cayo?[-150,-330]:null});
+  if(canta)for(let k=0;k<3;k++){const u=(t*.45+k/3)%1;w+=nota(500+u*330,700-u*170+Math.sin(t*4+k)*14,Math.sin(t*3+k)*14,1-pr(u,.75,1))}
+  if(roto){for(let k=0;k<16;k++){const u=t-CAE,X=330+(rnd(k)-.5)*640*(.5+u),Y=Math.min(1600+rnd(k+5)*70,960-260*u*rnd(k+2)+1500*u*u);w+=G(X,Y,.6+rnd(k+3)*.8,rnd(k)*300*Math.min(u,.8),`<path d="M-26 14L-14 -20L22 -16L28 16Z" fill="#D9C7A8" ${ST}/>`)}
+    for(let k=0;k<14;k++){const u=pr(t,CAE+.3+.01*k,CAE+1.5+.03*k);if(u>0&&u<1)w+=`<circle cx="${330+(rnd(k+20)-.5)*900*out(u)}" cy="${1560-rnd(k+30)*300*u}" r="${40+90*u}" fill="#F1E7DA" opacity="${.9*(1-u)}"/>`}}
+  if(cayo)w+=gato(t,{x:975,y:1590,s:.86,m:io(pr(t,14.6,14.85)),dx:-9,dy:0});
+  const nivel=t<17.1?2100:lerp(1960,420,io(pr(t,17.1,18.2)));let f='';
+  if(nivel<1950){const b=Math.sin(t*2.6)*9;f+=gato(t,{x:235,y:nivel+2+b,s:1})+`<path d="M130 ${nivel-32+b}H340L326 ${nivel+60+b}H144Z" fill="#8E5BD0" ${ST}/>`+pato(500,nivel+4+b*.8,b*.7,1)+(t>18.1?G(800,nivel+190-215*back(pr(t,18.15,18.55))+b,.8,b*.8,limb('M-30 260Q-36 90 -8 20',40,'#8E5BD0')+`<g transform="scale(.62) translate(0 20)">${paraguas(4)}</g>`):'')+liquido(t,nivel,'#7A3FA8')+burbujas(t,nivel,.16*pr(t,17.7,18.3))}
+  const sh=roto?bounce(t,CAE+.36,22,9,6):i==3&&t>11.2?Math.sin(t*50)*2:0, z=1+.02*pr(t,C[i],C[i]+3);
+  const gl=globos(t,[[1.45,3.45,['Será humedad.'],300,1130,58,[690,1190]],[4.45,6.95,['Mirá qué bien,','se sirve solo.'],300,1100,56,[690,1190]],[8.05,10.5,['¡Vecinooo!'],250,1130,66,[650,1230]],[16.05,17.15,['¿Tiene toalla?'],480,640,96,[330,1060]]]);
+  const tit=t<17.3?(t<3.5?titulo(['Vivir abajo del','que canta en la ducha'],290,72):''):'';
+  const la=canta&&t>3.5?`<g transform="translate(640 ${372+Math.sin(t*5)*6}) rotate(${Math.sin(t*2.5)*2})">${T(0,0,62,['','LA LA LAAA','LA LA LAAAAA','LA LAAAAAAAA'][i])}</g>`:'';
+  return `<g transform="${cam(z,540,960)} translate(0 ${sh})">${w}</g>${tit}${la}${gl}${f}${cierre(t,18.25,['Etiquetá a','tu vecino','de arriba.'],'Una mancha en el techo no se va sola.',{kp:'#7A3FA8'})}`}};
+arrancar();</script></body></html>
