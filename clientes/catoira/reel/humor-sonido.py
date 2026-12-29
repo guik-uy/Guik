@@ -1,10 +1,10 @@
-"""Sonido de los reels de humor r07, r08 y r09: voces reales de ElevenLabs (una toma por personaje, audio/r0X-voz-*.mp3)
+"""Sonido de los reels de humor r07 a r12: voces reales de ElevenLabs (una toma por personaje, audio/rXX-voz-*.mp3)
 y el maullido (audio/sfx/miau.mp3); música y efectos sintetizados acá más pop y whoosh del banco. Sin derechos de terceros.
 Los diálogos siguen también en globos, así se entiende sin sonido. Imprime las ventanas de boca para boca(t, …) de cada HTML.
-Uso (Windows): python humor-sonido.py r07-yerba|r08-cinco-minutos|r09-vecino [--solo-audio]  ->  <nombre>-final.mp4 (-14 LUFS)"""
+Uso (Windows): python humor-sonido.py r07-yerba|r08-cinco-minutos|r09-vecino|r10-documental|r11-bajo-control|r12-humedad [--solo-audio]  ->  <nombre>-final.mp4 (-14 LUFS)"""
 import numpy as np, subprocess, sys, os, json, re, wave
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-NOM=sys.argv[1]; R=NOM[:3]; SR=48000; DUR={'r07':22,'r08':22.4,'r09':22.6}[R]; N=int(SR*DUR); rng=np.random.default_rng(int(R[1:]))
+NOM=sys.argv[1]; R=NOM[:3]; SR=48000; DUR={'r07':22,'r08':22.4,'r09':22.6,'r10':23,'r11':23.6,'r12':22.5}[R]; N=int(SR*DUR); rng=np.random.default_rng(int(R[1:]))
 bus={k:np.zeros((N,2)) for k in('mus','fx','voz')}
 def pon(b,t,x,g=1.,pan=0.):
     i=int(t*SR)
@@ -117,7 +117,7 @@ elif R=='r08': # polca apurada que sube un tono por escena
     cama(14.15,16.3,.34,400,9000); cama(16.1,17.9,.15,400,9000) # el agua baja para que se oiga "Anda."
     for k in range(4): pon('mus',15.25+k*.2,tuba((43,42,41,36)[k],.18 if k<3 else .5),.3)
     subida(17.4); pon('fx',17.42,clang(),.25); fin(18.5,0); tema(18.6,21.6,0,2); acorde(21.6,(60,64,67,72,84))
-else: # vals de ducha: el vecino silba y cada día se pone más insistente
+elif R=='r09': # vals de ducha: el vecino silba y cada día se pone más insistente
     B=.24; VA=[(48,(64,67)),(43,(62,67)),(45,(60,64)),(43,(59,65))]; SI=[(0,76,2),(2,79,1),(3,77,2),(5,74,1),(6,72,2),(8,76,1),(9,74,3)]
     def vals(a,b,tr,sil,fondo=1.):
         k=0
@@ -144,6 +144,82 @@ else: # vals de ducha: el vecino silba y cada día se pone más insistente
     gotas(13.8,16.9,.9,0,.35)                           # silencio incómodo
     [pon('mus',16.98+.0*k,tuba(m,.14),.2) for k,m in enumerate((36,43))]
     subida(17.1); fin(18.25); vals(18.3,21.7,0,.2); acorde(21.75,(60,64,67,72,84))
+elif R=='r10': # documental: arpa y clarinete de naturaleza, lluvia en la ventana; las gotas terminan tocando la melodía
+    B=.3; O=.12; CH=[(53,(65,69,72,76)),(52,(64,67,71,76)),(50,(62,65,69,74)),(55,(62,67,71,74))]
+    def pad(m,d): t=tt(d); return norm((np.sin(2*np.pi*hz(m)*t)+.35*np.sin(4*np.pi*hz(m)*t))*np.minimum(1,t/.35)*np.minimum(1,(d-t)/.45))
+    def arpa(a,b,g=.22):
+        k=int(np.ceil((a-O)/B))
+        while O+k*B<b-.1:
+            t=O+k*B; ba,ac=CH[k//8%4]
+            if k%8==0: pon('mus',t,pad(ba-12,8*B),.45)
+            pon('mus',t,P(ac[(0,1,2,3,2,1,0,1)[k%8]],.9),g,.2 if k%2 else -.2); k+=1
+    arpa(0,13.3)
+    for m,a,d in((76,.12,1.2),(74,1.32,.6),(72,1.92,.6),(79,2.52,1.5),(77,4.32,.6),(76,4.92,1.8),(72,9.72,.6),(74,10.32,.6),(76,10.92,1.8)): pon('mus',a,clari(m,d,.008),.16,-.25)
+    cama(0,18.8,.05,1500,8000); pops(.1); barrido(.9,3.5)
+    for t in(3.72,4.92,6.12): pon('fx',t,gota(1250,520),.5); pon('fx',t,golpe(.08,320),.18)   # gotas en la cabeza
+    mirada(3.75,6.65,12.4); pon('fx',7.32,golpe(.16,110),.25)                                 # cae en el sillón
+    barrido(6.35); [pon('mus',6.4+k*.06,P(m),.22) for k,m in enumerate((72,76,79,84))]
+    for t,c in((8.45,.9),(10.35,1.4),(11.25,1.65),(12.2,2.0)): pops(t+.02); pon('fx',t+.04,clang(c)[:int(.4*SR)]*np.linspace(1,0,int(.4*SR)),.2,.2)
+    pon('fx',12.25,golpe(.12,260),.25)                                                        # la olla en la cabeza del gato
+    # cada recipiente suena distinto; entre 13,3 y 17,3 las gotas tocan la melodía (mismos tiempos que goteo() del HTML)
+    PL=[(8.52,(900,420)),(11.22,(1300,650)),(11.52,(1500,760)),(13.02,(1800,900))]; MEL=[(72,76,79,84),(72,77,81,84),(71,74,79,83),(72,76,79,84)]
+    for i,(t,f) in enumerate(PL):
+        while t<18.8:
+            c=int(round((t-13.32-.3*i)/1.2)) if t>=13.3 else -1; pan=(-.4,-.1,.2,.45)[i]
+            if 0<=c<4 and t<17.3: pon('fx',t,P(MEL[c][i],.7),.42,pan); pon('fx',t,gota(*f,.09),.12,pan)
+            else: pon('fx',t,gota(f[0]+rng.uniform(-80,80),f[1]),.32,pan)
+            t+=1.2
+    for c in range(4): pon('mus',13.32+c*1.2,pad((53,48,55,53)[c]-12,1.2),.35)
+    pops(17.32); subida(18.75); fin(19.75); arpa(19.8,22.0,.24); acorde(22.1,(60,64,67,72,84))
+elif R=='r11': # chat de la familia: ukelele tranquilo que se corta en seco cuando llega la foto
+    B=.25; LO=[(48,(64,67,72)),(45,(64,69,72)),(41,(65,69,72)),(43,(62,67,71))]
+    def loop(a,b,g=.22,hat=0):
+        k=0
+        while a+k*B<b-.1:
+            t=a+k*B; ba,ac=LO[k//4%4]
+            if k%4==0: pon('mus',t,tuba(ba-12,.22),.28)
+            else: pon('mus',t,P(ac[k%4-1]+12*(k%8>4),.6),g,-.25 if k%2 else .25)
+            if hat and k%2: pon('mus',t,chas(),.08,.4)
+            k+=1
+    def recibe(t): s=tt(.07); [pon('fx',t+.075*j,norm(np.sin(2*np.pi*f*s)*np.sin(np.pi*s/.07)),.2) for j,f in enumerate((988,1319))]
+    def envia(t): s=tt(.12); pon('fx',t-.1,ruido(.12,900,7000)[:len(s)]*np.sin(np.pi*s/.12)**2*(s/.12),.25,.3); pops(t)
+    def tipea(a,b):
+        t=a
+        while t<b: s=tt(.02); pon('fx',t,ruido(.02,2500,9000)[:len(s)]*np.exp(-s*260),.09,rng.uniform(-.3,.3)); t+=rng.uniform(.07,.14)
+    def parada(t,ms=(64,67,72),d=.55): s=tt(d); pon('mus',t,norm(sum(np.sin(2*np.pi*np.cumsum(hz(m)*(1-.85*(s/d)**1.4))/SR) for m in ms)*(1-s/d)),.3)
+    loop(0,7.3); loop(7.3,13.95,.24,1); parada(13.95); pops(.1)
+    for t,yo in((.9,0),(3.3,1),(4.5,1),(6.2,0),(7.3,1),(8.3,1),(9.8,1),(12.9,0),(14.0,1),(15.6,0),(19.0,0)): (envia if yo else recibe)(t)
+    for a,b in((.3,.9),(5.6,6.2),(12.3,12.9),(18.3,19.0)): tipea(a,b)
+    s=tt(2.3); n=banda(banda(rng.normal(size=len(s)),300,3400),300,3400); pon('voz',10.25,norm(n)*np.minimum(1,s/.15)*np.minimum(1,(2.3-s)/.2),.2) # agua a chorros en el audio
+    pon('fx',14.05,golpe(.5,80),.4); s=tt(1.); pon('fx',14.05,norm(ruido(1.,200,5000)[:len(s)]*np.exp(-s*3)),.35)
+    for k in range(4): pon('mus',14.4+k*.22,tuba((43,42,41,36)[k],.2 if k<3 else .7),.32)   # trombón triste
+    gotas(15.0,19.4,.8,.2,.25); subida(19.45); fin(20.4); loop(20.45,23.0,.24,1); acorde(23.05,(60,64,67,72,84))
+elif R=='r12': # programa de concursos: tema saltarín que sube por tipo, cortina con "ta-dá" y canción de cuna en el 4
+    B=.2; ME=[72,None,76,79,81,None,79,76,77,None,74,77,76,None,72,None]; BA=[41,48,46,48,41,48,43,48]; TB=[2.8,6.6,10.4,14.6]
+    def tema(a,b,tr,capas,g=.42):
+        k=0
+        while a+k*B<b-.1:
+            t=a+k*B; m=ME[k%16]
+            if m: pon('mus',t,P(m+tr),g,.25)
+            if m and capas>1: pon('mus',t,clari(m+tr,.15),.1,-.3)
+            if k%2==0: pon('mus',t,tuba(BA[k//2%8]+tr-12,.17),.28)
+            else: [pon('mus',t,P(q+tr),.15,-.3) for q in(65,69)]
+            if capas and k%2: pon('mus',t,chas(),.09,.4)
+            k+=1
+    def bloop(t,g=.35): s=tt(.3); f=170+380*(s/.3)**.8; pon('fx',t,norm(np.sin(2*np.pi*np.cumsum(f*(1+.06*np.sin(2*np.pi*18*s)))/SR)*np.exp(-s*6)*np.minimum(1,s/.01)),g)
+    def garabato(a,b): s=tt(b-a); pon('fx',a,norm(ruido(b-a,1500,6500)[:len(s)])*(.5+.5*np.sin(2*np.pi*11*s))**2*np.minimum(1,s/.05)*np.minimum(1,(b-a-s)/.05),.16,-.2)
+    tema(0,2.8,0,0); tema(2.8,6.6,0,1); tema(6.6,10.4,2,1); tema(10.4,13.75,3,2)
+    for t in TB: pon('fx',t-.3,who,.5); acorde(t+.05,(65,69,72,77),.32,41)
+    pops(.1,*[t+.15 for t in TB])
+    pon('fx',3.3,golpe(.2,190),.35); pon('fx',3.3,clang(1.9)[:int(.3*SR)]*np.linspace(1,0,int(.3*SR)),.15)   # el cuadro en el clavo
+    bloop(5.8); mirada(5.8)                                                                                  # la mancha crece
+    garabato(6.75,7.6); pon('fx',9.42,P(100,.2),.15); pon('fx',9.5,P(103,.2),.15); mirada(9.6)               # Carlos parpadea y mira
+    for k in range(7): s=tt(.17); pon('fx',10.65+k*.17,norm(ruido(.17,250,3000)[:len(s)])*np.sin(np.pi*s/.17),.28,(-.4,-.2)[k%2]) # rodillo
+    [pon('fx',11.95+.07*k,P(m,.5),.25,.3) for k,m in enumerate((91,96,100))]
+    bloop(13.75); pon('fx',13.8,silbido(84,70,.7),.18); pon('fx',13.95,golpe(.6,60),.6); pon('mus',13.95,tuba(36,.6),.4)  # vuelve
+    for k,m in enumerate((72,76,79,76,74,77,72)): pon('mus',14.9+k*.45,P(m,.9),.26); pon('mus',14.9+k*.45,clari(m-12,.42),.08)
+    for k in range(2): pon('mus',14.9+k*1.8,tuba((41,46)[k]-12,.5),.25)
+    mirada(15.95); subida(18.15); fin(19.15); tema(19.2,22.0,0,2); acorde(22.05,(65,69,72,77,89),.45,41)
 # --- voces reales (ElevenLabs, eleven_v4, 29/12): cada frase va en su lugar, x1,1 como en el 06
 # (archivo, desde, hasta en la toma original, cuándo entra en el reel, ganancia, semitonos: 0 = igual, None = sin acelerar)
 # Bigote: Claudiio Antoci (hVXoK5zuQfMOQB7NrIFY). Abuela: Gladys (eTpsK4oNOlqbgrysCAFj). Nene: Delfina (1109HrZokF5kFYLOwVM4),
@@ -153,15 +229,24 @@ VOCES={'r07':[('r07-voz-abuela',0,1.2,5.75,1,0),('r07-voz-nene',.06,1.45,8.2,1,4
        'r08':[('r08-voz-bigote',0,1.45,.45,1,0),('r08-voz-bigote',2.38,4.05,4.3,1,0),('r08-voz-bigote',4.85,6.72,7.6,1,0),
               ('r08-voz-bigote',7.38,9.36,10.7,1,0),('r08-voz-bigote',10.05,10.85,16.2,1,0)],
        'r09':[('r09-voz-abuela',.04,1.22,1.6,1,0),('r09-voz-abuela',2.55,4.95,4.6,1,0),('r09-voz-abuela',5.7,7.0,8.2,1.15,0),
-              ('r09-voz-bigote',.05,1.1,16.15,1,0)]}
-def toma(f,st):
+              ('r09-voz-bigote',.05,1.1,16.15,1,0)],
+       # r10: el narrador va a velocidad real (tempo 1); r11: los audios del chat suenan por teléfono (tel)
+       'r10':[('r10-voz-narrador',.11,2.87,.3,1,0,{'tempo':1}),('r10-voz-narrador',3.97,5.43,4.05,1,0,{'tempo':1}),
+              ('r10-voz-narrador',6.4,9.15,6.27,1,0,{'tempo':1}),('r10-voz-narrador',9.56,12.81,9.53,1,0,{'tempo':1}),
+              ('r10-voz-narrador',13.41,16.98,13.45,1,0,{'tempo':1}),('r10-voz-bigote',.07,1.58,17.35,1,0)],
+       'r11':[('r11-r12-voz-bigote',.1,2.42,10.3,1,0,{'tel':1}),('r11-r12-voz-abuela',.05,2.5,16.0,1,0,{'tel':1}),('sfx/miau',.18,1.2,19.05,.7,None)],
+       'r12':[('r11-r12-voz-bigote',3.72,4.94,4.3,1,0),('r12-voz-nene',.06,1.53,7.9,1,4),('r11-r12-voz-abuela',4.23,5.93,12.1,1,0),
+              ('sfx/miau',.18,1.2,16.36,.75,None)]}
+def toma(f,st,o):
+    tp=o.get('tempo',1.1)
     if st is None: af='anull'
-    elif st==0: af='atempo=1.1,highpass=f=70'
-    else: r=2**(st/12); af=f'aresample={SR},asetrate={SR*r:.0f},aresample={SR},atempo={1.1/r:.4f},highpass=f=90'
+    elif st==0: af=(f'atempo={tp},' if tp!=1 else '')+'highpass=f=70'
+    else: r=2**(st/12); af=f'aresample={SR},asetrate={SR*r:.0f},aresample={SR},atempo={tp/r:.4f},highpass=f=90'
+    if o.get('tel'): af+=',highpass=f=300,highpass=f=300,lowpass=f=3400,lowpass=f=3400'
     return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f'audio/{f}.mp3','-af',af,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).astype(float)
 FRASES=[]
-for f,a,b,t0,g,st in VOCES[R]:
-    k=1 if st is None else 1.1; y=toma(f,st)[int(a/k*SR):int(b/k*SR)].copy(); q=int(.012*SR); y[:q]*=np.linspace(0,1,q); y[-3*q:]*=np.linspace(1,0,3*q)
+for f,a,b,t0,g,st,*o in VOCES[R]:
+    o=o[0] if o else {}; k=1 if st is None else o.get('tempo',1.1); y=toma(f,st,o)[int(a/k*SR):int(b/k*SR)].copy(); q=int(.012*SR); y[:q]*=np.linspace(0,1,q); y[-3*q:]*=np.linspace(1,0,3*q)
     y*=.17/np.sqrt((y[np.abs(y)>.02]**2).mean())*g; pon('voz',t0,y,1.)
     h=int(.01*SR); e=np.array([np.sqrt((y[i:i+h]**2).mean()) for i in range(0,len(y)-h,h)]); on=20*np.log10(e/e.max()+1e-9)>-30; v=[]; i=0
     while i<len(on):

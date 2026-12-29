@@ -65,3 +65,6 @@ const cam=(z,x,y,sh=0)=>`translate(${540+sh} 960) scale(${z}) translate(${-x} ${
 function arrancar(){(async()=>{await document.fonts.load('900 100px Mont');await document.fonts.load('700 100px Mont');await document.fonts.ready;const im=new Image();im.src='img/r06-simbolo.png';await im.decode().catch(()=>{});
   window.DUR=REEL.dur;window.renderAt=t=>{document.getElementById('s').innerHTML=REEL.dibujar(t)};renderAt(+(new URLSearchParams(location.search).get('t')||0));window.__ready=true;
   if(location.search.includes('play')){const t0=performance.now();(function f(){renderAt(((performance.now()-t0)/1000)%DUR);requestAnimationFrame(f)})()}})()}
+// tamaño de letra máximo para que todas las líneas entren en w px
+const fit=(ls,w,fs)=>Math.min(fs,...ls.map(l=>fs*w/ancho(l,fs)));
+const notaM=(x,y,r,o,c=K)=>`<g transform="translate(${x} ${y}) rotate(${r})" opacity="${o}"><path d="M14 0V-62L52 -74V-14" fill="none" stroke="${c}" stroke-width="11" stroke-linejoin="round"/><ellipse cx="0" cy="2" rx="18" ry="13" fill="${c}"/><ellipse cx="38" cy="-12" rx="18" ry="13" fill="${c}"/></g>`;

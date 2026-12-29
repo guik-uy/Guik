@@ -1,0 +1,74 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Reel 10 · Documental: el uruguayo y la gotera</title><link rel="stylesheet" href="humor.css"></head><body>
+<section class="story" data-file="r10-documental.png" data-video="r10-documental.mp4"><svg id="s" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg></section><script src="humor.js"></script><script>
+// documental de naturaleza, con franjas negras arriba y abajo: el narrador cuenta cómo el ejemplar "resuelve" una gotera
+// con un balde, dos ollas y la cabeza del gato. Las gotas suenan como una melodía. Él mira a cámara: "¿Qué? Funciona."
+const S0=500, S1=1580, PY=1360, PX0=380, PX1=610, PER=1.2;
+const NARR=[[3.95,5.75,['Ha detectado','una gotera.']],[6.3,9.3,['En lugar de llamar a alguien…','coloca un balde.']],[9.6,13.15,['Luego, una olla.','Y otra. Y otra.']],[13.4,17.25,['Fascinante. La gotera ya','es parte de la familia.']]];
+// gotas: x, fase, dónde pega, cuándo llega el recipiente. La gota tarda .918 s desde que se forma hasta que pega.
+const GOT=[{x:376,f:.798,a:3.6,c:'#3558B8'},{x:205,f:.498,a:10.35,c:'#E5484D',y:1500},{x:760,f:.198,a:11.25,c:'#13B5A5',y:1520},{x:930,f:1.098,a:12.2,c:'#FF7A2F',y:1334,s:.62}];
+GOT.forEach(g=>{let s=-g.f;while(s+.918<g.a+.1)s+=PER;g.desde=s});
+const yGolpe=(g,i,t)=>i?g.y-84*(g.s||1)+6:t<6.2?800:t<8.1?1230:1122;
+const golpes=(g,a,b)=>{const r=[];for(let h=g.desde+.918;h<b;h+=PER)if(h>=a)r.push(h);return r};
+const balde=c=>`<path d="M-58 -104Q0 -196 58 -104" fill="none" stroke="${K}" stroke-width="9"/><path d="M-66 -110H66L52 0H-52Z" fill="${c}" ${ST}/><ellipse cx="0" cy="-110" rx="66" ry="15" fill="#2C7FB8" ${ST}/><path d="M-48 -72H48" stroke="#fff" stroke-width="9" opacity=".35" stroke-linecap="round"/>`;
+const olla=c=>`<path d="M-72 -66H-100M72 -66H100" stroke="${K}" stroke-width="18" stroke-linecap="round"/><path d="M-72 -84H72V-14Q72 0 58 0H-58Q-72 0 -72 -14Z" fill="${c}" ${ST}/><ellipse cx="0" cy="-84" rx="72" ry="15" fill="${AGUA}" ${ST}/><path d="M-52 -46H-10" stroke="#fff" stroke-width="9" opacity=".35" stroke-linecap="round"/>`;
+const llega=(t,a)=>{const p=pr(t,a,a+.32);return {s:back(p),dy:-(1-out(p))*70}};
+const hoja=(r,c)=>`<g transform="rotate(${r})"><path d="M0 0Q84 -150 0 -330Q-84 -150 0 0Z" fill="${c}" ${ST}/><path d="M0 -14V-300" stroke="${K}" stroke-width="7" opacity=".45"/></g>`;
+const plantas=t=>G(-20,1610,1,Math.sin(t*1.3)*2.5,[-78,-48,-18,14].map((r,k)=>hoja(r,k%2?'#2F7D4F':'#3E9B61')).join(''))+G(1100,470,.85,180+Math.sin(t*1.1+1)*2.5,[-62,-30,4,36].map((r,k)=>hoja(r,k%2?'#2F7D4F':'#3E9B61')).join(''));
+function living(t){
+  let w=`<rect x="-400" y="300" width="1880" height="1100" fill="#F6D27A"/>`;for(let x=-400;x<1480;x+=90)w+=`<rect x="${x}" y="585" width="34" height="810" fill="#EFC565"/>`;
+  w+=`<rect x="-400" y="300" width="1880" height="285" fill="#EEE6D6"/><path d="M-400 585H1480" stroke="${K}" stroke-width="9"/><path d="M-400 604H1480" stroke="#D9CBB0" stroke-width="10"/>`;
+  w+=`<rect x="-400" y="1395" width="1880" height="500" fill="#B9774A"/>${[1450,1520].map(y=>`<path d="M-400 ${y}H1480" stroke="#A3653D" stroke-width="7"/>`).join('')}<path d="M-400 1395H1480" stroke="${K}" stroke-width="9"/>`;
+  // ventana con lluvia
+  let ll='';for(let k=0;k<16;k++){const u=(t*1.7+rnd(k))%1,x=835+rnd(k+9)*175,y=650+u*300;ll+=`<path d="M${x} ${y}l-9 38" stroke="#D6ECF8" stroke-width="5" stroke-linecap="round" opacity=".85"/>`}
+  w+=`<defs><clipPath id="cW"><rect x="830" y="660" width="180" height="270"/></clipPath></defs><rect x="830" y="660" width="180" height="270" fill="#6F8FB0"/><g clip-path="url(#cW)">${ll}</g><path d="M830 660H1010V930H830Z M920 660V930 M830 795H1010" fill="none" stroke="#fff" stroke-width="14"/><rect x="822" y="652" width="196" height="286" rx="6" fill="none" ${ST}/>`;
+  // manchas del techo donde gotea
+  GOT.forEach(g=>{const p=pr(t,g.desde-.8,g.desde);if(p>0)w+=`<ellipse cx="${g.x}" cy="590" rx="${48*out(p)}" ry="${13*out(p)}" fill="#B98B4E" opacity=".6"/>`});
+  return w}
+const VB=[[17.35,17.73],[17.96,18.68]];
+REEL={dur:23,dibujar(t){
+  const mix=(a,b,p)=>a.map((v,k)=>lerp(v,b[k],p));
+  let c=[1+.05*pr(t,0,3.6),540,1040];
+  if(t>=3.55)c=mix([1.05,540,1040],[1.42,380,900],io(pr(t,3.55,4.0)));
+  if(t>=6.25)c=mix([1.42,380,900],[1.06,540,1060],io(pr(t,6.25,6.6)));
+  if(t>=9.4)c=mix([1.06,520,1060],[1.0,540,1040],io(pr(t,9.4,9.8)));
+  if(t>=13.3)c=[1+.07*io(pr(t,13.3,17.2)),540,1040];
+  if(t>=17.2)c=mix([1.07,540,1040],[1.6,620,880],io(pr(t,17.2,17.5)));
+  const [z,cx,cy]=c, s5=t>=13.4&&t<17.25, fin=t>=17.25;
+  let w=living(t);
+  w+=`<rect x="150" y="1010" width="640" height="270" rx="60" fill="#E5484D" ${ST}/><path d="M470 1060V1220" stroke="#C73A3F" stroke-width="10" stroke-linecap="round"/><rect x="178" y="1222" width="294" height="84" rx="30" fill="#F26B6F" ${ST}/><rect x="468" y="1222" width="294" height="84" rx="30" fill="#F26B6F" ${ST}/>`;
+  // el balde, en el lugar donde estaba sentado
+  if(t>=8.45){const l=llega(t,8.45);w+=G(376,1226+l.dy,l.s,0,balde('#3558B8'))}
+  // el ejemplar, sentado con el mate y el termo
+  const px=lerp(PX0,PX1,io(pr(t,6.35,6.75))), hop=-24*Math.sin(Math.PI*pr(t,6.35,6.75)), hit=[3.72,4.92,6.12].reduce((s,h)=>s+bounce(t,h,.05,3,7),0);
+  const mira=t>3.8&&t<6.3?0:t>=8.45&&t<9.6?-11:t>=10.35&&t<11.15?-12:t>=11.25&&t<12.1?11:t>=12.2&&t<13.3?13:0;
+  const miraY=t>3.8&&t<6.3?-14:t>=12.2&&t<13.3?3:0, ceja=t>3.8&&t<6.3?-12:fin?-12:0;
+  const izq=s5?[-150+12*Math.sin(t*5.2),-344+48*Math.sin(t*Math.PI/.6)]:fin?[-196,-424+bounce(t,17.3,-24,2,5)]:[-150,-320+Math.sin(t*2.6)*4];
+  w+=G(0,hop,1,0,persona(t,{x:px,y:PY,s:.9,tipo:'tipo',sinPiernas:1,termo:1,habla:boca(t,VB),mira,miraY,ceja,cerrados:s5,cab:s5?Math.sin(t*Math.PI/.6)*4:0,izq,enIzq:G(0,-18,.8,s5?Math.sin(t*5.2)*12:-6,mateSvg(0)),sq:hit+bounce(t,6.75,.06,3,6)}));
+  const pierna=x=>limb(`M${x} 1262V1426`,38,SKIN)+`<path d="M${x-40} 1446Q${x-40} 1416 ${x+2} 1416Q${x+40} 1416 ${x+40} 1446Z" fill="#13B5A5" ${ST}/>`;
+  w+=G(0,hop,1,0,pierna(px-42)+pierna(px+44));
+  w+=`<rect x="110" y="1120" width="110" height="272" rx="44" fill="#E5484D" ${ST}/><rect x="720" y="1120" width="110" height="272" rx="44" fill="#E5484D" ${ST}/><rect x="150" y="1300" width="640" height="92" rx="16" fill="#C73A3F" ${ST}/>`;
+  // las ollas
+  if(t>=GOT[1].a){const l=llega(t,GOT[1].a);w+=G(205,1500+l.dy,l.s,0,olla(GOT[1].c))}
+  if(t>=GOT[2].a){const l=llega(t,GOT[2].a);w+=G(760,1520+l.dy,l.s,0,olla(GOT[2].c))}
+  // el gato, que al final también aporta
+  const gm=t>=6.7&&t<8.1||t>=12.3?io(pr(t,t>=12.3?12.45:6.7,t>=12.3?12.7:6.95)):0;
+  w+=gato(t,{x:930,y:1480,s:.88,m:gm,dx:-9,dy:0});
+  if(t>=GOT[3].a){const l=llega(t,GOT[3].a);w+=G(930,1334+l.dy,.62*l.s,0,olla(GOT[3].c))}
+  // gotas y, en la escena 5, notas que salen de cada recipiente
+  GOT.forEach((g,i)=>{if(t>=g.desde)w+=goteo(t,g.x,592,yGolpe(g,i,t),PER,g.f);
+    if(t>13)golpes(g,13.3,17.3).forEach(h=>{const u=pr(t,h,h+1);if(u>0&&u<1)w+=notaM(g.x+24+Math.sin(u*6+i)*14,yGolpe(g,i,t)-40-150*u,Math.sin(u*5+i)*16,1-pr(u,.6,1),g.c)})});
+  // tercio inferior del documental
+  const lt=out(pr(t,.9,1.3))*(1-io(pr(t,3.5,3.8)));
+  const tercio=lt>0?`<g transform="translate(${-620*(1-lt)} 0)"><rect x="60" y="1404" width="560" height="128" rx="10" fill="${K}" fill-opacity=".82"/><rect x="60" y="1404" width="14" height="128" fill="#FFD93B"/><text x="100" y="1455" font-size="34" fill="#FFD93B" letter-spacing="4">EJEMPLAR ADULTO</text><text x="100" y="1510" font-size="46" fill="#fff" style="font-weight:700">Hábitat: el living</text></g>`:'';
+  let esc=`<defs><clipPath id="cS"><rect x="0" y="${S0}" width="1080" height="${S1-S0}"/></clipPath></defs><g clip-path="url(#cS)"><g transform="translate(540 1040) scale(${z}) translate(${-cx} ${-cy})">${w}</g>${plantas(t)}${tercio}</g>`;
+  // franjas negras: título, después subtítulos del narrador
+  let top=`<rect x="0" y="0" width="1080" height="${S0}" fill="#0B0E17"/><rect x="0" y="${S1}" width="1080" height="${1920-S1}" fill="#0B0E17"/><text x="540" y="${t<3.85?285:262}" font-size="${t<3.85?40:32}" fill="#FFD93B" text-anchor="middle" letter-spacing="8" opacity="${t<3.85?1:.75}">DOCUMENTAL</text>`;
+  if(t<3.85){const a=back(pr(t,.05,.4));top+=`<g transform="translate(540 410) scale(${a}) translate(-540 -410)">${T(540,378,84,'El uruguayo','fill="#fff"').replace(`fill="${K}" `,'')}${T(540,466,84,'y la <tspan fill="#FFD93B">gotera.</tspan>','fill="#fff"').replace(`fill="${K}" `,'')}</g>`}
+  else{const n=NARR.find(([a,b])=>t>=a&&t<b+.3);if(n){const o=pr(t,n[0],n[0]+.15)*(1-pr(t,n[1]+.15,n[1]+.3)),fs=fit(n[2],960,58);top+=n[2].map((l,j)=>`<text x="540" y="${352+j*fs*1.2}" font-size="${fs}" fill="#fff" text-anchor="middle" opacity="${o}" style="font-weight:800">${l}</text>`).join('')}}
+  // el ejemplar mira a cámara
+  const gl=globos(t,[[17.3,18.95,['¿Qué?','Funciona.'],470,640,104,[600,1010]]]);
+  // cierre: sube el agua de todas las goteras
+  const yL=t<18.8?2100:lerp(1960,420,io(pr(t,18.8,19.75)));let f='';
+  if(yL<1950){const b=Math.sin(t*2.6)*9;f+=gato(t,{x:250,y:yL-28+b,s:.95})+`<path d="M150 ${yL-46+b}H350L332 ${yL+70+b}H168Z" fill="#3558B8" ${ST}/><path d="M162 ${yL-46+b}H338" stroke="${K}" stroke-width="12"/>`+pato(520,yL+4+b*.8,b*.7,1)+(t>19.8?G(820,yL+190-215*back(pr(t,19.85,20.25))+b,1.05,8+b*.6,limb('M-30 220Q-36 90 -8 20',36,SKIN)+mateSvg(0)):'')+liquido(t,yL,'#2C7FB8')+burbujas(t,yL,.16*pr(t,19.3,19.9))}
+  return `${esc}${top}${gl}${f}${cierre(t,19.75,['Etiquetá al','que pone','baldes.'],'Una gotera no se arregla con un balde.',{kp:'#2C7FB8'})}`}};
+arrancar();</script></body></html>

@@ -1,0 +1,87 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Reel 11 · Bajo control</title><link rel="stylesheet" href="humor.css"></head><body>
+<section class="story" data-file="r11-bajo-control.png" data-video="r11-bajo-control.mp4"><svg id="s" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg></section><script src="humor.js"></script><script>
+// chat de la familia: "es una gotita" -> le ata una bolsa -> audio "tranqui, está todo bajo control" con ruido de agua
+// -> foto inundado "Bajo control." -> la abuela manda audio "Ya llamé a los que saben." -> Michi (el gato): "Miau."
+const YB=1540, GAP=18, XL=56, XR=964, FS=54, PW=650, PH=488, VERDE='#D6F5C9', TEAL='#13857F';
+const NOM={abu:['Abuela','#D13C6B'],michi:['Michi','#7A3FA8']};
+const M=[{t:0,k:'fecha'},
+ {t:.9,de:'abu',k:'txt',l:['¿Llamaste al plomero?'],h:'10:02'},
+ {t:3.3,de:'yo',k:'txt',l:['No hace falta.','Es una gotita.'],h:'10:03'},
+ {t:4.5,de:'yo',k:'foto',f:0,h:'10:03'},
+ {t:6.2,de:'abu',k:'txt',l:['Mmm.'],h:'10:05'},
+ {t:7.3,de:'yo',k:'txt',l:['Ya está.','Le até una bolsa.'],h:'10:41'},
+ {t:8.3,de:'yo',k:'foto',f:1,h:'10:41'},
+ {t:9.8,de:'yo',k:'audio',a:10.3,d:2.1,v:[[10.3,10.85],[11.02,12.35]],h:'11:15'},
+ {t:12.9,de:'abu',k:'txt',l:['¿Y ese ruido?'],h:'11:16'},
+ {t:14.0,de:'yo',k:'foto',f:2,cap:'Bajo control.',h:'11:30'},
+ {t:15.6,de:'abu',k:'audio',a:16.0,d:2.2,v:[[16.86,17.71],[17.83,18.1]],h:'11:31'},
+ {t:19.0,de:'michi',k:'txt',l:['Miau.'],h:'11:31'}];
+const TY=[[.3,.9,'abu'],[5.6,6.2,'abu'],[12.3,12.9,'abu'],[15.0,15.6,'abu',1],[18.3,19.0,'michi']];
+const mW=(l,fs,wg=600)=>{const c=mW.c||(mW.c=document.createElement('canvas').getContext('2d'));c.font=`${wg} 100px Mont`;return c.measureText(l).width*fs/100};
+const rr=(x,y,w,h,[a,b,c,d])=>`M${x+a} ${y}H${x+w-b}Q${x+w} ${y} ${x+w} ${y+b}V${y+h-c}Q${x+w} ${y+h} ${x+w-c} ${y+h}H${x+d}Q${x} ${y+h} ${x} ${y+h-d}V${y+a}Q${x} ${y} ${x+a} ${y}Z`;
+let cid=0;
+function medir(m){if(m.w)return;const nm=m.de&&m.de!='yo'?50:0;
+  if(m.k=='fecha'){m.w=180;m.alto=64}
+  else if(m.k=='txt'){m.w=Math.max(220,...m.l.map(l=>mW(l,FS)),nm?mW(NOM[m.de][0],36,800):0)+80;m.alto=nm+30+m.l.length*FS*1.22+44}
+  else if(m.k=='foto'){m.w=PW+44;m.alto=22+PH+(m.cap?76:0)+50}
+  else if(m.k=='audio'){m.w=700;m.alto=nm+160}
+  else if(m.k=='escribe'){m.w=170;m.alto=nm+100}}
+// ---- caras para los audios
+function cara(t,tipo,cx,cy,r,o={}){const id='c'+(cid++);const k=tipo=='gato'?r/86:r/122;
+  const d=tipo=='gato'?G(cx,cy+142*k,k,0,gato(t,{x:0,y:0,s:1,m:1})):G(cx,cy+548*k,k,0,persona(t,{x:0,y:0,s:1,tipo,...o}));
+  return `<defs><clipPath id="${id}"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath></defs><circle cx="${cx}" cy="${cy}" r="${r}" fill="${tipo=='abuela'?'#FFD6EA':'#BFE6F2'}"/><g clip-path="url(#${id})">${d}</g><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${K}" stroke-width="6"/>`}
+// ---- las fotos que manda: 0 la gotita, 1 la bolsa, 2 todo inundado
+function foto(t,f,x,y){const id='f'+(cid++);let g=`<rect width="560" height="420" fill="#BFE6F2"/>`;
+  for(let a=0;a<560;a+=70)for(let b=0;b<300;b+=70)g+=`<rect x="${a+4}" y="${b+4}" width="62" height="62" rx="6" fill="#D3EEF7"/>`;
+  g+=`<rect x="-10" y="300" width="580" height="140" fill="#E9EEF3" ${ST}/><ellipse cx="292" cy="336" rx="150" ry="24" fill="#9AAAB8" ${ST}/>`;
+  const can=`<path d="M210 112V196Q210 236 252 236H286" fill="none" stroke="${K}" stroke-width="40" stroke-linecap="round"/><path d="M210 112V196Q210 236 252 236H286" fill="none" stroke="#DCE5EC" stroke-width="24" stroke-linecap="round"/><path d="M176 110H244" stroke="${K}" stroke-width="34" stroke-linecap="round"/><path d="M176 110H244" stroke="#E5484D" stroke-width="18" stroke-linecap="round"/>`;
+  const bolsa=(r,cy)=>`<ellipse cx="300" cy="${cy}" rx="${r*.92}" ry="${r}" fill="#F6FAFD" fill-opacity=".82" ${ST}/><ellipse cx="300" cy="${cy+r*.45}" rx="${r*.68}" ry="${r*.42}" fill="${AGUA}" opacity=".75"/><path d="M${300-r*.5} ${cy-r*.55}Q${300-r*.35} ${cy-r*.2} ${300-r*.55} ${cy+r*.1}" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M280 232l-22 -22M296 232l22 -24" ${ST} fill="none"/>`;
+  if(f==0)g+=can+goteo(t,288,252,330,1.4,.3);
+  if(f==1){const r=64+3*Math.sin(t*3.4);g+=can+bolsa(r,238+r*.95)}
+  if(f==2){const r=140+6*Math.sin(t*4);g+=persona(t,{x:452,y:478,s:.5,tipo:'tipo',der:[150,-540+Math.sin(t*6)*8],izq:[-150,-330],enIzq:G(0,-18,.8,-6,mateSvg(0)),mira:-6,ceja:-6});
+    let jt='';for(let k=0;k<4;k++){const a=-2.4+k*.55+Math.sin(t*9+k)*.06,L=90+30*Math.sin(t*7+k);jt+=`<path d="M${300+Math.cos(a)*r*.9} ${240+r*.82+Math.sin(a)*r}l${Math.cos(a)*L} ${Math.sin(a)*L}" stroke="${AGUA}" stroke-width="16" stroke-linecap="round"/>`}g+=G(-112,0,1,0,can+bolsa(r,240+r*.82)+jt);
+    g+=`<path d="${olas(t,338,8,0,-20,600)}V440H-20Z" fill="${AGUA}" fill-opacity=".88"/><path d="${olas(t,338,8,0,-20,600)}" fill="none" stroke="${K}" stroke-width="7"/>`}
+  return `<defs><clipPath id="${id}"><rect x="${x}" y="${y}" width="${PW}" height="${PH}" rx="24"/></clipPath></defs><g clip-path="url(#${id})"><g transform="translate(${x} ${y}) scale(${PW/560})">${g}</g></g><rect x="${x}" y="${y}" width="${PW}" height="${PH}" rx="24" fill="none" stroke="${K}" stroke-width="5"/>`}
+// ---- un mensaje con su borde de abajo en yb
+function mensaje(t,m,yb){medir(m);const mine=m.de=='yo',x=m.k=='fecha'?540-m.w/2:mine?XR-m.w:XL,y=yb-m.alto,nm=m.de&&!mine;
+  const p=m.k=='fecha'?1:back(pr(t,m.t,m.t+.3)),ox=mine?XR:XL;
+  let g='';if(m.k=='fecha')return `<rect x="${x}" y="${y}" width="${m.w}" height="${m.alto}" rx="22" fill="#DDEEF5" stroke="${K}" stroke-width="5"/><text x="540" y="${y+44}" font-size="30" fill="#4A5A6A" text-anchor="middle" style="font-weight:800" letter-spacing="3">HOY</text>`;
+  const c=mine?VERDE:'#fff';g+=`<path d="${rr(x,y,m.w,m.alto,mine?[30,6,30,30]:[6,30,30,30])}" fill="${c}" stroke="${K}" stroke-width="7"/>`;
+  let y0=y;if(nm){g+=`<text x="${x+36}" y="${y+46}" font-size="36" fill="${NOM[m.de][1]}" style="font-weight:800" letter-spacing="0">${NOM[m.de][0]}</text>`;y0+=50}
+  if(m.k=='txt')g+=m.l.map((l,j)=>`<text x="${x+38}" y="${y0+30+FS*(.9+j*1.22)}" font-size="${FS}" fill="${K}" style="font-weight:600" letter-spacing="0">${l}</text>`).join('');
+  if(m.k=='escribe')g+=[0,1,2].map(k=>`<circle cx="${x+50+k*35}" cy="${y0+50-12*Math.max(0,Math.sin(t*8-k*.8))}" r="11" fill="#8A97A6"/>`).join('');
+  if(m.k=='foto'){g+=foto(t,m.f,x+22,y+22);if(m.cap)g+=`<text x="${x+38}" y="${y+22+PH+58}" font-size="${FS}" fill="${K}" style="font-weight:600" letter-spacing="0">${m.cap}</text>`}
+  if(m.k=='audio'){const q=pr(t,m.a,m.a+m.d),on=t>=m.a&&t<m.a+m.d,x0=x+128,x1=x+m.w-150,cy=y0+66,n=28;
+    for(let i=0;i<n;i++){const xi=lerp(x0,x1,i/(n-1)),hh=14+rnd(i+(mine?0:40))*50*(on?.75+.25*Math.abs(Math.sin(t*14+i)):1);g+=`<rect x="${xi-4}" y="${cy-hh/2}" width="8" height="${hh}" rx="4" fill="${i/(n-1)<=q&&q>0?TEAL:'#A9B4BF'}"/>`}
+    g+=`<circle cx="${lerp(x0,x1,q)}" cy="${cy}" r="14" fill="${mine?TEAL:'#3558B8'}"/>`;
+    g+=on?`<rect x="${x+46}" y="${cy-24}" width="13" height="48" rx="4" fill="#4A5A6A"/><rect x="${x+70}" y="${cy-24}" width="13" height="48" rx="4" fill="#4A5A6A"/>`:`<path d="M${x+48} ${cy-28}L${x+88} ${cy}L${x+48} ${cy+28}Z" fill="#4A5A6A" stroke="#4A5A6A" stroke-width="6" stroke-linejoin="round"/>`;
+    g+=`<text x="${x0-6}" y="${y0+132}" font-size="26" fill="#7B8794" style="font-weight:700" letter-spacing="0">0:0${Math.round(m.d)}</text>`;
+    const tp=mine?'tipo':'abuela';g+=cara(t,tp,x+m.w-74,cy+2,50,{habla:boca(t,m.v),ceja:mine?0:-8,cerrados:!mine&&t<m.a+.5&&on});
+    g+=`<circle cx="${x+m.w-112}" cy="${cy+40}" r="17" fill="${mine?TEAL:'#3BA7E8'}" stroke="#fff" stroke-width="4"/><rect x="${x+m.w-117}" y="${cy+29}" width="10" height="17" rx="5" fill="#fff"/>`}
+  if(m.h){const lt=m.k=='audio'||m.k=='foto'&&!m.cap?y+m.alto-16:y+m.alto-16;g+=`<text x="${x+m.w-(mine?82:28)}" y="${lt}" font-size="24" fill="#7B8794" text-anchor="end" style="font-weight:600" letter-spacing="0">${m.h}</text>`;
+    if(mine){const cl=t>m.t+.8?'#3BA7E8':'#9AA6B2';g+=`<path d="M${x+m.w-74} ${lt-10}l9 9l18 -20M${x+m.w-56} ${lt-1}l18 -20" fill="none" stroke="${cl}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`}}
+  return `<g transform="translate(${ox} ${yb}) scale(${p}) translate(${-ox} ${-yb})">${g}</g>`}
+function fondo(){let g=`<rect x="0" y="0" width="1080" height="1920" fill="#EFE7DC"/>`;const I=[`<path d="M0 -26Q20 0 0 18Q-20 0 0 -26Z"/>`,`<path d="M-24 18L10 -16M10 -16a14 14 0 1 0 14 -14" />`,`<path d="M-22 18V-4L0 -22L22 -4V18Z"/>`,`<circle r="16"/>`];
+  for(let k=0;k<70;k++){const x=(k%7)*160+80+((k/7|0)%2)*80-40,y=(k/7|0)*180+90;g+=`<g transform="translate(${x} ${y}) rotate(${rnd(k)*360})" fill="none" stroke="#DCCFBC" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">${I[k%4]}</g>`}return g}
+REEL={dur:23.6,dibujar(t){cid=0;
+  // la pila de mensajes: los nuevos empujan a los de arriba
+  const it=M.map(m=>({...m,ini:m.t,fin:99})).concat(TY.map(([a,b,de,au])=>({k:'escribe',de,t:a,ini:a,fin:b,au})));it.sort((a,b)=>a.ini-b.ini);
+  const vis=it.filter(m=>t>=m.ini&&t<m.fin);vis.forEach(medir);
+  const pres=m=>m.k=='fecha'?1:out(pr(t,m.ini,m.ini+(m.k=='escribe'?.2:.25)));
+  // cada mensaje empuja a los de arriba con su presencia (entra en .25 s)
+  let g=fondo(),off=0;const pos=[];for(let i=vis.length-1;i>=0;i--){pos[i]=YB-off;off+=(vis[i].alto+GAP)*pres(vis[i])}
+  for(let i=0;i<vis.length;i++)if(pos[i]>220)g+=mensaje(t,vis[i],pos[i]);
+  // barra de arriba
+  const ty=TY.find(([a,b])=>t>=a&&t<b),sub=ty?`${NOM[ty[2]][0]} está ${ty[3]?'grabando un audio':'escribiendo'}…`:'Abuela, Michi, vos';
+  g+=`<rect x="0" y="0" width="1080" height="300" fill="${TEAL}"/><path d="M0 300H1080" stroke="${K}" stroke-width="8"/><path d="M70 196L44 222L70 248" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+   <circle cx="150" cy="222" r="52" fill="#fff" ${ST}/><path d="M122 240V214L150 190L178 214V240Z" fill="none" stroke="${TEAL}" stroke-width="9" stroke-linejoin="round"/><path d="M144 240V224H156V240" fill="none" stroke="${TEAL}" stroke-width="7"/>
+   <text x="226" y="214" font-size="50" fill="#fff" style="font-weight:800" letter-spacing="0">Familia</text><text x="228" y="262" font-size="32" fill="${ty?'#C8FFE9':'#D5F1EC'}" style="font-weight:${ty?700:600}" letter-spacing="0">${sub}</text>
+   <circle cx="900" cy="222" r="9" fill="#fff"/><path d="M970 200V244" stroke="#fff" stroke-width="0"/><circle cx="1010" cy="196" r="7" fill="#fff"/><circle cx="1010" cy="222" r="7" fill="#fff"/><circle cx="1010" cy="248" r="7" fill="#fff"/>`;
+  g+=`<rect x="30" y="1600" width="860" height="104" rx="52" fill="#fff" ${ST}/><text x="92" y="1666" font-size="38" fill="#A9B4BF" style="font-weight:600" letter-spacing="0">Mensaje</text><circle cx="970" cy="1652" r="54" fill="${TEAL}" ${ST}/><rect x="958" y="1622" width="24" height="40" rx="12" fill="#fff"/><path d="M948 1652Q948 1676 970 1676Q992 1676 992 1652M970 1676V1688" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`;
+  // gancho
+  if(t<2.85){const a=back(pr(t,.05,.4))*(1-io(pr(t,2.55,2.85))),fs=fit(['"todo bajo control"'],880,86);g+=`<g transform="translate(540 470) scale(${a}) rotate(-2) translate(-540 -470)"><rect x="70" y="350" width="940" height="250" rx="30" fill="${K}" ${ST}/>${T(540,440,62,'Cuando te dicen','fill="#fff"').replace(`fill="${K}" `,'')}${T(540,440+fs*1.12,fs,'"todo bajo control"','fill="#FFD93B"').replace(`fill="${K}" `,'')}</g>`}
+  // cierre: sube el agua sobre el chat
+  const yL=t<19.5?2100:lerp(1960,420,io(pr(t,19.5,20.4)));let f='';
+  if(yL<1950){const b=Math.sin(t*2.6)*9,r=58;f+=gato(t,{x:240,y:yL+2+b,s:1})+`<path d="M140 ${yL-30+b}H340L326 ${yL+60+b}H154Z" fill="#E5484D" ${ST}/>`+pato(520,yL+4+b*.8,b*.7,1)+`<ellipse cx="820" cy="${yL-40+b}" rx="${r*.92}" ry="${r}" fill="#F6FAFD" fill-opacity=".9" ${ST}/><path d="M808 ${yL-96+b}l-14 -20M822 ${yL-96+b}l14 -22" ${ST} fill="none"/>`+liquido(t,yL,'#1E88A8')+burbujas(t,yL,.16*pr(t,19.9,20.4))}
+  return g+f+cierre(t,20.4,['Etiquetá al','que dice','"tranqui".'],'Una pérdida no se arregla con una bolsa.',{kp:TEAL})}};
+arrancar();</script></body></html>
