@@ -25,7 +25,7 @@ function mesada(t,i){const roto=i==1||i==2||i==3; const bri=i==4&&t>13.9;
   g+=roto?`${limb('M312 1178V1140',26,'#DCE5EC')}`:`${limb('M312 1178V1096Q312 1050 272 1050Q236 1050 236 1090',28,'#DCE5EC')}<g transform="rotate(${i==4?-70*io(pr(t,13.7,13.9)):0} 312 1112)"><path d="M312 1112H372" stroke="${K}" stroke-width="34" stroke-linecap="round"/><path d="M312 1112H372" stroke="#E5484D" stroke-width="17" stroke-linecap="round"/></g>`;
   if(bri)g+=`<circle cx="236" cy="1128" r="34" fill="#FFF7C2" ${ST}/>${[...Array(7)].map((_,k)=>`<path d="M236 1184V1206" stroke="#FF7A2F" stroke-width="11" stroke-linecap="round" transform="rotate(${-90+k*30} 236 1128)"/>`).join('')}`;
   return g}
-REEL={dur:22.4,dibujar(t){const i=Math.min(4,esc(t)),agua=i==4&&t>14.15, h=boca(t,[[.45,1.5],[4.3,5.5],[7.6,8.9],[10.7,12.3],[16.2,16.9]]);
+REEL={dur:22.4,dibujar(t){const i=Math.min(4,esc(t)),agua=i==4&&t>14.15, h=boca(t,[[.47,1.63],[4.37,5.7],[7.65,9.19],[10.75,11.69],[11.87,12.41],[16.24,16.78]]);
   let w=lugar(t,i)+reloj(t)+lampara(t,true,agua)+mesada(t,i);
   if(i==0)w+=goteo(t,236,1108,1180,1,.5)+caja(70,1204);
   if(i==1||i==2)for(let k=0;k<(i==1?9:15);k++){const p=out(pr(t,C[i]+.02*k,C[i]+.4+.03*k));w+=pieza(k,lerp(312,70+rnd(k+2)*520,p),lerp(1150,1640+rnd(k+8)*90,p)-Math.sin(p*3.14)*160,rnd(k)*360*p)}

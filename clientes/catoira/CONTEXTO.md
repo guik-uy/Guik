@@ -230,11 +230,9 @@ Primer cliente de Aicia cerrado por Workana. Objetivo: entregar impecable y cons
   - `r07-yerba` (22 s): "¿Quién tiró la yerba en la pileta?", rueda de sospechosos. El culpable tiene yerba en el bigote: "Es orégano." Cierre: "Etiquetá al que tira la yerba."
   - `r08-cinco-minutos` (22,4 s): el que mira un tutorial. 10:00 "Son cinco minutos." → 22:06 abre la canilla: se prende la canilla y sale agua por la lámpara. "Anda."
   - `r09-vecino` (22,6 s): corte de dos pisos. Uno canta en la ducha y abajo crece la mancha ("Será humedad."). Cae con bañera y todo: "¿Tiene toalla?"
-- **Sin voz**: el 23/12 quedaban unos 24 créditos de ElevenLabs (se renuevan el 28/12). Los diálogos van en globos y se entienden sin sonido. Si se suma voz, los tiempos de cada frase están en `boca(t, …)` y `globos(t, …)` de cada HTML.
-- **PENDIENTE desde el 28/12/2026 (3:25, hora de Uruguay): ponerles voz.** Guille la pidió el 23/12 y eligió esperar a que se renueven los créditos incluidos de ElevenLabs, sin pagar extra. Son unos 232 créditos con una toma por voz:
-  - El del bigote, Claudiio Antoci (`hVXoK5zuQfMOQB7NrIFY`, eleven_v4, igual que en el 06): "Yo no fui." "Es orégano." / "Son cinco minutos." "En el video salía fácil." "Ya que estamos, abrí la pared." "Sobró una pieza. Es normal." "Anda." / "¿Tiene toalla?"
-  - La abuela, propuesta Gladys (`eTpsK4oNOlqbgrysCAFj`): "Yo tomo té." / "Será humedad." "Mirá qué bien, se sirve solo." "¡Vecinooo!"
-  - El nene (falta elegir la voz): "¿Qué es una pileta?" El gato: "Miau.", con efecto de sonido.
-  - Después: cortar cada frase como en `r06-sonido.py`, sumarla en `humor-sonido.py` bajando la música, ajustar `boca(t, …)`, volver a renderizar esos tramos y pasar los archivos.
+- **Con voces reales (29/12/2026)**, de ElevenLabs con los créditos incluidos (una toma por personaje, unos 500 créditos de 10.000). Los globos quedan igual, así se entiende sin sonido.
+  - El del bigote: Claudiio Antoci (`hVXoK5zuQfMOQB7NrIFY`, eleven_v4, igual que en el 06). La abuela: Gladys (`eTpsK4oNOlqbgrysCAFj`). El nene: Delfina (`1109HrZokF5kFYLOwVM4`, voz joven argentina con `[childlike voice]`, subida 4 semitonos: no hay voces de nene en español en la biblioteca). El gato: efecto de sonido (`eleven_text_to_sound_v3`, `audio/sfx/miau.mp3`).
+  - Tomas en `reel/audio/r07|r08|r09-voz-*.mp3`. La tabla `VOCES` de `humor-sonido.py` dice qué tramo de cada toma va y en qué segundo (×1,1 como en el 06). La música baja sola cuando hablan (−15 dB) y los efectos un poco; el script imprime cuántos dB queda cada frase arriba del resto (todas entre 7 y 26 dB) y las ventanas de boca medidas, que son las de `boca(t, …)` de cada HTML.
+  - En el 08, el agua del final baja para que se oiga "Anda.".
 - Personajes y helpers compartidos en `reel/humor.js` y `reel/humor.css`; cada HTML solo define `REEL = {dur, dibujar(t)}`. Sonido: `python humor-sonido.py <nombre>` (música y efectos sintetizados, −14 LUFS).
 - Render: `node render-timeline.mjs <nombre>.html --fps 30 --sub 1 --crf 15` (se reparte con `--part`) y después el sonido → `reel/<nombre>-final.mp4`. Portadas `portada-reel-7/8/9.png` y textos `r07/r08/r09-descripcion.txt`.

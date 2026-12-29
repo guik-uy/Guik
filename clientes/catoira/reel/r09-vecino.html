@@ -23,7 +23,7 @@ REEL={dur:22.6,dibujar(t){const i=Math.min(3,esc(t)),cae=pr(t,CAE,CAE+.36),roto=
   if(!roto)w+=mancha(i,t);
   if(!cayo)w+=mesa;
   // abuela, con lo suyo en cada día
-  const ha=boca(t,[[1.6,2.4],[4.6,5.9],[8.2,9.3]]), mir=roto?-13:i==3?-4:0;
+  const ha=boca(t,[[1.66,2.48],[4.64,5.59],[5.76,6.65],[8.27,9.27]]), mir=roto?-13:i==3?-4:0;
   const A=[{izq:[-150,-300],enIzq:G(0,24,.8,0,taza(0,0,0,'#C9783A')),miraY:t>.9&&t<1.5?-12:0,mira:t>.9&&t<1.5?-9:0},{izq:[-150,-300],ceja:-6,mira:t<4.4?-10:0},{izq:[-120,-330],enIzq:paraguas(-4),ceja:8,miraY:t>7.9?-13:0},{izq:cayo||t<11.2?[-120,-330]:[-120,-330],enIzq:paraguas(cayo?-4:-4+(t>11.4?Math.sin(t*30)*1:0)),ceja:cayo?-16:4,miraY:t<CAE?-13:0}][i];
   const abu=persona(t,{x:770,y:1600,s:.76,tipo:'abuela',habla:ha,mira:mir,sq:bounce(t,C[i],i?.08:0,3,6)+(cayo?bounce(t,CAE+.36,.12,3,6):0),...A});
   if(i==1)w+=taza(330,1424,0,AGUA)+goteo(t,330,1050,1340,.62,0);
@@ -35,7 +35,7 @@ REEL={dur:22.6,dibujar(t){const i=Math.min(3,esc(t)),cae=pr(t,CAE,CAE+.36),roto=
   const v=[0,8,34,58+(t>11.2?Math.sin(t*42)*4:0)][i];
   if(!roto)w+=`<path d="M-200 ${L0}H20Q330 ${L0+v*1.3} 640 ${L0}H1280V${L1}H640Q330 ${L1+v*1.6} 20 ${L1}H-200Z" fill="#D9C7A8" ${ST}/>${i==3?`<path d="M180 ${L0+20}l40 34l-22 26l46 30M330 ${L0+50}l-14 40l34 24l-10 30M470 ${L0+20}l-34 40l26 20l-30 26" fill="none" ${ST}/>`:i==2?`<path d="M330 ${L0+40}l-14 34l30 22" fill="none" ${ST}/>`:''}`;
   else w+=`<path d="M-200 ${L0}H20L46 ${L0+30}L28 ${L0+54}L60 ${L1}H-200Z" fill="#D9C7A8" ${ST}/><path d="M1280 ${L0}H640L612 ${L0+26}L636 ${L0+50}L600 ${L1}H1280Z" fill="#D9C7A8" ${ST}/>`;
-  const hb=boca(t,[[16.15,17.0]]);
+  const hb=boca(t,[[16.21,16.92]]);
   w+=banera(t,330,roto?yB:895+v*1.05,rB,{s:.8,canta,habla:canta?.4+.6*Math.abs(Math.sin(t*5)):hb,mira:cayo?(t<15.9&&t>13.4?12:0):0,ceja:cayo?-12:0,izq:cayo?[-150,-330]:null});
   if(canta)for(let k=0;k<3;k++){const u=(t*.45+k/3)%1;w+=nota(500+u*330,700-u*170+Math.sin(t*4+k)*14,Math.sin(t*3+k)*14,1-pr(u,.75,1))}
   if(roto){for(let k=0;k<16;k++){const u=t-CAE,X=330+(rnd(k)-.5)*640*(.5+u),Y=Math.min(1600+rnd(k+5)*70,960-260*u*rnd(k+2)+1500*u*u);w+=G(X,Y,.6+rnd(k+3)*.8,rnd(k)*300*Math.min(u,.8),`<path d="M-26 14L-14 -20L22 -16L28 16Z" fill="#D9C7A8" ${ST}/>`)}

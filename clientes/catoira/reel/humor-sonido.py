@@ -1,10 +1,11 @@
-"""Sonido de los reels de humor r07, r08 y r09 (sin voz: los diálogos van en globos). Música y efectos sintetizados acá
-más pop y whoosh del banco. Sin derechos de terceros.
+"""Sonido de los reels de humor r07, r08 y r09: voces reales de ElevenLabs (una toma por personaje, audio/r0X-voz-*.mp3)
+y el maullido (audio/sfx/miau.mp3); música y efectos sintetizados acá más pop y whoosh del banco. Sin derechos de terceros.
+Los diálogos siguen también en globos, así se entiende sin sonido. Imprime las ventanas de boca para boca(t, …) de cada HTML.
 Uso (Windows): python humor-sonido.py r07-yerba|r08-cinco-minutos|r09-vecino [--solo-audio]  ->  <nombre>-final.mp4 (-14 LUFS)"""
 import numpy as np, subprocess, sys, os, json, re, wave
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 NOM=sys.argv[1]; R=NOM[:3]; SR=48000; DUR={'r07':22,'r08':22.4,'r09':22.6}[R]; N=int(SR*DUR); rng=np.random.default_rng(int(R[1:]))
-bus={k:np.zeros((N,2)) for k in('mus','fx')}
+bus={k:np.zeros((N,2)) for k in('mus','fx','voz')}
 def pon(b,t,x,g=1.,pan=0.):
     i=int(t*SR)
     if i<0: x=x[-i:]; i=0
@@ -113,7 +114,7 @@ elif R=='r08': # polca apurada que sube un tono por escena
     # abre la canilla: chirrido, foquito, y el agua por la lámpara
     s=tt(.24); pon('fx',13.68,norm(np.sin(2*np.pi*np.cumsum(1300+900*s/.24+120*np.sin(2*np.pi*40*s))/SR)*np.sin(np.pi*s/.24)),.22,-.3)
     [pon('fx',13.92+.05*k,P(m),.35,-.3) for k,m in enumerate((84,88,91))]
-    cama(14.15,17.9,.34,400,9000)
+    cama(14.15,16.3,.34,400,9000); cama(16.1,17.9,.15,400,9000) # el agua baja para que se oiga "Anda."
     for k in range(4): pon('mus',15.25+k*.2,tuba((43,42,41,36)[k],.18 if k<3 else .5),.3)
     subida(17.4); pon('fx',17.42,clang(),.25); fin(18.5,0); tema(18.6,21.6,0,2); acorde(21.6,(60,64,67,72,84))
 else: # vals de ducha: el vecino silba y cada día se pone más insistente
@@ -143,8 +144,42 @@ else: # vals de ducha: el vecino silba y cada día se pone más insistente
     gotas(13.8,16.9,.9,0,.35)                           # silencio incómodo
     [pon('mus',16.98+.0*k,tuba(m,.14),.2) for k,m in enumerate((36,43))]
     subida(17.1); fin(18.25); vals(18.3,21.7,0,.2); acorde(21.75,(60,64,67,72,84))
-# --- mezcla
-m=bus['mus']*.62+bus['fx']*.9; m=m/np.abs(m).max()*.9; f=int(.08*SR); m[-f:]*=np.linspace(1,0,f)[:,None]; os.makedirs('.video-out',exist_ok=True); W=f'.video-out/{R}-mezcla.wav'
+# --- voces reales (ElevenLabs, eleven_v4, 29/12): cada frase va en su lugar, x1,1 como en el 06
+# (archivo, desde, hasta en la toma original, cuándo entra en el reel, ganancia, semitonos: 0 = igual, None = sin acelerar)
+# Bigote: Claudiio Antoci (hVXoK5zuQfMOQB7NrIFY). Abuela: Gladys (eTpsK4oNOlqbgrysCAFj). Nene: Delfina (1109HrZokF5kFYLOwVM4),
+# subida 4 semitonos para que suene a nene. Gato: efecto de sonido (eleven_text_to_sound_v3).
+VOCES={'r07':[('r07-voz-abuela',0,1.2,5.75,1,0),('r07-voz-nene',.06,1.45,8.2,1,4),('sfx/miau',.18,1.2,11.45,.75,None),
+              ('r07-voz-bigote',.40,1.42,12.95,1,0),('r07-voz-bigote',2.94,3.95,15.95,1,0)],
+       'r08':[('r08-voz-bigote',0,1.45,.45,1,0),('r08-voz-bigote',2.38,4.05,4.3,1,0),('r08-voz-bigote',4.85,6.72,7.6,1,0),
+              ('r08-voz-bigote',7.38,9.36,10.7,1,0),('r08-voz-bigote',10.05,10.85,16.2,1,0)],
+       'r09':[('r09-voz-abuela',.04,1.22,1.6,1,0),('r09-voz-abuela',2.55,4.95,4.6,1,0),('r09-voz-abuela',5.7,7.0,8.2,1.15,0),
+              ('r09-voz-bigote',.05,1.1,16.15,1,0)]}
+def toma(f,st):
+    if st is None: af='anull'
+    elif st==0: af='atempo=1.1,highpass=f=70'
+    else: r=2**(st/12); af=f'aresample={SR},asetrate={SR*r:.0f},aresample={SR},atempo={1.1/r:.4f},highpass=f=90'
+    return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f'audio/{f}.mp3','-af',af,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).astype(float)
+FRASES=[]
+for f,a,b,t0,g,st in VOCES[R]:
+    k=1 if st is None else 1.1; y=toma(f,st)[int(a/k*SR):int(b/k*SR)].copy(); q=int(.012*SR); y[:q]*=np.linspace(0,1,q); y[-3*q:]*=np.linspace(1,0,3*q)
+    y*=.17/np.sqrt((y[np.abs(y)>.02]**2).mean())*g; pon('voz',t0,y,1.)
+    h=int(.01*SR); e=np.array([np.sqrt((y[i:i+h]**2).mean()) for i in range(0,len(y)-h,h)]); on=20*np.log10(e/e.max()+1e-9)>-30; v=[]; i=0
+    while i<len(on):
+        if on[i]:
+            j=i
+            while j<len(on) and on[j:j+12].any(): j+=1
+            if j-i>=8: v.append([round(t0+i*.01,2),round(t0+j*.01,2)])
+            i=j
+        else: i+=1
+    FRASES.append((f,t0,t0+len(y)/SR)); print('boca',f.split('-')[-1],v)
+# --- mezcla: la música (y un poco los efectos) bajan solos cuando hablan
+env=np.abs(bus['voz']).max(1); q=int(.2*SR); env=np.convolve(env,np.ones(q)/q,'same'); duck=1-.82*np.clip(env/.05,0,1); duckfx=1-.65*np.clip(env/.05,0,1)
+resto=bus['mus']*.62*duck[:,None]+bus['fx']*.9*duckfx[:,None]
+def bnd(x): return banda(x.mean(1),1000,4000)
+for f,a,b in FRASES:
+    i,j=int(a*SR),int(b*SR); vv,rr=bnd(bus['voz'][i:j]*1.7),bnd(resto[i:j])
+    print(f'voz/resto 1-4 kHz {f} {a:.2f}s: {20*np.log10(np.sqrt((vv**2).mean())/max(np.sqrt((rr**2).mean()),1e-9)):.1f} dB')
+m=resto+bus['voz']*1.7; m=m/np.abs(m).max()*.9; f=int(.08*SR); m[-f:]*=np.linspace(1,0,f)[:,None]; os.makedirs('.video-out',exist_ok=True); W=f'.video-out/{R}-mezcla.wav'
 with wave.open(W,'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((m*32767).astype('<i2').tobytes())
 AC='acompressor=threshold=-22dB:ratio=3:attack=4:release=120,alimiter=limit=0.6:level=false,loudnorm=I=-14:TP=-1.5:LRA=11'
 r=subprocess.run(['ffmpeg','-hide_banner','-i',W,'-af',AC+':print_format=json','-f','null','-'],capture_output=True,text=True).stderr

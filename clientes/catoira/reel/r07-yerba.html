@@ -23,13 +23,13 @@ REEL={dur:22,dibujar(t){const i=esc(t);
   const fin=i>=5?t-C[5]:-1; if(fin>1.75){const p=io(pr(fin,1.75,2.0));z=lerp(z,2.35,p);x=lerp(x,850,p);y=lerp(y,985,p)} if(fin>4.5){const p=io(pr(fin,4.5,4.85));z=lerp(z,1.02,p);x=lerp(x,540,p);y=lerp(y,960,p)}
   if(i==6){z=1.02;x=540;y=960}
   const todos=pr(t,13.95,14.1); // todos lo miran
-  const hp=boca(t,[[12.95,13.65],[15.95,16.85]]), nervio=fin>1&&fin<3?Math.sin(t*40)*1.5:0;
+  const hp=boca(t,[[12.95,13.81],[16.01,16.77]]), nervio=fin>1&&fin<3?Math.sin(t*40)*1.5:0;
   const enB=`${[-52,-30,-8,16,40,56].map((a,k)=>`<path d="M${a} ${-486+(k%2)*8}l${8+rnd(k)*10} ${rnd(k+4)*12}" stroke="${V}" stroke-width="13" stroke-linecap="round"/>`).join('')}${fin>2.1?[0,1,2].map(k=>{const u=((t*.9+k/3)%1);return `<path d="M${-40+k*36} ${-470+u*230}l12 6" stroke="${V}" stroke-width="12" stroke-linecap="round" opacity="${1-pr(u,.8,1)}"/>`}).join(''):''}`;
   const aparece=k=>i==1?back(pr(t,C[1]+.12*k,C[1]+.35+.12*k)):1, cart=(px,py,k,s=1)=>G(px,py,s,Math.sin(t*2+k)*1.5,cartel(k));
   let w=rueda(t);
-  w+=G(0,1600*(1-aparece(0)),1,0,persona(t,{x:X[0],y:1600,s:.98,tipo:'abuela',habla:boca(t,[[5.75,6.7]]),mira:lerp(i==1?0:-2,12,todos),ceja:i==2?-6:0,izq:[-70,-262],der:[70,-262]})+cart(X[0],1322,0));
-  w+=G(0,1600*(1-aparece(1)),1,0,persona(t,{x:X[1],y:1600,s:.84,fase:.4,tipo:'nene',habla:boca(t,[[8.2,9.3]]),mira:lerp(i==3&&t<8.05?-9:0,12,todos),miraY:i==3&&t<8.05?10:0,ceja:i==3?-14:0,izq:[-70,-262],der:[70,-262]})+cart(X[1],1362,1));
-  w+=G(0,1600*(1-aparece(2)),1,0,`<rect x="${X[2]-74}" y="1440" width="148" height="160" rx="10" fill="#C9875A" ${ST}/>`+gato(t,{x:X[2],y:1436,s:1.08,m:i==4?io(pr(t,10.45,10.7)):1-todos,dx:9,dy:0,habla:boca(t,[[11.6,11.95]])})+cart(X[2],1512,2,.92));
+  w+=G(0,1600*(1-aparece(0)),1,0,persona(t,{x:X[0],y:1600,s:.98,tipo:'abuela',habla:boca(t,[[5.77,6.41],[6.53,6.75]]),mira:lerp(i==1?0:-2,12,todos),ceja:i==2?-6:0,izq:[-70,-262],der:[70,-262]})+cart(X[0],1322,0));
+  w+=G(0,1600*(1-aparece(1)),1,0,persona(t,{x:X[1],y:1600,s:.84,fase:.4,tipo:'nene',habla:boca(t,[[8.24,9.32]]),mira:lerp(i==3&&t<8.05?-9:0,12,todos),miraY:i==3&&t<8.05?10:0,ceja:i==3?-14:0,izq:[-70,-262],der:[70,-262]})+cart(X[1],1362,1));
+  w+=G(0,1600*(1-aparece(2)),1,0,`<rect x="${X[2]-74}" y="1440" width="148" height="160" rx="10" fill="#C9875A" ${ST}/>`+gato(t,{x:X[2],y:1436,s:1.08,m:i==4?io(pr(t,10.45,10.7)):1-todos,dx:9,dy:0,habla:boca(t,[[11.52,12.25]])})+cart(X[2],1512,2,.92));
   w+=G(0,1600*(1-aparece(3)),1,0,persona(t,{x:X[3]+nervio,y:1600,s:1.1,fase:.7,tipo:'tipo',habla:hp,mira:i==5?(fin>1.05&&fin<2.7?Math.sin(t*7)*11:0):-3,ceja:i>=5?-16:-4,izq:[-70,-262],der:[70,-262],enBigote:enB,detras:G(120,-150,1,0,mateSvg(12))})+cart(X[3],1292,3)+(fin>1.9&&fin<4.4?gotaP(X[3]-84,905+((t*1.1)%1)*70,13):''));
   // cierre: la yerba verde sube y tapa todo
   const yL=t<17.55?2100:lerp(1960,420,io(pr(t,17.55,18.6)));
