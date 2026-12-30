@@ -291,3 +291,4 @@ Primer cliente de Aicia cerrado por Workana. Objetivo: entregar impecable y cons
 ## Selección de reels (30/12)
 - Guille: los reels **anteriores al 6 ya se subieron** (presentación, 1, 3, 4, 5 y 5B): no entran en la elección ni hay que volver a pasarlos.
 - Está eligiendo entre el **6 y el 21**: va a decir qué números se eliminan y cuáles quedan. No borrar nada hasta que lo diga.
+- **Numeración nueva para elegir (pedido de Guille)**: el reel 6 pasa a ser el **1** y así hasta el 21, que es el **16** (número de Guille = número del reel − 5). Cuando diga "eliminá el 3", es el reel 8 (`r08`). Los archivos del repo conservan su nombre `rNN`.
