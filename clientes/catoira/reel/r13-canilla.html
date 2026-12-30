@@ -1,0 +1,124 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Reel 13 · Curiosidades #1: ¿quién inventó la canilla de una palanca?</title><link rel="stylesheet" href="humor.css"></head><body>
+<section class="story" data-file="r13-canilla.png" data-video="r13-canilla.mp4"><svg id="s" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg></section><script src="humor.js"></script><script src="curio.js"></script><script src="r13-palabras.js"></script><script>
+// Al Moen se quemó las manos con una canilla de dos llaves (1937) e inventó la monocomando; la primera se vendió en 1947.
+// Fuentes: moen.com (The Moen story), en.wikipedia.org/wiki/Alfred_M._Moen. No se dice el año de la patente (las fuentes no coinciden).
+const GR=grupos(PAL), HL=['manos','palanca','1937','moen','fría','caliente','pela','ay','lamparita','mezclara','diez','años','1947','millones'];
+const CROMO=`<defs><linearGradient id="cr" x1="0" x2="1"><stop offset="0" stop-color="#8E9AAB"/><stop offset=".35" stop-color="#F4F7FA"/><stop offset=".6" stop-color="#C5CEDA"/><stop offset="1" stop-color="#7E8A9C"/></linearGradient></defs>`;
+const SOMB=`<circle cx="-40" cy="-560" r="35" fill="#fff" fill-opacity=".15" stroke="${K}" stroke-width="8"/><circle cx="34" cy="-560" r="35" fill="#fff" fill-opacity=".15" stroke="${K}" stroke-width="8"/><path d="M-5 -562H-1" stroke="${K}" stroke-width="8"/>
+ <path d="M-150 -630Q0 -676 150 -630Q172 -612 140 -608Q0 -636 -140 -608Q-172 -612 -150 -630Z" fill="#4A3B2E" ${ST}/><path d="M-94 -636Q-104 -742 -40 -750Q0 -732 40 -750Q104 -742 94 -636Q0 -660 -94 -636Z" fill="#4A3B2E" ${ST}/><path d="M-97 -664Q0 -688 97 -664L95 -644Q0 -666 -95 -644Z" fill="#8B2E2E"/>`;
+const CORB=`<path d="M-15 -444H15L24 -330L0 -300L-24 -330Z" fill="#B23A3A" ${ST}/>`;
+const AL=o=>persona(o.t,Object.assign({tipo:'tipo',sinBigote:1,camisa:'#F3EBD9',pantalon:'#5A4632',sombrero:SOMB,cuello:CORB},o));
+// canilla monocomando: origen en la base; lev 0 cerrada, 1 abierta; ag: cuánta agua cae
+function mono(t,lev,ag,c='#35B4E6',y1=260){const a=-12-lev*26;let w=CROMO;
+  if(ag>0){const x0=212,y0=-262;let d=`M${x0-15*ag} ${y0}`;for(let k=0;k<=10;k++){const y=lerp(y0,y1,k/10);d+=`L${x0-15*ag+Math.sin(t*22+k)*3} ${y}`}for(let k=10;k>=0;k--){const y=lerp(y0,y1,k/10);d+=`L${x0+15*ag+Math.sin(t*22+k+1)*3} ${y}`}
+    w+=`<path d="${d}Z" fill="${c}" stroke="${K}" stroke-width="7"/><path d="M${x0-4} ${y0+20}V${y1-20}" stroke="#fff" stroke-width="6" opacity=".6" stroke-dasharray="40 30" stroke-dashoffset="${-t*400}"/>`}
+  return w+`<ellipse cx="0" cy="0" rx="78" ry="20" fill="url(#cr)" ${ST}/><path d="M-40 0V-224Q-40 -244 0 -244Q40 -244 40 -224V0Z" fill="url(#cr)" ${ST}/>
+   <path d="M18 -214Q22 -330 130 -334Q214 -336 214 -262" fill="none" stroke="${K}" stroke-width="58" stroke-linecap="round"/><path d="M18 -214Q22 -330 130 -334Q214 -336 214 -262" fill="none" stroke="url(#cr)" stroke-width="40" stroke-linecap="round"/><path d="M40 -290Q60 -316 120 -318" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".8"/>
+   <g transform="rotate(${a} 0 -244)"><path d="M0 -246L-150 -262" stroke="${K}" stroke-width="44" stroke-linecap="round"/><path d="M0 -246L-150 -262" stroke="url(#cr)" stroke-width="28" stroke-linecap="round"/><ellipse cx="0" cy="-250" rx="34" ry="24" fill="url(#cr)" ${ST}/></g>`}
+// canilla vieja de cruz: origen en la base, color del botón
+function vieja(t,col,giro=0,ag=0,c=AGUA,y1=210){let w=CROMO;if(ag>0){let d=`M${96-13*ag} -84`;for(let k=0;k<=8;k++)d+=`L${96-13*ag+Math.sin(t*24+k)*3} ${lerp(-84,y1,k/8)}`;for(let k=8;k>=0;k--)d+=`L${96+13*ag+Math.sin(t*24+k+1)*3} ${lerp(-84,y1,k/8)}`;w+=`<path d="${d}Z" fill="${c}" stroke="${K}" stroke-width="7"/>`}
+  return w+`<rect x="-26" y="-150" width="52" height="150" rx="12" fill="url(#cr)" ${ST}/><path d="M10 -120Q100 -130 96 -84" fill="none" stroke="${K}" stroke-width="44" stroke-linecap="round"/><path d="M10 -120Q100 -130 96 -84" fill="none" stroke="url(#cr)" stroke-width="28" stroke-linecap="round"/>
+   <g transform="translate(0 -168) rotate(${giro})"><path d="M-74 0H74M0 -30V30" stroke="${K}" stroke-width="40" stroke-linecap="round"/><path d="M-74 0H74M0 -30V30" stroke="url(#cr)" stroke-width="24" stroke-linecap="round"/><circle r="30" fill="${col}" ${ST}/><circle cx="-8" cy="-8" r="9" fill="#fff" opacity=".6"/></g>`}
+const copo=(x,y,s)=>G(x,y,s,0,[0,60,120].map(a=>`<path d="M0 -40V40M-14 -30L0 -16L14 -30M-14 30L0 16L14 30" transform="rotate(${a})" stroke="#fff" stroke-width="9" stroke-linecap="round" fill="none"/>`).join(''));
+const llama=(x,y,s,t)=>G(x,y,s*(1+.06*Math.sin(t*14)),0,`<path d="M0 44Q-40 40 -38 4Q-36 -26 -10 -56Q-12 -22 8 -24Q4 -48 20 -64Q40 -30 38 4Q36 40 0 44Z" fill="#FFB020" ${ST}/><path d="M0 34Q-18 30 -16 10Q-14 -6 0 -20Q6 -4 14 -2Q20 26 0 34Z" fill="#FFE58A"/>`);
+function bandera(t,x,y,s){let w='';const W=300,H=200,px=(u,v)=>[u*W,v*H+Math.sin(u*5-t*5)*14*u];
+  for(let i=0;i<13;i++){let d='';for(let k=0;k<=12;k++){const[a,b]=px(k/12,i/13);d+=(k?'L':'M')+a+' '+b}for(let k=12;k>=0;k--){const[a,b]=px(k/12,(i+1)/13);d+='L'+a+' '+b}w+=`<path d="${d}Z" fill="${i%2?'#fff':'#C8323C'}"/>`}
+  let d='';for(let k=0;k<=5;k++){const[a,b]=px(k/12,0);d+=(k?'L':'M')+a+' '+b}for(let k=5;k>=0;k--){const[a,b]=px(k/12,7/13);d+='L'+a+' '+b}w+=`<path d="${d}Z" fill="#2B4C9B"/>`;
+  for(let r=0;r<4;r++)for(let c=0;c<5;c++){const[a,b]=px((c+.6)/12.5,(r+.6)/7.6);w+=`<circle cx="${a}" cy="${b}" r="6" fill="#fff"/>`}
+  let o='';for(let k=0;k<=12;k++){const[a,b]=px(k/12,0);o+=(k?'L':'M')+a+' '+b}for(let k=12;k>=0;k--){const[a,b]=px(k/12,1);o+='L'+a+' '+b}
+  return G(x,y,s,0,`<rect x="-16" y="-20" width="16" height="560" rx="8" fill="#9AA3B5" ${ST}/><circle cx="-8" cy="-26" r="16" fill="${AMA}" ${ST}/>${w}<path d="${o}Z" fill="none" ${ST}/>`)}
+function reloj(t,x,y,s,vel){const a=t*vel;return G(x,y,s,0,`<circle r="120" fill="#fff" ${ST}/>${[...Array(12)].map((_,k)=>`<path d="M0 -98V-84" transform="rotate(${k*30})" stroke="${K}" stroke-width="8" stroke-linecap="round"/>`).join('')}<path d="M0 0L0 -70" transform="rotate(${a*30})" stroke="${K}" stroke-width="12" stroke-linecap="round"/><path d="M0 0L0 -96" transform="rotate(${a*360})" stroke="${ROJO}" stroke-width="8" stroke-linecap="round"/><circle r="12" fill="${K}"/>`)}
+function caja(t,x,y,s){return G(x,y,s,0,`<path d="M-170 -230L-110 -290H230L170 -230Z" fill="#E7C089" ${ST}/><path d="M170 -230L230 -290V110L170 170Z" fill="#C99A5B" ${ST}/><rect x="-170" y="-230" width="340" height="400" fill="#F2D3A0" ${ST}/><rect x="-140" y="-200" width="280" height="250" rx="16" fill="#fff" ${ST}/>${G(-40,30,.72,0,mono(0,.3,0))}<rect x="-130" y="80" width="260" height="62" rx="12" fill="${ROJO}" ${ST}/><text y="126" font-size="46" text-anchor="middle" fill="#fff">¡NUEVO!</text>`)}
+function edificio(t,x,y,on,sem){let w=`<rect x="-230" y="-760" width="460" height="760" fill="${sem%2?'#C9775A':'#D98E5F'}" ${ST}/><rect x="-250" y="-790" width="500" height="40" rx="8" fill="#8E5640" ${ST}/>`;
+  for(let r=0;r<6;r++)for(let c=0;c<3;c++){const k=r*3+c,l=on>rnd(k+sem*31),vx=-150+c*150,vy=-690+r*112;w+=`<rect x="${vx-50}" y="${vy}" width="100" height="80" rx="8" fill="${l?'#FFE58A':'#4D5B78'}" ${ST}/>${l?G(vx-6,vy+70,.17,0,mono(0,.5,0)):''}`}
+  return G(x,y,1,0,w)}
+const PL=[
+ {t0:0,dib:(tl,t)=>{ // gancho: se quema las manos
+   const sh=Math.sin(t*60)*4*(1-pr(t,0,.5)), hy=Math.sin(t*9)*6;
+   let w=fondo('#FF9B54','#C2342B',900)+rayos(t,540,880,'#FFE08A',.2);
+   const ab=[[-150,-450+hy],[150,-452-hy]];
+   w+=AL({t,x:540+sh,y:1600,s:1.24,habla:.5+.2*Math.sin(t*8),cerrados:1,ceja:-14,izq:ab[0],der:ab[1],
+     enIzq:`<circle cx="-12" cy="10" r="52" fill="#FF4D3D" opacity="${.45+.25*Math.sin(t*12)}"/>`,enDer:`<circle r="52" fill="#FF4D3D" opacity="${.45+.25*Math.sin(t*12+1)}"/>`,sq:bounce(t,.05,.06,3,5)});
+   w+=vapor(t,540-186,1030,3,260)+vapor(t+.4,540+186,1030,3,260);
+   [0,1,2,3].forEach(k=>{const u=(t*1.6+k*.25)%1;w+=gotaP(540+(k%2?1:-1)*(150+u*170),860-u*140+u*u*260,13*(1-u*.5),'#BFEFFF')});
+   return `<g transform="${camP(t,tl,{z0:1.02,z1:1.1,d:2.1,c:[540,900],g:[1.28]})}">${w}</g>`}},
+ {t0:2.09,tr:'whip',dib:(tl,t)=>{ // la monocomando de hoy
+   let w=fondo('#5FD0C1','#13857F',800);for(let x=0;x<1080;x+=120)for(let y=480;y<1300;y+=120)w+=`<rect x="${x+6}" y="${y+6}" width="108" height="108" rx="10" fill="#fff" opacity=".13"/>`;
+   w+=`<rect x="-20" y="1240" width="1120" height="700" fill="#E9EEF3" ${ST}/><path d="M220 1262H860Q880 1262 872 1290L840 1420Q834 1440 810 1440H270Q246 1440 240 1420L208 1290Q200 1262 220 1262Z" fill="#B9C4D2" ${ST}/>`;
+   const lev=io(pr(t,2.55,2.95)); w+=G(470,1250,1.55,0,mono(t,lev,out(pr(t,2.75,3.0)),AGUA,120));
+   w+=pop(t,3.65,780,760,`<circle r="96" fill="${AMA}" ${ST}/><text y="52" font-size="150" text-anchor="middle" fill="${K}">1</text>`)+(t>3.65?flecha(700,800,560,880,AMA):'');
+   return `<g transform="${camP(t,tl,{z0:1,z1:1.06,d:2.9,c:[540,960],g:[4.31]})}">${w}</g>`}},
+ {t0:4.99,tr:'iris',o:[470,850],dib:(tl,t)=>{ // 1937, Estados Unidos
+   let w=fondo('#F3E2BC','#C9A56B',860)+rayos(t,540,860,'#fff',.14); const us=io(pr(t,7.12,7.5));
+   if(t>=7.12) w+=G(0,(1-back(pr(t,7.12,7.5)))*700,1,0,bandera(t,610,600,1.05));
+   if(t>=5.06) w+=G(lerp(540,330,us),880-(t<5.42?0:bounce(t,5.42,30,3,7)),back(pr(t,5.06,5.36))*lerp(1.25,.85,us),t>=5.42?-4:0,calendario(t,0,0,1,t<5.42?'19··':'1937'));
+   w+=peliVieja(t);
+   return `<g transform="${camP(t,tl,{z0:1,z1:1.07,d:3.2,c:[540,880],g:[5.42,7.18],a:.08})}">${w}</g>`}},
+ {t0:8.2,tr:'whip',dib:(tl,t)=>{ // Al Moen y la canilla de dos llaves
+   let w=fondo('#EFE6D2','#BFAE8C',900);for(let x=0;x<1080;x+=90)w+=`<rect x="${x}" y="1060" width="90" height="90" fill="${(x/90)%2?'#2F7D6B':'#EFE6D2'}"/>`;
+   w+=`<path d="M0 1060H1080M0 1150H1080" stroke="${K}" stroke-width="8"/><rect x="-20" y="1150" width="1120" height="800" fill="#D9CBB0"/>`;
+   w+=`<path d="M400 1300H860Q900 1300 892 1340L870 1430Q860 1470 820 1470H440Q400 1470 390 1430L368 1340Q360 1300 400 1300Z" fill="#fff" ${ST}/><path d="M590 1470H670L690 1920H570Z" fill="#fff" ${ST}/><path d="M420 1330H840" stroke="#9AA3B5" stroke-width="10" stroke-linecap="round"/>`;
+   const gr=t>9.9?Math.sin((t-9.9)*3)*0:0;
+   w+=G(500,1300,1,0,vieja(t,'#3B82F6',0))+G(760,1300,1,0,vieja(t,ROJO,t>11.7?-io(pr(t,11.74,12.1))*90:0,out(pr(t,11.9,12.2))*.0));
+   w+=AL({t,x:250,y:1560,s:1,izq:[-150,-330+Math.sin(t*2.6)*4],der:t>11.74?[lerp(120,330,io(pr(t,11.74,12.05))),lerp(-360,-430,io(pr(t,11.74,12.05)))]:[120,-360],mira:t>9.8?12:4,miraY:t>9.8?8:0,ceja:t>9.8?-6:0});
+   w+=etiqueta(t,11.0,560,860,'FRÍA','#3B82F6',copo(-ancho('FRÍA',54)/2-14,0,.8))+etiqueta(t,11.74,760,990,'CALIENTE',ROJO,llama(-ancho('CALIENTE',54)/2-14,0,.8,t));
+   w+=peliVieja(t).replace('opacity=".13"','opacity=".06"');
+   return `<g transform="${camP(t,tl,{z0:1,z1:1.05,d:4.2,c:[560,1150],g:[9.86],a:.12})}">${w}</g>${nombre(t,8.4,12.3,'AL MOEN','ESTADOS UNIDOS · 1937',560)}`}},
+ {t0:12.42,tr:'corte',dib:(tl,t)=>{ // el chorro que pela
+   const ay=t>=14.95, sh=ay?Math.sin(t*70)*16*(1-pr(t,14.95,15.5)):0;
+   let w=fondo('#FFB36B','#D5482F',820)+rayos(t,540,800,'#FFE08A',.16);
+   w+=G(420,900,1.8,0,vieja(t,ROJO,-90,1.7*out(pr(t,12.6,12.9)),'#FFC9A3',(1190-900)/1.8+30));
+   const hx=ay?lerp(0,-300,eo(pr(t,14.95,15.25))):0, roja=pr(t,13.4,14.2);
+   const mano=(x,y,e)=>G(x,y,1.5,e*-1*12,`<path d="M-40 70V-6Q-40 -46 0 -46Q40 -46 40 -6V70Z" fill="${roja>0?'#F07B6A':SKIN}" ${ST}/><path d="M${-40*e} 6Q${-74*e} -4 ${-66*e} 26Q${-60*e} 44 ${-40*e} 40" fill="${roja>0?'#F07B6A':SKIN}" ${ST}/><path d="M-40 70H40" stroke="#fff" stroke-width="30"/><rect x="-46" y="70" width="92" height="140" fill="#F3EBD9" ${ST}/>`);
+   w+=mano(520+hx,1200,1)+mano(690+hx,1215,-1);
+   if(roja>0)w+=`<circle cx="${605+hx}" cy="1190" r="${120+10*Math.sin(t*12)}" fill="#FF4D3D" opacity="${.25*roja}"/>`;
+   w+=vapor(t,605+hx,1150,4,420,.95)+vapor(t+.3,605,1000,3,360,.6);
+   const tp=pr(t,13.3,14.3); w+=`<g transform="translate(900 1080)"><rect x="-34" y="-330" width="68" height="360" rx="34" fill="#fff" ${ST}/><rect x="-14" y="${-60-tp*240}" width="28" height="${70+tp*240}" rx="14" fill="${ROJO}"/><circle cy="40" r="56" fill="${ROJO}" ${ST}/></g>`;
+   if(ay){const s=back(pr(t,14.95,15.15));let st='';for(let k=0;k<14;k++){const a=k*.4488,r=k%2?190:280;st+=(k?'L':'M')+(Math.cos(a)*r).toFixed(0)+' '+(Math.sin(a)*r*.8).toFixed(0)}
+     w+=G(560,760,s,-6,`<path d="${st}Z" fill="${AMA}" stroke="${K}" stroke-width="12" stroke-linejoin="round"/><text y="58" font-size="190" text-anchor="middle" fill="${ROJO}" stroke="${K}" stroke-width="12" paint-order="stroke" stroke-linejoin="round">¡AY!</text>`)}
+   return `<g transform="translate(${sh} 0) ${camP(t,tl,{z0:1,z1:1.06,d:3.4,c:[560,1000],g:[13.31,14.18],a:.07})}">${w}</g>`}},
+ {t0:15.8,tr:'iris',o:[540,1000],dib:(tl,t)=>{ // se le prendió la lamparita
+   const on=pr(t,16.74,16.86); let w=fondo(on?'#FFE9A0':'#7D8DB3',on?'#F0A93B':'#3C4A72',700)+(on?rayos(t,540,560,'#fff',.25):'');
+   w+=AL({t,x:540,y:1720,s:1.2,izq:[-40,-470],mira:6,miraY:-16,ceja:on?-16:-4,habla:0,cab:on?-4:4});
+   w+=lampara(540,680-bounce(t,16.74,20,3,6),1.3*(t<16.6?out(pr(t,15.9,16.3))*.9:1+bounce(t,16.74,.12,3,6)),on);
+   return `<g transform="${camP(t,tl,{z0:1,z1:1.05,d:1.6,c:[540,900],g:[16.74],a:.1})}">${w}</g>`}},
+ {t0:17.41,tr:'whip',dib:(tl,t)=>{ // el plano: una sola palanca que mezcla las dos
+   let w=`<rect width="1080" height="1920" fill="#1D4F91"/>`;for(let x=0;x<1080;x+=60)w+=`<path d="M${x} 0V1920" stroke="#fff" stroke-opacity="${x%240?.07:.16}" stroke-width="3"/>`;for(let y=0;y<1920;y+=60)w+=`<path d="M0 ${y}H1080" stroke="#fff" stroke-opacity="${y%240?.07:.16}" stroke-width="3"/>`;
+   const pa=io(pr(t,17.48,17.9)), mx=pr(t,18.92,19.3);
+   const caño=(x0,c,lab,ld)=>{const d=`M${x0} 1400V1100Q${x0} 1020 ${x0<540?480:600} 1020H${x0<540?500:580}`;return `<path d="${d}" fill="none" stroke="#fff" stroke-width="64" stroke-linecap="round" stroke-dasharray="900" stroke-dashoffset="${900*(1-pa)}"/><path d="${d}" fill="none" stroke="${c}" stroke-width="42" stroke-linecap="round" stroke-dasharray="900" stroke-dashoffset="${900*(1-pa)}"/>`+(pa>.9?etiqueta(t,17.9+ld,x0,1350,lab,c,''):'')};
+   w+=caño(300,'#3B82F6','FRÍA',0)+caño(780,ROJO,'CALIENTE',.1);
+   w+=pop(t,18.09,540,1030,`<rect x="-90" y="-40" width="180" height="90" rx="20" fill="${mx>0?'#9B6BE0':'#C5CEDA'}" stroke="#fff" stroke-width="10"/>`);
+   if(t>=18.2)w+=G(470,990,1.3*back(pr(t,18.2,18.5)),0,mono(t,.5+.5*Math.sin((t-18.4)*3)*(t>18.4),mx,'#9B6BE0',150));
+   if(mx>0){[[300,1],[780,-1]].forEach(([x,d])=>{for(let k=0;k<3;k++){const u=((t*1.2+k/3)%1);w+=`<circle cx="${x+(540-x)*Math.min(1,u*1.6)}" cy="${1400-Math.min(1,u*1.6)*380}" r="16" fill="#fff" opacity="${mx*(1-u)}"/>`}})}
+   w+=etiqueta(t,19.61,840,760,'TIBIA','#9B6BE0','');
+   return `<g transform="${camP(t,tl,{z0:1,z1:1.05,d:2.6,c:[540,1000],g:[18.38,18.92],a:.07})}">${w}</g>`}},
+ {t0:20.02,tr:'whipV',dib:(tl,t)=>{ // tardó diez años
+   let w=fondo('#FFD27A','#E08E2B',860)+rayos(t,540,880,'#fff',.15);
+   const y=contador(t,20.3,21.55,1937,1947), f=t>20.3&&t<21.55?((t-20.3)*8)%1:0;
+   for(let k=0;k<5;k++){const u=((t-20.3)*8-k*.2)%1;if(t>20.3&&t<21.7&&u>0)w+=G(540+u*500,840-u*300+u*u*500,1.1,u*120,`<rect x="-150" y="-60" width="300" height="230" rx="16" fill="#fff" opacity="${1-u}" ${ST}/>`)}
+   w+=G(540,900,1.3,0,calendario(t,0,0,1,String(y)).replace(/translate\(0 0\)/,''));
+   w+=reloj(t,880,650,.75,t>20.3?9:0)+pop(t,20.8,260,640,`<rect x="-150" y="-62" width="300" height="124" rx="30" fill="${K}"/><text y="30" font-size="80" text-anchor="middle" fill="${AMA}">+10</text>`);
+   return `<g transform="${camP(t,tl,{z0:1,z1:1.05,d:1.8,c:[540,960],g:[20.8],a:.09})}">${w}</g>`}},
+ {t0:21.8,tr:'corte',dib:(tl,t)=>{ // la primera se vendió en 1947
+   let w=fondo('#9FD8F0','#2C7FB8',800)+rayos(t,540,820,'#fff',.18);
+   w+=`<rect x="-20" y="1250" width="1120" height="700" fill="#8E5640" ${ST}/><rect x="-20" y="1250" width="1120" height="40" fill="#B06E4E" ${ST}/>`;
+   w+=G(540,1250-bounce(t,21.85,30,2.5,5),1.45,0,caja(t,0,0,1).replace('translate(0 0)',''));
+   w+=sello(t,23.47,560,760,'1947',ROJO,-10,170);
+   if(t>23.5)for(let k=0;k<26;k++){const u=pr(t,23.5,25),a=rnd(k)*6.28,v=500+rnd(k+9)*600;w+=`<rect x="${560+Math.cos(a)*v*u}" y="${760+Math.sin(a)*v*u+900*u*u}" width="22" height="34" fill="${[AMA,ROJO,TEAL,'#fff'][k%4]}" transform="rotate(${rnd(k)*360+t*300} ${560+Math.cos(a)*v*u} ${760+Math.sin(a)*v*u+900*u*u})" opacity="${1-u}"/>`}
+   return `<g transform="${camP(t,tl,{z0:1,z1:1.06,d:3.3,c:[540,1000],g:[22.45,23.47],a:.07})}">${w}</g>`}},
+ {t0:25.12,tr:'whip',dib:(tl,t)=>{ // millones de cocinas y baños
+   const z=lerp(1.55,.82,io(pr(t,25.4,27.4)));let w=fondo('#B7E3F5','#6BB7E0',700);
+   let b='';[-2,-1,0,1,2].forEach(i=>[-1,0].forEach(j=>{b+=edificio(t,540+i*520+j*260,1500+j*-120,pr(t,25.85+Math.abs(i)*.25+(-j)*.3,26.6+Math.abs(i)*.3),Math.abs(i*7+j*3))}));
+   w+=`<g transform="translate(540 1100) scale(${z}) translate(-540 -1100)">${b}<rect x="-2000" y="1500" width="5000" height="900" fill="#5E6B7E"/></g>`;
+   w+=etiqueta(t,26.46,300,700,'COCINAS',TEAL,'')+etiqueta(t,26.97,780,820,'BAÑOS','#3B82F6','');
+   return w}},
+ {t0:27.61,tr:'iris',o:[540,1100],dib:(tl,t)=>{ // ¿y en tu casa?
+   let w=fondo('#5FD0C1','#0E5E5A',820)+rayos(t,540,820,'#fff',.12);
+   if(t<28.66){const s=back(pr(t,27.68,27.98))*(1-io(pr(t,28.45,28.66)));w+=G(540,860,1.35*s,Math.sin(t*3)*3,`<path d="M-190 -10L0 -170L190 -10" fill="none" stroke="${K}" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/><path d="M-150 -40V170H150V-40L0 -160Z" fill="#fff" ${ST}/><path d="M-190 -10L0 -170L190 -10" fill="none" stroke="${ROJO}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><rect x="-40" y="60" width="80" height="110" rx="10" fill="${TEAL}" ${ST}/><rect x="-118" y="-10" width="62" height="62" rx="8" fill="#FFE58A" ${ST}/><rect x="56" y="-10" width="62" height="62" rx="8" fill="#FFE58A" ${ST}/>`)}
+   w+=pop(t,28.6,300,830,`<circle r="190" fill="#fff" ${ST}/>${G(-50,120,.82,0,mono(t,.4,0))}`,.85)+pop(t,29.75,780,830,`<circle r="190" fill="#fff" ${ST}/>${G(-60,80,.72,0,vieja(t,'#3B82F6'))}${G(70,80,.72,0,vieja(t,ROJO))}`,.85);
+   w+=voto(t,28.84,300,1060,'1 PALANCA',TEAL,.92)+voto(t,30.02,780,1060,'2 LLAVES',ROJO,.92);
+   w+=pop(t,30.3,540,590,`<rect x="-260" y="-56" width="520" height="112" rx="56" fill="${AMA}" ${ST}/><text y="24" font-size="62" text-anchor="middle" fill="${K}">COMENTÁ</text>`);
+   return `<g transform="${camP(t,tl,{z0:1,z1:1.03,d:5,c:[540,900]})}">${w}</g>`}}];
+REEL={dur:32.8,dibujar(t){
+  return montaje(t,PL)+cabecera(1,['¿Por qué tu canilla tiene','*una sola palanca?*'])+subs(t,GR,{hl:HL})+seguinos(t,VOZ_FIN+.45,1300)}};
+arrancar();</script></body></html>

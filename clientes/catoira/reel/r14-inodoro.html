@@ -1,0 +1,111 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Reel 14 · Curiosidades #2: el inodoro de la reina y la curva del caño</title><link rel="stylesheet" href="humor.css"></head><body>
+<section class="story" data-file="r14-inodoro.png" data-video="r14-inodoro.mp4"><svg id="s" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg></section><script src="humor.js"></script><script src="curio.js"></script><script src="r14-palabras.js"></script><script>
+// John Harington le hizo un inodoro con descarga a la reina Isabel I (1596): el olor volvía por el caño recto.
+// Alexander Cumming patentó en 1775 la curva (sifón) que guarda agua y tapa el olor. Fuentes: Science Museum (A flushing story),
+// history.com (Who invented the flush toilet), en.wikipedia.org/wiki/Alexander_Cumming.
+const GR=grupos(PAL), HL=['inodoro','reina','asqueroso','inglaterra','1596','harington','isabel','agua','olor','cloaca','arriba','180','cumming','curva','poquito','tapa','rejilla','oler','secó'];
+const CORONA=`<path d="M-74 -650L-86 -742L-42 -700L0 -768L42 -700L86 -742L74 -650Q0 -672 -74 -650Z" fill="${AMA}" ${ST}/><circle cx="0" cy="-704" r="13" fill="${ROJO}" stroke="${K}" stroke-width="5"/><circle cx="-46" cy="-678" r="9" fill="#3B82F6" stroke="${K}" stroke-width="5"/><circle cx="46" cy="-678" r="9" fill="#3B82F6" stroke="${K}" stroke-width="5"/>`;
+const gola=(c='#fff')=>{let d='';for(let k=0;k<=24;k++){const a=k/24*6.283,r=k%2?112:132;d+=(k?'L':'M')+(Math.cos(a)*r).toFixed(0)+' '+(-440+Math.sin(a)*r*.32).toFixed(0)}return `<path d="${d}Z" fill="${c}" ${ST}/><ellipse cx="0" cy="-440" rx="70" ry="20" fill="#E3E5EC"/>`};
+const REINA=o=>persona(o.t,Object.assign({tipo:'abuela',sinLentes:1,pelo:'#D9572B',vestido:'#B3263A',lunares:AMA,piel:'#F7D9C4',sombrero:CORONA,cuello:gola()},o));
+const BARBA=`<path d="M-66 -474Q-58 -392 -4 -370Q50 -392 60 -474Q30 -446 -4 -452Q-36 -446 -66 -474Z" fill="#7A4A2A" ${ST}/>`;
+const GORRA=`<path d="M-128 -630Q-120 -700 0 -712Q120 -700 128 -630Q0 -650 -128 -630Z" fill="#2A2D4A" ${ST}/><path d="M-110 -640Q0 -662 110 -640" stroke="${AMA}" stroke-width="8" fill="none"/><path d="M60 -690Q150 -770 196 -730Q150 -720 110 -690" fill="#fff" ${ST}/>`;
+const JOHN=o=>persona(o.t,Object.assign({tipo:'tipo',camisa:'#3B3F6B',pantalon:'#2A2D4A',sombrero:GORRA,enBigote:BARBA,cuello:gola()},o));
+const PELUCA=`<path d="M-108 -540Q-124 -668 0 -672Q124 -668 108 -540Q96 -620 0 -628Q-96 -620 -108 -540Z" fill="#F1F1F4" ${ST}/>${[[-112,-560],[-116,-512],[112,-560],[116,-512]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="24" fill="#F1F1F4" ${ST}/>`).join('')}`;
+const ALEX=o=>persona(o.t,Object.assign({tipo:'tipo',sinBigote:1,camisa:'#2F6E9E',pantalon:'#E9E2D0',sombrero:PELUCA,cuello:`<path d="M-30 -446L0 -400L30 -446Z" fill="#fff" ${ST}/>`},o));
+// inodoro de costado: origen en el piso, centro de la taza
+function inodoro(t,s,oro=0){const c=oro?AMA:'#fff';return G(0,0,s,0,`<rect x="40" y="-380" width="150" height="230" rx="22" fill="${c}" ${ST}/><rect x="60" y="-410" width="110" height="40" rx="12" fill="${c}" ${ST}/><path d="M-170 -170H190Q196 -60 90 -30L70 0H-50L-70 -40Q-170 -70 -170 -170Z" fill="${c}" ${ST}/><path d="M-176 -186H120Q130 -170 120 -160H-176Q-186 -173 -176 -186Z" fill="${oro?'#E8A400':'#E3E8EE'}" ${ST}/>${oro?`<circle cx="115" cy="-280" r="30" fill="${ROJO}" ${ST}/><path d="M60 -150Q20 -100 -20 -110" stroke="#E8A400" stroke-width="8" fill="none"/>`:''}`)}
+const chispas=(t,cx,cy,r,n=7)=>{let w='';for(let k=0;k<n;k++){const u=(t*.8+rnd(k))%1,a=rnd(k+3)*6.28,s=Math.sin(Math.PI*u)*1.1;w+=G(cx+Math.cos(a)*r*(.6+rnd(k+5)*.5),cy+Math.sin(a)*r*.7,s,t*90,`<path d="M0 -30Q4 -4 30 0Q4 4 0 30Q-4 4 -30 0Q-4 -4 0 -30Z" fill="#fff" stroke="${K}" stroke-width="5"/>`)}return w};
+function cortinas(t){let w='';[-1,1].forEach(d=>{const x=d<0?0:1080;let p=`M${x} 0`;for(let k=0;k<=8;k++)p+=`L${x-d*(150+Math.sin(k*1.3+t)*16)+d*(k%2?-30:30)} ${k*240}`;p+=`L${x} 1920Z`;w+=`<path d="${p}" fill="#8E1F35" ${ST}/>`});return w+`<path d="M0 0H1080V140Q810 230 540 150Q270 230 0 140Z" fill="#B3263A" ${ST}/>`}
+function castillo(t){const tor=(x,h)=>`<rect x="${x-70}" y="${1180-h}" width="140" height="${h}" fill="#B9A98A" ${ST}/>${[0,1,2].map(k=>`<rect x="${x-70+k*52}" y="${1180-h-40}" width="36" height="40" fill="#B9A98A" ${ST}/>`).join('')}`;
+  let w=`<path d="M-50 1260Q540 1080 1130 1260V1950H-50Z" fill="#7FA35B" ${ST}/>`+tor(320,380)+tor(760,380)+`<rect x="320" y="880" width="440" height="300" fill="#CDBE9E" ${ST}/>${[0,1,2,3,4,5,6,7].map(k=>`<rect x="${330+k*55}" y="840" width="36" height="40" fill="#CDBE9E" ${ST}/>`).join('')}<path d="M480 1180V1060Q540 990 600 1060V1180Z" fill="#5A3A28" ${ST}/>${[420,660].map(x=>`<rect x="${x-18}" y="950" width="36" height="60" rx="18" fill="${K}"/>`).join('')}`;
+  const fl=(u,v)=>[u*210,v*140+Math.sin(u*5-t*5)*10*u];let f='';for(let i=0;i<2;i++);let d='';for(let k=0;k<=10;k++){const[a,b]=fl(k/10,0);d+=(k?'L':'M')+a+' '+b}for(let k=10;k>=0;k--){const[a,b]=fl(k/10,1);d+='L'+a+' '+b}
+  let cx='',cy='';for(let k=0;k<=10;k++){const[a,b]=fl(k/10,.5);cx+=(k?'L':'M')+a+' '+b}for(let k=0;k<=6;k++){const[a,b]=fl(.42,k/6);cy+=(k?'L':'M')+a+' '+b}
+  w+=G(560,640,1,0,`<rect x="-12" y="-10" width="12" height="320" fill="#9AA3B5" ${ST}/><path d="${d}Z" fill="#fff" ${ST}/><path d="${cx}" stroke="#C8323C" stroke-width="30" fill="none"/><path d="${cy}" stroke="#C8323C" stroke-width="30" fill="none"/><path d="${d}Z" fill="none" ${ST}/>`);
+  return w}
+// corte del baño: el caño recto (curva 0) o con sifón (curva 1); nivel del agua en la curva 0..1; olor sube (modo 1) o rebota (modo 2)
+function seccion(t,curva,nivel,modo,t0){let w=`<rect width="1080" height="1920" fill="#CFE6F2"/><rect y="1000" width="1080" height="920" fill="#8E6A4A"/>`;for(let k=0;k<60;k++)w+=`<circle cx="${rnd(k)*1080}" cy="${1040+rnd(k+70)*860}" r="${4+rnd(k+9)*7}" fill="#6E4F35"/>`;
+  w+=`<path d="M0 1000H1080" ${ST}/><rect y="1520" width="1080" height="170" fill="#4A3A2A" ${ST}/><path d="${olas(t,1600,8,0,0,1080)}V1690H0Z" fill="#6B5A2E"/>`;
+  w+=`<text x="900" y="1660" font-size="44" text-anchor="middle" fill="#fff" opacity="${t0?cl((t-t0)*4):1}">CLOACA</text>`;
+  const d=curva?'M520 990V1080Q520 1220 620 1220Q720 1220 720 1080Q720 1020 780 1020Q840 1020 840 1100V1530':'M520 990V1530';
+  w+=`<path d="${d}" fill="none" stroke="${K}" stroke-width="96" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#E3E8EE" stroke-width="72" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#C5CEDA" stroke-width="40" stroke-linejoin="round"/>`;
+  if(curva&&nivel>0){const y=lerp(1250,1075,nivel);w+=`<defs><clipPath id="nv"><rect x="0" y="${y+Math.sin(t*5)*3}" width="1080" height="400"/></clipPath></defs><path d="M520 1060V1080Q520 1220 620 1220Q720 1220 720 1080V1060" fill="none" stroke="${AGUA}" stroke-width="44" clip-path="url(#nv)"/>`}
+  w+=G(540,1000,1.25,0,`<path d="M-150 -170H170Q176 -60 70 -30L50 0H-50L-70 -40Q-150 -70 -150 -170Z" fill="#fff" ${ST}/><path d="M-110 -160Q-100 -60 -16 -40H16" fill="none" stroke="#9AA3B5" stroke-width="10"/>`);
+  if(modo==1){const x=curva?840:520;for(let k=0;k<4;k++){const u=(t*.5+k/4)%1;w+=olor(t,x+(k%2?10:-10),1540-u*620,.9,1,60,k*.3).replace(/opacity="[^"]*"/g,`opacity="${Math.sin(Math.PI*u)}"`)}w+=olor(t,540,800,1.1,3,260)}
+  if(modo==2){for(let k=0;k<4;k++){const u=(t*.6+k/4)%1,y=u<.6?1540-u/.6*360:1180+(u-.6)/.4*360;w+=olor(t,840,y,.85,1,50,k*.3).replace(/opacity="[^"]*"/g,`opacity="${Math.sin(Math.PI*u)}"`)}}
+  return w}
+const PL=[
+ {t0:0,dib:(tl,t)=>{ // gancho: el inodoro de la reina
+   let w=fondo('#8E5BD0','#3A1E66',860)+rayos(t,620,960,'#FFD93B',.15)+cortinas(t);
+   w+=G(640,1420,1.45,0,inodoro(t,1,1).replace('translate(0 0)',''))+chispas(t,660,1080,330);
+   w+=REINA({t,x:330,y:1560,s:1.02,der:[170,-470+Math.sin(t*3)*8],mira:10,ceja:-6,habla:0});
+   return `<g transform="${camP(t,tl,{z0:1.02,z1:1.08,d:2.8,c:[540,1060],g:[2.01]})}">${w}</g>`}},
+ {t0:2.76,tr:'corte',dib:(tl,t)=>{ // ... y tenía un problema asqueroso
+   const v=pr(t,3.37,3.9);let w=fondo(v>0?'#C6E07A':'#8E5BD0',v>0?'#55802A':'#3A1E66',900)+cortinas(t);
+   w+=G(700,1500,1.6,0,inodoro(t,1,1))+olor(t,640,1170,1.4,4,520)+olor(t+.5,720,1120,1.1,3,460)+moscas(t,640,950,170,4);
+   w+=REINA({t,x:330,y:1600,s:1.1,izq:[-10,-524],cerrados:1,ceja:-16,cab:-6});
+   return `<g transform="${camP(t,tl,{z0:1,z1:1.06,d:2.3,c:[540,1100],g:[4.03]})}">${w}</g>`}},
+ {t0:5.04,tr:'whip',dib:(tl,t)=>{ // Inglaterra, año 1596
+   let w=fondo('#FBE3B0','#D9A75C',800)+rayos(t,540,820,'#fff',.16)+castillo(t);
+   w+=sello(t,6.43,540,1360,'1596',ROJO,-8,170);
+   w+=peliVieja(t);
+   return `<g transform="${camP(t,tl,{z0:1,z1:1.07,d:3.2,c:[540,1000],g:[5.11,6.43],a:.07})}">${w}</g>${nombre(t,5.2,8.1,'INGLATERRA','',560)}`}},
+ {t0:8.24,tr:'whip',dib:(tl,t)=>{ // John Harington le instala a la reina un inodoro con descarga
+   let w=fondo('#F2E4C8','#C7A878',900);for(let x=0;x<1080;x+=135)w+=`<rect x="${x}" y="480" width="125" height="760" fill="#fff" opacity=".12"/>`;
+   w+=`<rect x="-20" y="1240" width="1120" height="700" fill="#9C6B43" ${ST}/>${[1320,1420,1520].map(y=>`<path d="M-20 ${y}H1100" stroke="#86593A" stroke-width="7"/>`).join('')}`;
+   const ti=pr(t,11.51,11.75), ca=t>11.6?pr(t,11.6,12.3):0;
+   w+=`<rect x="555" y="620" width="190" height="150" rx="14" fill="#B07A4A" ${ST}/><path d="M650 770V1010" stroke="${K}" stroke-width="40"/><path d="M650 770V1010" stroke="#C5CEDA" stroke-width="22"/><path d="M735 700L${770+ti*0} ${860+ti*60}" stroke="${K}" stroke-width="6" stroke-dasharray="14 8"/><circle cx="770" cy="${870+ti*60}" r="16" fill="${AMA}" ${ST}/>`;
+   if(ca>0&&ca<1)w+=`<path d="M650 ${780+ca*200}V${Math.min(1010,780+ca*400)}" stroke="${AGUA}" stroke-width="16" stroke-linecap="round"/>`+[0,1,2,3,4].map(k=>gotaP(560+k*45+Math.sin(k)*10,1060-Math.sin(Math.PI*ca)*90*(1+k%2*.4),12,AGUA)).join('');
+   w+=G(600,1300,1.05,0,inodoro(t,1,1));
+   w+=JOHN({t,x:250,y:1520,s:.92,der:t>11.4?[lerp(150,500,io(pr(t,11.3,11.55))),lerp(-380,-700+ti*-60,io(pr(t,11.3,11.55)))]:[150,-380],mira:8,habla:0});
+   w+=REINA({t,x:900,y:1520,s:.82,mira:-12,ceja:t>11.6?-12:0});
+   return `<g transform="${camP(t,tl,{z0:1,z1:1.05,d:4.3,c:[560,1150],g:[10.16],a:.08})}">${w}</g>${nombre(t,8.35,10.0,'JOHN HARINGTON','AHIJADO DE LA REINA',560)}${nombre(t,10.05,12.5,'REINA ISABEL I','INGLATERRA · 1596',560)}`}},
+ {t0:12.55,tr:'iris',o:[540,900],dib:(tl,t)=>{ // el olor de la cloaca volvía para arriba
+   let w=seccion(t,0,0,t>13.8?1:0,13.37)+(t>13.37?'':'');
+   if(t>13.88)w+=flecha(380,1400,380,1050,'#8CCB3F',22)+flecha(700,1400,700,1050,'#8CCB3F',22);
+   w+=pop(t,14.65,880,820,`<circle r="70" fill="${ROJO}" ${ST}/><path d="M-28 -28L28 28M28 -28L-28 28" stroke="#fff" stroke-width="16" stroke-linecap="round"/>`);
+   return `<g transform="${camP(t,tl,{z0:1,z1:1.05,d:2.7,c:[540,1150],g:[13.37,14.65],a:.06})}">${w}</g>`}},
+ {t0:15.28,tr:'whipV',dib:(tl,t)=>{ // casi 180 años después
+   let w=fondo('#FFD27A','#E08E2B',860)+rayos(t,540,880,'#fff',.15);const y=contador(t,15.45,16.75,1596,1775);
+   for(let k=0;k<5;k++){const u=((t-15.45)*8-k*.2)%1;if(t>15.45&&t<16.9&&u>0)w+=G(540+u*500,840-u*300+u*u*500,1.1,u*120,`<rect x="-150" y="-60" width="300" height="230" rx="16" fill="#fff" opacity="${1-u}" ${ST}/>`)}
+   w+=G(540,900,1.3,0,calendario(t,0,0,1,String(y)))+pop(t,15.71,540,640,`<rect x="-190" y="-62" width="380" height="124" rx="30" fill="${K}"/><text y="30" font-size="76" text-anchor="middle" fill="${AMA}">+180</text>`);
+   return `<g transform="${camP(t,tl,{z0:1,z1:1.05,d:2,c:[540,960],g:[15.71],a:.08})}">${w}</g>`}},
+ {t0:17.31,tr:'whip',dib:(tl,t)=>{ // Alexander Cumming le agrega una curva al caño
+   const b=io(pr(t,18.95,19.4));let w=fondo('#A8D8F0','#3E7FB8',900)+rayos(t,540,900,'#fff',.12);
+   w+=`<rect x="-20" y="1380" width="1120" height="600" fill="#6E7F99" ${ST}/>`;
+   const p0=`M560 800V1300`, p1=`M560 800V940Q560 1080 660 1080Q760 1080 760 940Q760 880 820 880Q880 880 880 960V1300`;
+   const yy=k=>lerp(800+k*62.5,0,0);
+   // el caño se curva: interpola entre recto y sifón por puntos
+   const P=[[560,800],[560,940],[600,1060],[660,1080],[720,1060],[760,940],[790,885],[850,890],[880,960],[880,1300]], Q=P.map((p,k)=>[560,800+k*55.5]);
+   const pts=P.map((p,k)=>[lerp(Q[k][0],p[0],b),lerp(Q[k][1],p[1],b)]);let d='M'+pts[0].join(' ');for(let k=1;k<pts.length-1;k++){const m=[(pts[k][0]+pts[k+1][0])/2,(pts[k][1]+pts[k+1][1])/2];d+=`Q${pts[k][0]} ${pts[k][1]} ${m[0]} ${m[1]}`}d+='L'+pts[pts.length-1].join(' ');
+   w+=`<path d="${d}" fill="none" stroke="${K}" stroke-width="84" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#E3E8EE" stroke-width="60" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#fff" stroke-width="14" opacity=".7" transform="translate(-12 0)"/>`;
+   w+=ALEX({t,x:300,y:1560,s:1,izq:[-160,-330],der:[lerp(140,230,b),lerp(-380,-430,b)],mira:12,miraY:4,ceja:b>0?-8:0});
+   w+=etiqueta(t,20.0,780,1180,'SIFÓN',TEAL,'').replace(/^/, '');
+   return `<g transform="${camP(t,tl,{z0:1,z1:1.05,d:2.8,c:[560,1050],g:[19.05],a:.1})}">${w}</g>${nombre(t,17.4,20.0,'ALEXANDER CUMMING','INVENTOR · 1775',560)}`}},
+ {t0:20.08,tr:'iris',o:[640,1150],dib:(tl,t)=>{ // la curva guarda agua y tapa el olor
+   const nv=out(pr(t,21.9,22.7));let w=seccion(t,1,nv,t>23.6?2:0,0);
+   w+=etiqueta(t,20.44,620,1330,'SIFÓN',TEAL,'');
+   if(t>22.3)w+=flecha(380,1150,500,1150,AGUA,18);
+   w+=pop(t,24.18,900,1180,`<circle r="70" fill="${VERDE}" ${ST}/><path d="M-30 2L-8 26L32 -24" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>`);
+   return `<g transform="${camP(t,tl,{z0:1,z1:1.06,d:4.6,c:[620,1150],g:[22.33,23.82],a:.07})}">${w}</g>`}},
+ {t0:24.73,tr:'whip',dib:(tl,t)=>{ // la rejilla que no usás
+   const ev=pr(t,26.4,28.9), ol=t>27.35;let w=`<rect width="1080" height="1920" fill="#D8EEF5"/>`;for(let x=0;x<1080;x+=120)for(let y=480;y<1140;y+=120)w+=`<rect x="${x+6}" y="${y+6}" width="108" height="108" rx="8" fill="#fff" opacity=".5"/>`;
+   w+=`<rect y="1140" width="1080" height="780" fill="#8E6A4A"/><rect y="1120" width="1080" height="40" fill="#E9EEF3" ${ST}/>`;
+   w+=`<rect x="610" y="1160" width="260" height="240" rx="20" fill="#C5CEDA" ${ST}/><path d="M640 1160V1350Q640 1380 670 1380H810Q840 1380 840 1350V1160" fill="#E3E8EE" ${ST}/>`;
+   const y=lerp(1220,1372,ev);if(ev<1)w+=`<rect x="652" y="${y}" width="176" height="${1372-y}" rx="8" fill="${AGUA}"/>`;
+   if(t>26.4&&ev<1)w+=vapor(t,740,y-10,3,120,.7,'#fff');
+   if(ev>=1)w+=`<path d="M670 1372L700 1350L720 1372L750 1346L780 1372" fill="none" stroke="#6E4F35" stroke-width="6"/>`;
+   w+=`<rect x="640" y="1112" width="200" height="26" rx="8" fill="#9AA3B5" ${ST}/>${[0,1,2,3].map(k=>`<path d="M${672+k*40} 1116V1134" stroke="${K}" stroke-width="7"/>`).join('')}`;
+   if(t>26.4)w+=`<g opacity="${pr(t,26.4,26.7)}"><path d="M600 1112L740 980L880 1112M740 980V1112M640 1060Q740 1010 840 1060M670 1090Q740 1050 810 1090" fill="none" stroke="#fff" stroke-width="5"/></g>`;
+   if(ol)w+=olor(t,740,1110,1.2,3,420)+moscas(t,740,900,140,2);
+   w+=persona(t,{x:330,y:1640,s:1.05,tipo:'tipo',mira:ol?10:6,miraY:ol?10:4,ceja:ol?-16:0,cerrados:ol&&t>28.6,izq:ol?[-10,-526]:[-160,-320]});
+   w+=t>28.88?etiqueta(t,28.88,740,1480,'¡SE SECÓ!',ROJO,''):'';
+   return `<g transform="${camP(t,tl,{z0:1,z1:1.06,d:4.5,c:[560,1150],g:[25.67,27.41],a:.07})}">${w}</g>`}},
+ {t0:29.3,tr:'iris',o:[620,1150],dib:(tl,t)=>{ // ¿vos sabías?
+   let w=fondo('#5FD0C1','#0E5E5A',820)+rayos(t,540,820,'#fff',.12);
+   w+=pop(t,29.4,540,810,`<circle r="200" fill="#fff" ${ST}/><path d="M-90 -120V-40Q-90 70 0 70Q90 70 90 -40Q90 -90 130 -90" fill="none" stroke="${K}" stroke-width="56" stroke-linecap="round"/><path d="M-90 -120V-40Q-90 70 0 70Q90 70 90 -40Q90 -90 130 -90" fill="none" stroke="#C5CEDA" stroke-width="36" stroke-linecap="round"/><path d="M-90 -20Q-90 70 0 70Q90 70 90 -20" fill="none" stroke="${AGUA}" stroke-width="26"/>`,.8);
+   w+=voto(t,30.0,300,1050,'SÍ, SABÍA',TEAL,.92)+voto(t,30.73,780,1050,'NI IDEA',ROJO,.92);
+   w+=pop(t,31.0,540,590,`<rect x="-260" y="-56" width="520" height="112" rx="56" fill="${AMA}" ${ST}/><text y="24" font-size="62" text-anchor="middle" fill="${K}">COMENTÁ</text>`);
+   return `<g transform="${camP(t,tl,{z0:1,z1:1.03,d:4,c:[540,900]})}">${w}</g>`}}];
+REEL={dur:33.4,dibujar(t){
+  return montaje(t,PL)+cabecera(2,['¿Quién inventó el inodoro','*y por qué tiene una curva?*'])+subs(t,GR,{hl:HL})+seguinos(t,VOZ_FIN+.45,1300)}};
+arrancar();</script></body></html>

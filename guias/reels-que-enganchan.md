@@ -51,3 +51,21 @@ Instalada a mano para Linux (el instalador es de Mac/Windows): `npm ci`, Python 
 `instalar/requirements.txt`, `remotion.config.ts` apuntando al Chromium de `/opt/pw-browsers` y el atajo
 `./curiosidades`. La red del entorno permite Hugging Face (modelo Whisper) y `yss.ale-ferr.com`.
 La música de la plantilla es CC BY 4.0: el crédito va en la descripción (lo pone el `.txt`).
+
+## Reglas que suman las skills instaladas (30/12)
+
+Sacadas de `hyperframes` (`references/types/vertical.md`, `motion.md`, `captions.md`, `types/explainer.md`) y de
+`motion-design`. Se aplicaron en los reels 13–15 de Catoira (motor `clientes/catoira/reel/curio.js`).
+
+- **Cuadro 0 = gancho.** Nunca arranca en negro ni con un fundido: el primer cuadro ya muestra el problema.
+- **Zona segura del celular:** el texto va entre y 288 y y 1248 y entre x 120 y x 960; abajo de y 1248 lo tapan
+  la descripción y los botones de Instagram.
+- **Subtítulos de 1–3 palabras** que cortan en las pausas de 150 ms o más; las palabras clave en otro color.
+- **Transiciones con motivo, 3–5 tipos por video:** barrido (0,2 s con desenfoque horizontal), iris (de un objeto
+  al plano nuevo), corte con asentado (el plano nuevo entra un 7 % más grande y se acomoda) y barrido vertical.
+- **Entradas que desaceleran con un rebote chico** (10–20 %) y **salidas más cortas** que las entradas (40–50 %).
+- **El título que ya llegó queda quieto** (sin latir ni respirar); lo que se mueve es el fondo y la cámara.
+- **Silencio antes del remate:** la música se corta 0,15–0,5 s y vuelve con el golpe.
+- **Tres capas de movimiento:** principal (lo que cuenta la historia), secundaria (etiquetas, flechas) y ambiente
+  (rayos que giran, vapor, moscas).
+- **Cierre en una sola idea** y con una acción: votar en comentarios ("Comentá") y seguir la cuenta.

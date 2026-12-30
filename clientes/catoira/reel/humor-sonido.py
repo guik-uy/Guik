@@ -1,10 +1,10 @@
-"""Sonido de los reels de humor r07 a r12: voces reales de ElevenLabs (una toma por personaje, audio/rXX-voz-*.mp3)
+"""Sonido de los reels de humor r07 a r12 y de curiosidades r13 a r15 (narrador Rafi, audio/rXX-voz.json de curiosidades-voz.py): voces reales de ElevenLabs (una toma por personaje, audio/rXX-voz-*.mp3)
 y el maullido (audio/sfx/miau.mp3); música y efectos sintetizados acá más pop y whoosh del banco. Sin derechos de terceros.
 Los diálogos siguen también en globos, así se entiende sin sonido. Imprime las ventanas de boca para boca(t, …) de cada HTML.
-Uso (Windows): python humor-sonido.py r07-yerba|r08-cinco-minutos|r09-vecino|r10-documental|r11-bajo-control|r12-humedad [--solo-audio]  ->  <nombre>-final.mp4 (-14 LUFS)"""
+Uso (Windows): python humor-sonido.py r07-yerba|r08-cinco-minutos|r09-vecino|r10-documental|r11-bajo-control|r12-humedad|r13-canilla|r14-inodoro|r15-remolino [--solo-audio]  ->  <nombre>-final.mp4 (-14 LUFS)"""
 import numpy as np, subprocess, sys, os, json, re, wave
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-NOM=sys.argv[1]; R=NOM[:3]; SR=48000; DUR={'r07':22,'r08':22.4,'r09':22.6,'r10':23,'r11':23.6,'r12':22.5}[R]; N=int(SR*DUR); rng=np.random.default_rng(int(R[1:]))
+NOM=sys.argv[1]; R=NOM[:3]; SR=48000; DUR={'r07':22,'r08':22.4,'r09':22.6,'r10':23,'r11':23.6,'r12':22.5,'r13':32.8,'r14':33.4,'r15':29.2}[R]; N=int(SR*DUR); rng=np.random.default_rng(int(R[1:]))
 bus={k:np.zeros((N,2)) for k in('mus','fx','voz')}
 def pon(b,t,x,g=1.,pan=0.):
     i=int(t*SR)
@@ -63,6 +63,44 @@ def subida(t,pato=1): # sube el líquido, entran los textos del cierre
 def fin(t0,pato=1):
     pops(t0+.1,t0+.22,t0+.34,t0+.85)
     if pato: pon('fx',t0+1.6,cuac(),.24,-.2); pon('fx',t0+1.8,cuac(1050,.2),.24,-.2)
+
+# --- curiosidades (r13-r15): pizzicato curioso, barridos en cada transición, golpe en los sellos, la música se corta antes del remate
+MUTE=[]
+def groove(a,b,CH,B,g=.2,tres=0):
+    k=int(np.ceil(a/B)); n=6 if tres else 8
+    while k*B<b-.05:
+        t=k*B; ba,ac=CH[k//n%len(CH)]; i=k%n
+        if tres:
+            if i in(0,): pon('mus',t,tuba(ba,.3),g*1.6)
+            if i in(2,4): [pon('mus',t,P(m,.5),g*.55,(-.3,0,.3)[j]) for j,m in enumerate(ac)]
+            if i==5: pon('mus',t,P(ac[-1]+2,.4),g*.6,.3)
+        else:
+            if i==0: pon('mus',t,tuba(ba,.24),g*1.6)
+            if i==4: pon('mus',t,tuba(ba+7,.24),g*1.4)
+            if i in(2,6): [pon('mus',t,P(m,.45),g*.5,(-.3,0,.3)[j]) for j,m in enumerate(ac)]
+            if i==7: pon('mus',t,P(ac[0]+(2 if k//8%2 else -1),.35),g*.55,.35)
+            if i%2: pon('mus',t,chas(),g*.18,.4)
+        k+=1
+def golpes(*ts): [pon('fx',t-.01,golpe(.45,62),.5) for t in ts]
+def boing(t,g=.3): d=.5; s=tt(d); pon('fx',t,norm(np.sin(2*np.pi*np.cumsum(220*(1+.5*np.sin(2*np.pi*14*s)*np.exp(-s*5))*(1+.6*s))/SR)*np.exp(-s*5)),g)
+def buzzer(t,g=.22): d=.38; s=tt(d); w=np.sign(np.sin(2*np.pi*150*s))+np.sign(np.sin(2*np.pi*156*s)); pon('fx',t,norm(banda(w,80,2500))*np.minimum(1,s/.01)*np.minimum(1,(d-s)/.03),g)
+def ding(t,ms=(84,91),g=.3): [pon('fx',t+j*.07,P(m,.9),g) for j,m in enumerate(ms)]
+def zumbido(a,b,g=.06):
+    s=tt(b-a); f=210*(1+.06*np.sin(2*np.pi*3.1*s)+.04*np.sin(2*np.pi*7.3*s)); w=np.sign(np.sin(2*np.pi*np.cumsum(f)/SR))*(.6+.4*np.sin(2*np.pi*1.3*s)**2)
+    pon('fx',a,norm(banda(w,150,3000))*np.minimum(1,s/.15)*np.minimum(1,(b-a-s)/.2),g,.3)
+def agua(a,b,g=.1,lo=250,hi=4000):
+    s=tt(b-a); x=norm(ruido(b-a,lo,hi))[:len(s)]*(1+.35*np.sin(2*np.pi*6.5*s+rng.uniform(0,6)))
+    pon('fx',a,x*np.minimum(1,s/.1)*np.minimum(1,(b-a-s)/.2),g)
+def burbujas(a,b,g=.13,dens=14):
+    for _ in range(int((b-a)*dens)): f=rng.uniform(380,900); pon('fx',rng.uniform(a,b),gota(f*1.8,f,.07),g,rng.uniform(-.5,.5))
+def hojas(a,b,per=.12,g=.12):
+    t=a
+    while t<b: s=tt(.05); pon('fx',t,ruido(.05,1500,7000)[:len(s)]*np.exp(-s*70),g,rng.uniform(-.3,.3)); t+=per
+def sube(t,m0=70,m1=84,d=.45,g=.12): pon('fx',t,silbido(m0,m1,d),g)
+def baja(t,g=.3): [pon('mus',t+j*.22,tuba(m,.3 if j<2 else .7),g) for j,m in enumerate((46,45,44,43))]
+def chispas_s(a,b,g=.12):
+    for _ in range(int((b-a)*5)): pon('fx',rng.uniform(a,b),P(int(rng.choice([91,93,96,98])),.5),g,rng.uniform(-.6,.6))
+def iris(*ts): [pon('fx',t,silbido(76,88,.18),.07) for t in ts]
 
 if R=='r07': # detective: bajo caminante en la menor, clarinete y chasquido
     B=.3; BA=[45,48,52,51,50,53,57,56]; ME={0:69,3:72,4:71,6:68,8:69,11:76,12:75,14:71}
@@ -222,6 +260,46 @@ elif R=='r12': # programa de concursos: tema saltarín que sube por tipo, cortin
     mirada(15.95); subida(18.15); fin(19.15); tema(19.2,22.0,0,2); acorde(22.05,(65,69,72,77,89),.45,41)
 # --- voces reales (ElevenLabs, eleven_v4, 29/12): cada frase va en su lugar, x1,1 como en el 06
 # (archivo, desde, hasta en la toma original, cuándo entra en el reel, ganancia, semitonos: 0 = igual, None = sin acelerar)
+elif R=='r13': # canilla: pizzicato en Do, chorro hirviendo, lamparita, calendario y sello
+    CH=[(48,(64,67,72)),(45,(64,69,72)),(41,(65,69,72)),(43,(62,67,71))]; B=.3
+    groove(0,14.95,CH,B); groove(15.3,32.0,CH,B); acorde(32.05,(60,64,67,72,84)); MUTE.append((14.7,14.95))
+    agua(0,2.1,.07,2500,9000); pops(.15,1.28)                                            # manos que chisporrotean
+    barrido(2.09,8.2,17.41,25.12); barrido(20.02); pon('fx',2.55,chas(.03),.4); agua(2.75,4.95,.08)   # la monocomando
+    pops(3.65,4.31); iris(4.99,15.8,27.61); golpes(5.42); pops(5.45); pon('fx',7.12,who,.25); pops(7.18)
+    pops(8.5,11.0,11.74); pon('fx',11.74,chas(.05),.3)                                 # Al Moen, fría y caliente
+    pon('fx',12.4,golpe(.3,90),.35); agua(12.6,15.7,.1,300,5000); agua(12.6,15.7,.05,3000,9000); sube(13.3,62,86,1.0,.08)
+    golpes(14.95); boing(14.97,.26)                                                    # ¡AY!
+    ding(16.74); pon('fx',17.48,who,.2); burbujas(18.92,19.9); pops(18.09,18.2,19.61)  # plano: una palanca que mezcla
+    hojas(20.3,21.6); tictac(20.3,21.7,.25); pops(20.8)                                # diez años
+    pon('fx',21.85,golpe(.3,80),.35); golpes(23.47); pops(23.5,23.62,23.74,23.9)       # sale a la venta en 1947
+    for j,t in enumerate(np.linspace(25.9,27.2,9)): pon('fx',t,P(72+(0,2,4,7,9,12,14,16,19)[j],.5),.2,rng.uniform(-.5,.5))
+    pops(26.46,26.97,28.6,28.84,29.75,30.02,30.3); pon('fx',30.95,who,.3); pops(31.0)
+elif R=='r14': # inodoro: minué en Re menor, fanfarria de la reina, moscas, descarga, curva y tapón de agua
+    CH=[(38,(62,65,69)),(36,(60,64,67)),(34,(58,62,65)),(33,(61,64,69))]; B=.32
+    for j,(m,d) in enumerate(((67,.16),(72,.16),(76,.16),(79,.6))): pon('mus',.05+j*.17,clari(m,d),.2); pon('mus',.05+j*.17,P(m,.6),.2)
+    groove(.8,14.4,CH,B,tres=1); groove(14.9,32.6,CH,B,tres=1); acorde(32.65,(62,65,69,74,86),b=38); MUTE.append((14.4,14.65))
+    chispas_s(0,2.7); pon('fx',2.74,golpe(.3,90),.35); zumbido(2.8,5.0); baja(4.03,.28)
+    barrido(5.04,8.24,17.31,24.73); barrido(15.28); pon('fx',5.1,who,.2); golpes(6.43); pops(5.2)
+    barrido(8.35,10.05); pon('fx',11.51,chas(.04),.45); agua(11.6,12.5,.16,200,3500); burbujas(11.7,12.4,.12,20)    # cadena y descarga
+    iris(12.55,20.08,29.3); pops(13.37); sube(13.88,64,80,.6,.11); buzzer(14.65)                                  # el olor vuelve
+    hojas(15.45,16.8,.1); tictac(15.45,16.8,.2); pops(15.71)
+    barrido(17.4); sube(18.95,74,62,.45,.08); pon('fx',19.05,clang(1.2)[:int(.5*SR)]*np.linspace(1,0,int(.5*SR)),.25); pops(20.0)
+    pops(20.44); agua(21.9,22.8,.08,300,3000); burbujas(21.9,22.8,.1); barrido(22.3); boing(23.82,.18); ding(24.18,(84,88))
+    agua(26.4,28.9,.03,2000,8000); zumbido(27.4,29.2,.045); pops(28.88); baja(28.95,.22)
+    pops(30.0,30.73,31.0); pon('fx',31.6,who,.3); pops(31.65)
+elif R=='r15': # remolino: pizzicato misterioso en La menor, agua girando, globo, huracanes, sello de MITO
+    CH=[(45,(64,69,72)),(41,(65,69,72)),(38,(62,65,69)),(40,(64,68,71))]; B=.3
+    groove(0,21.75,CH,B); groove(22.04,28.4,CH,B); acorde(28.45,(57,60,64,69,81),b=33); MUTE.append((21.75,22.04))
+    agua(0,3.8,.09,120,1200); burbujas(.2,3.7,.08,6); pops(.12,3.05,3.12)
+    pon('fx',3.77,golpe(.3,90),.35); pops(3.82,3.86,4.6); tictac(3.9,5.15,.25)
+    barrido(5.18,8.77,17.28,22.63); barrido(8.77); pon('fx',6.27,who,.18); pops(6.3)
+    pon('fx',7.58,golpe(.3,90),.35); golpes(8.11)
+    pon('fx',9.42,who,.28); pon('fx',9.6,who,.22); agua(9.42,13.3,.05,300,2500); pops(11.02,12.94); barrido(11.02,12.94)
+    iris(13.4,25.76); pops(14.6); pon('fx',15.54,P(96,.4),.25); pops(16.85); baja(16.9,.2)
+    ding(17.62,(79,84,88)); pon('fx',17.9,golpe(.2,140),.25); barrido(18.41); agua(19.85,21.1,.12,250,3500); burbujas(19.9,21.0,.1)
+    pon('fx',21.16,golpe(.3,90),.3); barrido(21.9); golpes(22.04); buzzer(22.06,.18)
+    for k in range(6): barrido(24.7+k*.55)
+    pops(26.0,26.27,26.6); pon('fx',27.2,who,.3); pops(27.25)
 # Bigote: Claudiio Antoci (hVXoK5zuQfMOQB7NrIFY). Abuela: Gladys (eTpsK4oNOlqbgrysCAFj). Nene: Delfina (1109HrZokF5kFYLOwVM4),
 # subida 4 semitonos para que suene a nene. Gato: efecto de sonido (eleven_text_to_sound_v3).
 VOCES={'r07':[('r07-voz-abuela',0,1.2,5.75,1,0),('r07-voz-nene',.06,1.45,8.2,1,4),('sfx/miau',.18,1.2,11.45,.75,None),
@@ -237,6 +315,8 @@ VOCES={'r07':[('r07-voz-abuela',0,1.2,5.75,1,0),('r07-voz-nene',.06,1.45,8.2,1,4
        'r11':[('r11-r12-voz-bigote',.1,2.42,10.3,1,0,{'tel':1}),('r11-r12-voz-abuela',.05,2.5,16.0,1,0,{'tel':1}),('sfx/miau',.18,1.2,19.05,.7,None)],
        'r12':[('r11-r12-voz-bigote',3.72,4.94,4.3,1,0),('r12-voz-nene',.06,1.53,7.9,1,4),('r11-r12-voz-abuela',4.23,5.93,12.1,1,0),
               ('sfx/miau',.18,1.2,16.36,.75,None)]}
+for _r in('r13','r14','r15'):
+    if os.path.exists(f'audio/{_r}-voz.json'): VOCES[_r]=[tuple(x) for x in json.load(open(f'audio/{_r}-voz.json'))]   # narrador Rafi (txi9LWuE8tUdrmjnPriY)
 def toma(f,st,o):
     tp=o.get('tempo',1.1)
     if st is None: af='anull'
@@ -258,6 +338,7 @@ for f,a,b,t0,g,st,*o in VOCES[R]:
         else: i+=1
     FRASES.append((f,t0,t0+len(y)/SR)); print('boca',f.split('-')[-1],v)
 # --- mezcla: la música (y un poco los efectos) bajan solos cuando hablan
+for a,b in MUTE: i,j=int(a*SR),int(b*SR); q=int(.03*SR); bus['mus'][i:j]*=0; bus['mus'][i-q:i]*=np.linspace(1,0,q)[:,None]
 env=np.abs(bus['voz']).max(1); q=int(.2*SR); env=np.convolve(env,np.ones(q)/q,'same'); duck=1-.82*np.clip(env/.05,0,1); duckfx=1-.65*np.clip(env/.05,0,1)
 resto=bus['mus']*.62*duck[:,None]+bus['fx']*.9*duckfx[:,None]
 def bnd(x): return banda(x.mean(1),1000,4000)
