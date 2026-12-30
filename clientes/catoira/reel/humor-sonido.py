@@ -144,7 +144,7 @@ elif R=='r08': # polca apurada que sube un tono por escena
     tictac(0,3.2); gotas(0,3.2,1,.5,.42)
     for c in C[1:4]:
         for k in range(14): s=tt(.03); pon('fx',c+k*.05,norm(np.sin(2*np.pi*(1500+k*60)*s)*np.exp(-s*200)),.2,-.5) # el reloj corre
-    barrido(*C[1:]); pops(.05,4.22,7.52,10.62,16.12); mirada(2.2,5.6,9.0,12.3,15.0)
+    barrido(*C[1:]); pops(.05,4.22,7.52,10.62,15.42); mirada(2.2,5.6,9.0,12.3,15.0)
     for k in range(8): pon('fx',3.6+k*.07,clang(rng.uniform(1.4,2.6))[:int(.25*SR)]*np.linspace(1,0,int(.25*SR)),.13,rng.uniform(-.6,.2))
     pon('fx',6.6,golpe(.7,60),.75); s=tt(.8); pon('fx',6.65,norm(ruido(.8,200,3500)[:len(s)]*np.exp(-s*5)),.3)
     for k in range(9): pon('fx',7.0+k*.07,golpe(.12,rng.uniform(150,320)),.16,rng.uniform(-.6,.3))
@@ -229,6 +229,8 @@ elif R=='r11': # chat de la familia: ukelele tranquilo que se corta en seco cuan
     for t,yo in((.9,0),(3.3,1),(4.5,1),(6.2,0),(7.3,1),(8.3,1),(9.8,1),(12.9,0),(14.0,1),(15.6,0),(19.0,0)): (envia if yo else recibe)(t)
     for a,b in((.3,.9),(5.6,6.2),(12.3,12.9),(18.3,19.0)): tipea(a,b)
     s=tt(2.3); n=banda(banda(rng.normal(size=len(s)),300,3400),300,3400); pon('voz',10.25,norm(n)*np.minimum(1,s/.15)*np.minimum(1,(2.3-s)/.2),.2) # agua a chorros en el audio
+    for k in range(3): s=tt(.2); pon('fx',8.55+k*.32,norm(np.sin(2*np.pi*np.cumsum(900+500*k+700*s/.2+150*np.sin(2*np.pi*38*s))/SR)*np.sin(np.pi*s/.2)),.16,.25) # la pinza: ñic, ñic, ñic
+    pon('fx',9.2,golpe(.12,420),.25)
     pon('fx',14.05,golpe(.5,80),.4); s=tt(1.); pon('fx',14.05,norm(ruido(1.,200,5000)[:len(s)]*np.exp(-s*3)),.35)
     for k in range(4): pon('mus',14.4+k*.22,tuba((43,42,41,36)[k],.2 if k<3 else .7),.32)   # trombón triste
     gotas(15.0,19.4,.8,.2,.25); subida(19.45); fin(20.4); loop(20.45,23.0,.24,1); acorde(23.05,(60,64,67,72,84))
@@ -305,7 +307,7 @@ elif R=='r15': # remolino: pizzicato misterioso en La menor, agua girando, globo
 VOCES={'r07':[('r07-voz-abuela',0,1.2,5.75,1,0),('r07-voz-nene',.06,1.45,8.2,1,4),('sfx/miau',.18,1.2,11.45,.75,None),
               ('r07-voz-bigote',.40,1.42,12.95,1,0),('r07-voz-bigote',2.94,3.95,15.95,1,0)],
        'r08':[('r08-voz-bigote',0,1.45,.45,1,0),('r08-voz-bigote',2.38,4.05,4.3,1,0),('r08-voz-bigote',4.85,6.72,7.6,1,0),
-              ('r08-voz-bigote',7.38,9.36,10.7,1,0),('r08-voz-bigote',10.05,10.85,16.2,1,0)],
+              ('r08-voz-bigote',7.38,9.36,10.7,1,0),('r08-voz-creer',.42,2.28,15.5,1,0)],
        'r09':[('r09-voz-abuela',.04,1.22,1.6,1,0),('r09-voz-abuela',2.55,4.95,4.6,1,0),('r09-voz-abuela',5.7,7.0,8.2,1.15,0),
               ('r09-voz-bigote',.05,1.1,16.15,1,0)],
        # r10: el narrador va a velocidad real (tempo 1); r11: los audios del chat suenan por teléfono (tel)

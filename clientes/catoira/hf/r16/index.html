@@ -80,7 +80,7 @@
         <div id="p-mezcla" class="pill ac" style="left:560px;top:860px">Mezcla</div>
         <!-- 7.4 · poros -->
         <div id="p-poros" class="pill" style="left:270px;top:300px">Poros finitos</div>
-        <div id="p-fino" class="pill ac" style="left:170px;top:300px">Más fino → sube más</div>
+        <div id="p-fino" class="pill ac" style="left:190px;top:300px">Contra la gravedad</div>
         <!-- 11.8 · capilaridad -->
         <div id="capi" class="big"></div>
         <div id="capi-sub" class="big">el agua trepa por los poros</div>
@@ -116,7 +116,9 @@
       <audio id="fx-mez" src="assets/sfx/click-soft.mp3" data-start="5.95" data-duration="0.36" data-track-index="11" data-volume="0.4"></audio>
       <audio id="fx-cut2" src="assets/sfx/whoosh-short.mp3" data-start="6.39" data-duration="0.57" data-track-index="12" data-volume="0.4"></audio>
       <audio id="fx-poros" src="assets/sfx/pop.mp3" data-start="7.27" data-duration="0.7" data-track-index="13" data-volume="0.35"></audio>
-      <audio id="fx-fino" src="assets/sfx/click.mp3" data-start="9.55" data-duration="0.36" data-track-index="14" data-volume="0.4"></audio>
+      <audio id="fx-fino" src="assets/sfx/click.mp3" data-start="9.0" data-duration="0.36" data-track-index="14" data-volume="0.4"></audio>
+      <audio id="fx-esp1" src="assets/sfx/whoosh-short.mp3" data-start="9.95" data-duration="0.57" data-track-index="30" data-volume="0.3"></audio>
+      <audio id="fx-esp2" src="assets/sfx/whoosh-short.mp3" data-start="11.1" data-duration="0.57" data-track-index="31" data-volume="0.3"></audio>
       <audio id="fx-capi" src="assets/sfx/golpe-1.wav" data-start="11.8" data-duration="0.55" data-track-index="15" data-volume="0.4"></audio>
       <audio id="fx-cut3" src="assets/sfx/whoosh.mp3" data-start="12.71" data-duration="0.57" data-track-index="16" data-volume="0.4"></audio>
       <audio id="fx-evap" src="assets/sfx/pop.mp3" data-start="13.12" data-duration="0.7" data-track-index="17" data-volume="0.3"></audio>
@@ -177,9 +179,9 @@
 
         // 7.4 · poros
         entra("#p-poros", 7.38);
-        entra("#p-fino", 9.6);
-        sale("#p-poros", 9.45, 0.14);
-        sale("#p-fino", 11.55, 0.14);
+        entra("#p-fino", 9.05);
+        sale("#p-poros", 8.9, 0.14);
+        sale("#p-fino", 10.0, 0.1);
 
         // 11.85 · CAPILARIDAD: letra por letra, cae y queda quieta
         var capi = document.getElementById("capi");
@@ -265,7 +267,7 @@
 
       // ---------- utilidades puras ----------
       const E = (n) => gsap.parseEase(n);
-      const eOut = E("expo.out"), eIn = E("power3.in"), eIO = E("power2.inOut"), eP2o = E("power2.out"), eBack = E("back.out(1.8)");
+      const eOut = E("expo.out"), eIn = E("power3.in"), eIO = E("power2.inOut"), eP2o = E("power2.out"), eP1o = E("power1.out"), eBack = E("back.out(1.8)");
       const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
       const pr = (t, a, b) => cl((t - a) / (b - a));
       const mix = (a, b, k) => a + (b - a) * k;
@@ -387,24 +389,76 @@
       const glowM = new THREE.MeshBasicMaterial({ color: "#5fd0c1", transparent: true, opacity: 0.25, blending: THREE.AdditiveBlending, depthWrite: false });
       const glow = new THREE.Mesh(new THREE.BoxGeometry(XW1 - XW0 + 0.1, 0.3, 0.56), glowM); glow.position.copy(barrera.position); gB.add(glow);
 
-      // ================= C · adentro del ladrillo: los poros como tubitos =================
+      // ================= C · adentro del ladrillo: granitos, los poros entre ellos y el agua que trepa por esa red =================
       const XC = 80; const gC = new THREE.Group(); gC.position.x = XC; scene.add(gC);
-      const fondoC = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.ShaderMaterial({ vertexShader: `varying vec2 vU; void main(){ vU=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
-        fragmentShader: `varying vec2 vU; ${NOISE} void main(){ vec2 p=vU*12.; float n=fbm(p); float holes=smoothstep(.6,.7,fbm(p*2.2+4.)); vec3 c=mix(vec3(.28,.12,.07),vec3(.50,.24,.14),n); c=mix(c,vec3(.13,.06,.04),holes*.7); float v=1.-.7*length(vU-.5); gl_FragColor=vec4(c*v,1.); }` }));
-      fondoC.material.toneMapped = false; fondoC.position.set(0, 1.4, -2.4); gC.add(fondoC);
-      const charco = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.3, 1.4), new THREE.MeshStandardMaterial({ color: "#36c2b2", emissive: "#13857f", emissiveIntensity: 0.6, transparent: true, opacity: 0.88, roughness: 0.15 }));
-      charco.position.set(0, -0.15, 0); gC.add(charco);
-      const RAD = [0.17, 0.13, 0.095, 0.065, 0.04], XS = [-0.66, -0.26, 0.1, 0.42, 0.68];
-      const glassM = new THREE.MeshStandardMaterial({ color: "#e6fbf7", transparent: true, opacity: 0.2, roughness: 0.05, metalness: 0.1, side: THREE.DoubleSide, depthWrite: false });
-      const waterM = new THREE.MeshStandardMaterial({ color: "#4fc9bb", emissive: "#13857f", emissiveIntensity: 0.75, roughness: 0.15 });
-      const cols = RAD.map((r, i) => {
-        const tube = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 2.9, 40, 1, true), glassM); tube.position.set(XS[i], 1.35, 0); gC.add(tube);
-        const ring = new THREE.Mesh(new THREE.TorusGeometry(r, 0.01, 8, 40), new THREE.MeshBasicMaterial({ color: "#bff5ec" })); ring.rotation.x = Math.PI / 2; ring.position.set(XS[i], 2.8, 0); gC.add(ring);
-        const w = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.88, r * 0.88, 1, 40), waterM); w.position.set(XS[i], 0, 0); gC.add(w);
-        const men = new THREE.Mesh(new THREE.SphereGeometry(r * 0.88, 24, 10, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), new THREE.MeshStandardMaterial({ color: "#a6f0e5", emissive: "#2fb3a5", emissiveIntensity: 0.7 }));
-        men.scale.y = -0.35; gC.add(men);
-        return { w, men, x: XS[i], h: Math.min(2.55, 0.088 / r) };
-      });
+      // la red se calcula una sola vez: d = distancia al borde del grano, w = ancho del poro, T = cuánto tarda el agua en llegar (camino más corto por los poros)
+      const RX = 2.6, RY = 4.2, RY0 = -0.7, PPU = 400, RW = Math.round(RX * PPU), RH = Math.round(RY * PPU), ESC = 4.7;
+      const h2 = (i, j, k) => { const x = Math.sin(i * 127.1 + j * 311.7 + k * 74.7) * 43758.5453; return x - Math.floor(x); };
+      const vn = (x, y, k) => { const i = Math.floor(x), j = Math.floor(y), f = x - i, g = y - j, u = f * f * (3 - 2 * f), v = g * g * (3 - 2 * g);
+        return (h2(i, j, k) * (1 - u) + h2(i + 1, j, k) * u) * (1 - v) + (h2(i, j + 1, k) * (1 - u) + h2(i + 1, j + 1, k) * u) * v; };
+      const red = new Float32Array(RW * RH * 4), costo = new Float32Array(RW * RH), Tll = new Float32Array(RW * RH).fill(1e9);
+      for (let y = 0; y < RH; y++) for (let x = 0; x < RW; x++) {
+        const X = x / PPU, Y = y / PPU, px = X * ESC + 0.35 * (vn(X * 5, Y * 5, 1) - 0.5) + 20, py = Y * ESC + 0.35 * (vn(X * 5, Y * 5, 2) - 0.5) + 20;
+        const ci = Math.floor(px), cj = Math.floor(py), ax = [], ay = []; let m = 9, mi = 0;
+        for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) { const rx = i + 0.06 + 0.88 * h2(ci + i, cj + j, 3) - (px - ci), ry = j + 0.06 + 0.88 * h2(ci + i, cj + j, 4) - (py - cj), dd = rx * rx + ry * ry; if (dd < m) { m = dd; mi = ax.length; } ax.push(rx); ay.push(ry); }
+        let d = 1; for (let k = 0; k < 25; k++) if (k !== mi) { const ex = ax[k] - ax[mi], ey = ay[k] - ay[mi], l = Math.hypot(ex, ey), e = 0.5 * ((ax[k] + ax[mi]) * ex + (ay[k] + ay[mi]) * ey) / l, h = Math.max(0.16 - Math.abs(d - e), 0) / 0.16; d = Math.min(d, e) - h * h * 0.04; }
+        const q = y * RW + x, w = 0.035 + 0.08 * vn(X * 3.2, Y * 3.2, 5);
+        red[q * 4] = d; red[q * 4 + 1] = w; red[q * 4 + 3] = h2(ci + (mi % 5) - 2, cj + Math.floor(mi / 5) - 2, 6);
+        costo[q] = (d < w ? (0.45 + 4 * w) * (0.55 + 1.0 * vn(X * 1.9, Y * 1.1, 7)) + 0.15 : 9) / PPU;
+      }
+      { // el agua entra por abajo y busca camino (Dijkstra)
+        const hk = [], hv = []; const mete = (k, v) => { let i = hk.length; hk.push(k); hv.push(v); while (i) { const u = (i - 1) >> 1; if (hk[u] <= k) break; hk[i] = hk[u]; hv[i] = hv[u]; i = u; } hk[i] = k; hv[i] = v; };
+        const saca = () => { const v = hv[0], k = hk.pop(), z = hv.pop(), n = hk.length; if (n) { let i = 0; for (;;) { let c = 2 * i + 1; if (c >= n) break; if (c + 1 < n && hk[c + 1] < hk[c]) c++; if (hk[c] >= k) break; hk[i] = hk[c]; hv[i] = hv[c]; i = c; } hk[i] = k; hv[i] = z; } return v; };
+        const base = Math.round((-0.02 - RY0) * PPU); for (let x = 0; x < RW; x++) for (let y = 0; y <= base; y++) { Tll[y * RW + x] = 0; if (y === base) mete(0, y * RW + x); }
+        const VE = [[1, 0, 1], [-1, 0, 1], [0, 1, 1], [0, -1, 1], [1, 1, 1.414], [-1, 1, 1.414], [1, -1, 1.414], [-1, -1, 1.414], [1, 2, 2.236], [-1, 2, 2.236], [1, -2, 2.236], [-1, -2, 2.236], [2, 1, 2.236], [-2, 1, 2.236], [2, -1, 2.236], [-2, -1, 2.236]], ya = new Uint8Array(RW * RH);
+        while (hk.length) { const v = saca(); if (ya[v]) continue; ya[v] = 1; const x = v % RW, y = (v / RW) | 0;
+          for (const [i, j, l] of VE) { const X = x + i, Y = y + j; if (X < 0 || Y < 0 || X >= RW || Y >= RH) continue; const n = Y * RW + X, k = Tll[v] + 0.5 * (costo[v] + costo[n]) * l; if (k < Tll[n]) { Tll[n] = k; mete(k, n); } } }
+        for (let q = 0; q < RW * RH; q++) red[q * 4 + 2] = Tll[q];
+      }
+      const half = new Uint16Array(red.length); for (let i = 0; i < red.length; i++) half[i] = THREE.DataUtils.toHalfFloat(red[i]);
+      const redT = new THREE.DataTexture(half, RW, RH, THREE.RGBAFormat, THREE.HalfFloatType); redT.minFilter = redT.magFilter = THREE.LinearFilter; redT.needsUpdate = true;
+      const poroM = new THREE.ShaderMaterial({ uniforms: { uR: { value: redT }, uAgua: { value: 0 }, uT: { value: 0 }, uOsc: { value: 0 } },
+        vertexShader: `varying vec2 vU; void main(){ vU=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+        fragmentShader: `varying vec2 vU; uniform sampler2D uR; uniform float uAgua,uT,uOsc; ${NOISE}
+          float alto(vec2 u){ vec4 r=texture2D(uR,u); float e=clamp((r.x-r.y)/.30,0.,1.); return sqrt(1.-(1.-e)*(1.-e)); }
+          void main(){ vec2 px=vec2(2./${RW}.,2./${RH}.), q=vU*vec2(${RX.toFixed(2)},${RY.toFixed(2)}); vec4 r=texture2D(uR,vU);
+            float e=r.x-r.y, aa=max(fwidth(e),.004), grano=smoothstep(-aa,aa,e);
+            float hx=alto(vU+vec2(px.x,0.))-alto(vU-vec2(px.x,0.)), hy=alto(vU+vec2(0.,px.y))-alto(vU-vec2(0.,px.y)); vec3 n=normalize(vec3(-hx*7.,-hy*7.,1.));
+            float ruido=fbm(q*26.), fino=fbm(q*70.); vec3 L=normalize(vec3(-.5,.75,.75)); float luz=max(dot(n,L),0.);
+            float id=floor(fract(texture2D(uR,vU).a*.999)*6.)/6.;
+            vec3 g=mix(vec3(.62,.27,.15),vec3(.86,.47,.29),clamp(ruido*1.25-.1+.35*(id-.4),0.,1.)); g*=.86+.32*fino; g*=.30+.95*luz;
+            float moja=smoothstep(-.02,.32,uAgua-r.z)*step(.001,uAgua+.001); vec3 gw=g*vec3(.50,.60,.62)+vec3(.0,.055,.055); vec3 H=normalize(L+vec3(0.,0.,1.)); gw+=vec3(.55,.8,.78)*pow(max(dot(n,H),0.),40.)*.35; g=mix(g,gw,moja);
+            float hondo=clamp((r.y-r.x)/max(r.y,.01),0.,1.); vec3 seco=mix(vec3(.17,.075,.05),vec3(.055,.024,.018),hondo);
+            float at=uAgua-r.z, hay=smoothstep(0.,.02,at); float corre=.5+.5*sin(r.z*34.-uT*13.+ruido*5.);
+            vec3 ag=mix(vec3(.07,.50,.46),vec3(.30,.86,.78),hondo*.75+.25*corre); ag+=vec3(.35,.5,.48)*pow(corre,6.)*hondo*.55; ag+=vec3(.75,1.,.95)*exp(-max(at,0.)*17.)*step(.02,uAgua)*.8;
+            vec3 c=mix(mix(seco,ag,hay),g,grano); float sale=exp(-abs(at-.03)*9.)*step(.02,uAgua); c+=vec3(.10,.34,.31)*sale*grano*.5;
+            float sombra=smoothstep(0.,.07,e); c*=mix(1.,.62+.38*sombra,grano); c*=1.-uOsc;
+            gl_FragColor=vec4(c,1.); }` });
+      poroM.toneMapped = false;
+      const corteC = new THREE.Mesh(new THREE.PlaneGeometry(RX, RY), poroM); corteC.position.set(0, RY0 + RY / 2, 0); gC.add(corteC);
+
+      // ================= D · la esponja que chupa agua =================
+      const XD = 120; const gD = new THREE.Group(); gD.position.x = XD; scene.add(gD);
+      const fondoD = new THREE.Mesh(new THREE.PlaneGeometry(16, 16), new THREE.ShaderMaterial({ vertexShader: `varying vec2 vU; void main(){ vU=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+        fragmentShader: `varying vec2 vU; void main(){ float v=smoothstep(.42,.0,length((vU-vec2(.5,.56))*vec2(1.25,1.))); gl_FragColor=vec4(mix(vec3(.016,.07,.09),vec3(.07,.30,.33),v),1.); }` }));
+      fondoD.material.toneMapped = false; fondoD.position.set(0, 1.0, -3); gD.add(fondoD);
+      const charco = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, 0.16, 96), new THREE.MeshStandardMaterial({ color: "#36c2b2", emissive: "#13857f", emissiveIntensity: 0.55, transparent: true, opacity: 0.92, roughness: 0.12 }));
+      charco.position.set(0, 0.0, 0); gD.add(charco);
+      const eg = new THREE.BoxGeometry(1.16, 1.72, 0.66, 64, 90, 40), eb = [0.58, 0.86, 0.33], er = 0.13, ep = eg.attributes.position, en = eg.attributes.normal;
+      for (let i = 0; i < ep.count; i++) { const o = [ep.getX(i), ep.getY(i), ep.getZ(i)], c = o.map((v, k) => Math.max(-eb[k] + er, Math.min(eb[k] - er, v))), d = o.map((v, k) => v - c[k]), l = Math.hypot(...d) || 1; ep.setXYZ(i, ...c.map((v, k) => v + d[k] / l * er)); en.setXYZ(i, ...d.map((v) => v / l)); }
+      const espM = new THREE.ShaderMaterial({ uniforms: { uF: { value: 0 } },
+        vertexShader: `varying vec3 vP,vN; void main(){ vP=position; vN=normalize(mat3(modelMatrix)*normal); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+        fragmentShader: `varying vec3 vP,vN; uniform float uF; ${NOISE}
+          vec3 h3(vec3 p){ p=vec3(dot(p,vec3(127.1,311.7,74.7)),dot(p,vec3(269.5,183.3,246.1)),dot(p,vec3(113.5,271.9,124.6))); return fract(sin(p)*43758.5453); }
+          vec2 hoyos(vec3 p,float a,float b){ vec3 i=floor(p),f=fract(p); float m=1.,s=0.; for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++)for(int z=-1;z<=1;z++){ vec3 g=vec3(x,y,z),o=h3(i+g); float R=mix(a,b,o.x*o.y+.2*o.z); float d=length(g+o-f)/R; if(d<m){m=d;s=(g+o-f).y/R;} } return vec2(m,s); }
+          void main(){ vec2 a=hoyos(vP*5.+.12*sin(vP.yzx*31.),.24,.62), b=hoyos(vP*14.+7.,.2,.62); vec3 L=normalize(vec3(-.45,.7,.75)); float luz=.42+.68*max(dot(normalize(vN),L),0.);
+            vec3 c=mix(vec3(.97,.70,.16),vec3(1.,.83,.33),fbm(vP.xy*9.+vP.z*7.)); c*=luz;
+            float ha=1.-smoothstep(.80,1.,a.x), hb=1.-smoothstep(.35,1.,b.x); vec3 osc=vec3(.52,.30,.03)*(.55+.75*max(-a.y,0.)+.25*a.x);
+            float f=uF+.10*(fbm(vP.xy*3.4+vP.z*2.)-.5)*2.+.05*sin(vP.x*9.), at=f-vP.y, moj=smoothstep(-.015,.03,at);
+            c=mix(c,vec3(.72,.46,.07)*luz,hb*.75); c=mix(c,osc,ha);
+            vec3 w=vec3(.10,.56,.52)*luz*1.05+vec3(.02,.06,.05); w=mix(w,vec3(.05,.36,.34)*luz,hb*.7); w=mix(w,vec3(.02,.20,.20)+vec3(.25,.7,.64)*pow(max(-a.y,0.),3.),ha); c=mix(c,w,moj);
+            c+=vec3(.55,.95,.88)*exp(-abs(at)*38.)*.55; gl_FragColor=vec4(c,1.); }` });
+      espM.toneMapped = false; const esponja = new THREE.Mesh(eg, espM); esponja.position.set(0, 0.9, 0); gD.add(esponja);
 
       // ================= cámara: tramos con su curva =================
       const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -416,9 +470,11 @@
         [4.2, 5.2, v3(XB + 2.9, 0.45, 8.0), v3(XB + 3.1, 0.55, 8.3), v3(XB + 0.1, -0.2, 0), v3(XB + 0.1, -0.15, 0), eIO],
         [5.2, 6.2, v3(XB + 3.1, 0.55, 8.3), v3(XB - 0.2, 0.62, 1.05), v3(XB + 0.1, -0.15, 0), v3(XB - 0.28, 0.57, 0.27), eIO],
         [6.2, 6.55, v3(XB - 0.2, 0.62, 1.05), v3(XB - 0.27, 0.57, 0.36), v3(XB - 0.28, 0.57, 0.27), v3(XB - 0.28, 0.57, 0.27), eIn],
-        [6.55, 7.4, v3(XC, 1.2, 1.6), v3(XC, 1.25, 4.6), v3(XC, 1.2, 0), v3(XC, 1.22, 0), eOut],
-        [7.4, 12.55, v3(XC, 1.25, 4.6), v3(XC + 0.12, 1.38, 4.95), v3(XC, 1.22, 0), v3(XC + 0.03, 1.3, 0), lin],
-        [12.55, 12.87, v3(XC + 0.12, 1.38, 4.95), v3(XC + 0.75, 2.05, 0.5), v3(XC + 0.03, 1.3, 0), v3(XC + 0.75, 2.0, 0), eIn],
+        [6.55, 7.4, v3(XC - 0.1, 0.9, 0.9), v3(XC, 0.98, 3.5), v3(XC - 0.1, 0.9, 0), v3(XC, 0.98, 0), eOut],
+        [7.4, 10.11, v3(XC, 0.98, 3.5), v3(XC + 0.04, 1.12, 3.85), v3(XC, 0.98, 0), v3(XC + 0.03, 1.14, 0), eIO],
+        [10.11, 11.26, v3(XD - 0.55, 1.35, 4.5), v3(XD + 0.35, 1.3, 4.15), v3(XD, 0.92, 0), v3(XD, 0.92, 0), eOut],
+        [11.26, 12.55, v3(XC + 0.02, 1.2, 3.6), v3(XC + 0.03, 1.32, 3.95), v3(XC + 0.02, 1.22, 0), v3(XC + 0.03, 1.32, 0), eOut],
+        [12.55, 12.87, v3(XC + 0.03, 1.32, 3.95), v3(XC + 0.3, 2.0, 0.5), v3(XC + 0.03, 1.32, 0), v3(XC + 0.3, 2.0, 0), eIn],
         [12.87, 13.6, v3(0.3, 0.85, 1.35), v3(0.32, 0.98, 2.35), v3(0.3, 0.75, 0), v3(0.3, 0.72, 0), eOut],
         [13.6, 19.4, v3(0.32, 0.98, 2.35), v3(0.36, 0.95, 2.1), v3(0.3, 0.72, 0), v3(0.32, 0.7, 0), eIO],
         [19.4, 19.65, v3(0.36, 0.95, 2.1), v3(1.9, 0.95, 2.1), v3(0.32, 0.7, 0), v3(1.9, 0.7, 0), eIn],
@@ -434,7 +490,7 @@
         P.lerpVectors(s[2], s[3], k); L.lerpVectors(s[4], s[5], k);
         cam.position.copy(P); cam.lookAt(L);
       }
-      const CORTES = [[3.5, 0.22, 0.45, "v"], [6.55, 0.3, 0.5, "v"], [12.87, 0.28, 0.5, "v"], [19.65, 0.24, 0.4, "h"], [22.55, 0.2, 0.4, "v"]];
+      const CORTES = [[3.5, 0.22, 0.45, "v"], [6.55, 0.3, 0.5, "v"], [10.11, 0.14, 0.28, "h"], [11.26, 0.12, 0.28, "h"], [12.87, 0.28, 0.5, "v"], [19.65, 0.24, 0.4, "h"], [22.55, 0.2, 0.4, "v"]];
       const hb = document.getElementById("hblur-n");
       function blur(t) {
         let b = 0, horiz = false;
@@ -450,8 +506,8 @@
       function dibujar(t) {
         const enA = t < 3.5 || (t >= 12.87 && t < 19.65) || t >= 22.55;
         const enB = (t >= 3.5 && t < 6.55) || (t >= 19.65 && t < 22.55);
-        const enC = t >= 6.55 && t < 12.87;
-        gA.visible = enA; gB.visible = enB; gC.visible = enC;
+        const enD = t >= 10.11 && t < 11.26, enC = t >= 6.55 && t < 12.87 && !enD;
+        gA.visible = enA; gB.visible = enB; gC.visible = enC; gD.visible = enD;
         camara(t); blur(t);
 
         // --- A ---
@@ -501,11 +557,9 @@
         glow.scale.x = barrera.scale.x; glow.position.x = barrera.position.x; glowM.opacity = 0.25 + 0.08 * Math.sin(t * 6);
 
         // --- C ---
-        cols.forEach((c, i) => {
-          const k = eOut(pr(t, 8.6 + i * 0.12, 10.9 + i * 0.12));
-          const h = Math.max(0.02, mix(0.02, c.h, k));
-          c.w.scale.y = h; c.w.position.y = h / 2 - 0.02; c.men.position.set(c.x, h - 0.02, 0);
-        });
+        poroM.uniforms.uT.value = t; poroM.uniforms.uOsc.value = 0.62 * eIO(pr(t, 11.62, 11.95));
+        poroM.uniforms.uAgua.value = t < 8.55 ? 0 : t < 10.2 ? mix(0, 1.75, eP1o(pr(t, 8.5, 10.2))) : mix(1.75, 2.75, pr(t, 10.2, 12.8));
+        espM.uniforms.uF.value = mix(-0.8, 0.62, eP2o(pr(t, 10.14, 11.2))); esponja.rotation.y = mix(-0.5, -0.12, pr(t, 10.11, 11.26));
 
         renderer.render(scene, cam);
       }

@@ -1,7 +1,7 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><title>Reel 11 · Bajo control</title><link rel="stylesheet" href="humor.css"></head><body>
 <section class="story" data-file="r11-bajo-control.png" data-video="r11-bajo-control.mp4"><svg id="s" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg></section><script src="humor.js"></script><script>
-// chat de la familia: "es una gotita" -> le ata una bolsa -> audio "tranqui, está todo bajo control" con ruido de agua
-// -> foto inundado "Bajo control." -> la abuela manda audio "Ya llamé a los que saben." -> Michi (el gato): "Miau."
+// chat de la familia: "es una gotita" -> la aprieta con la pinza -> audio "tranqui, está todo bajo control" con ruido de agua
+// -> foto con la canilla en la mano y el chorro "Bajo control." -> la abuela manda audio "Ya llamé a los que saben." -> Michi (el gato): "Miau."
 const YB=1540, GAP=18, XL=56, XR=964, FS=54, PW=650, PH=488, VERDE='#D6F5C9', TEAL='#13857F';
 const NOM={abu:['Abuela','#D13C6B'],michi:['Michi','#7A3FA8']};
 const M=[{t:0,k:'fecha'},
@@ -9,7 +9,7 @@ const M=[{t:0,k:'fecha'},
  {t:3.3,de:'yo',k:'txt',l:['No hace falta.','Es una gotita.'],h:'10:03'},
  {t:4.5,de:'yo',k:'foto',f:0,h:'10:03'},
  {t:6.2,de:'abu',k:'txt',l:['Mmm.'],h:'10:05'},
- {t:7.3,de:'yo',k:'txt',l:['Ya está.','Le até una bolsa.'],h:'10:41'},
+ {t:7.3,de:'yo',k:'txt',l:['Ya está. La apreté','con la pinza.'],h:'10:41'},
  {t:8.3,de:'yo',k:'foto',f:1,h:'10:41'},
  {t:9.8,de:'yo',k:'audio',a:10.3,d:2.1,v:[[10.3,10.85],[11.02,12.35]],h:'11:15'},
  {t:12.9,de:'abu',k:'txt',l:['¿Y ese ruido?'],h:'11:16'},
@@ -30,16 +30,20 @@ function medir(m){if(m.w)return;const nm=m.de&&m.de!='yo'?50:0;
 function cara(t,tipo,cx,cy,r,o={}){const id='c'+(cid++);const k=tipo=='gato'?r/86:r/122;
   const d=tipo=='gato'?G(cx,cy+142*k,k,0,gato(t,{x:0,y:0,s:1,m:1})):G(cx,cy+548*k,k,0,persona(t,{x:0,y:0,s:1,tipo,...o}));
   return `<defs><clipPath id="${id}"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath></defs><circle cx="${cx}" cy="${cy}" r="${r}" fill="${tipo=='abuela'?'#FFD6EA':'#BFE6F2'}"/><g clip-path="url(#${id})">${d}</g><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${K}" stroke-width="6"/>`}
-// ---- las fotos que manda: 0 la gotita, 1 la bolsa, 2 todo inundado
+// ---- las fotos que manda: 0 la gotita, 1 la pinza apretando, 2 se quedó con la canilla en la mano
 function foto(t,f,x,y){const id='f'+(cid++);let g=`<rect width="560" height="420" fill="#BFE6F2"/>`;
   for(let a=0;a<560;a+=70)for(let b=0;b<300;b+=70)g+=`<rect x="${a+4}" y="${b+4}" width="62" height="62" rx="6" fill="#D3EEF7"/>`;
   g+=`<rect x="-10" y="300" width="580" height="140" fill="#E9EEF3" ${ST}/><ellipse cx="292" cy="336" rx="150" ry="24" fill="#9AAAB8" ${ST}/>`;
   const can=`<path d="M210 112V196Q210 236 252 236H286" fill="none" stroke="${K}" stroke-width="40" stroke-linecap="round"/><path d="M210 112V196Q210 236 252 236H286" fill="none" stroke="#DCE5EC" stroke-width="24" stroke-linecap="round"/><path d="M176 110H244" stroke="${K}" stroke-width="34" stroke-linecap="round"/><path d="M176 110H244" stroke="#E5484D" stroke-width="18" stroke-linecap="round"/>`;
-  const bolsa=(r,cy)=>`<ellipse cx="300" cy="${cy}" rx="${r*.92}" ry="${r}" fill="#F6FAFD" fill-opacity=".82" ${ST}/><ellipse cx="300" cy="${cy+r*.45}" rx="${r*.68}" ry="${r*.42}" fill="${AGUA}" opacity=".75"/><path d="M${300-r*.5} ${cy-r*.55}Q${300-r*.35} ${cy-r*.2} ${300-r*.55} ${cy+r*.1}" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M280 232l-22 -22M296 232l22 -24" ${ST} fill="none"/>`;
+  const pinza=`<path d="M0 -6L-52 -20Q-66 -4 -50 14L0 8Z" fill="#C3CEDA" ${ST}/><path d="M0 8L-46 34Q-62 30 -58 14L-8 -8Z" fill="#9FB0C2" ${ST}/>${limb('M16 -6Q90 -34 178 -30',22,'#FF7A2F')}${limb('M16 8Q90 34 176 26',22,'#FF7A2F')}<circle cx="4" cy="1" r="17" fill="#C3CEDA" ${ST}/><circle cx="4" cy="1" r="5" fill="${K}"/>`;
   if(f==0)g+=can+goteo(t,288,252,330,1.4,.3);
-  if(f==1){const r=64+3*Math.sin(t*3.4);g+=can+bolsa(r,238+r*.95)}
-  if(f==2){const r=140+6*Math.sin(t*4);g+=persona(t,{x:452,y:478,s:.5,tipo:'tipo',der:[150,-540+Math.sin(t*6)*8],izq:[-150,-330],enIzq:G(0,-18,.8,-6,mateSvg(0)),mira:-6,ceja:-6});
-    let jt='';for(let k=0;k<4;k++){const a=-2.4+k*.55+Math.sin(t*9+k)*.06,L=90+30*Math.sin(t*7+k);jt+=`<path d="M${300+Math.cos(a)*r*.9} ${240+r*.82+Math.sin(a)*r}l${Math.cos(a)*L} ${Math.sin(a)*L}" stroke="${AGUA}" stroke-width="16" stroke-linecap="round"/>`}g+=G(-112,0,1,0,can+bolsa(r,240+r*.82)+jt);
+  if(f==1){const u=pr(t,8.55,9.5),k=Math.floor(u*3)+out(cl((u*3%1)*2.2)),tr=u>0&&u<1?Math.sin(t*70)*1.6:0; // tres apretones: ñic, ñic, ñic
+    g+=G(tr,0,1,0,can)+(t>9.2?`<path d="M198 150l14 12l-10 12l16 14" fill="none" stroke="${K}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`:'')+`<g transform="translate(262 110) rotate(${-26+Math.min(3,k)*13})">${pinza}</g>`;
+    if(u>0&&u<1)g+=[-150,-115,-80].map(a=>{const c=Math.cos(a/57.3),q=Math.sin(a/57.3);return `<path d="M${196+c*46} ${100+q*46}L${196+c*74} ${100+q*74}" stroke="${K}" stroke-width="8" stroke-linecap="round"/>`}).join('')}
+  if(f==2){const X=96,Y=150,J=[[-150,300,-60],[-40,330,-120],[120,330,-150],[250,330,-190],[400,300,-150]];let jt='';
+    J.forEach(([dx,yf,al],k)=>{const w=Math.sin(t*9+k*1.7)*9,d=`M${X} ${Y}Q${X+dx*.45+w} ${Y+al+w} ${X+dx+w} ${yf+30}`;jt+=`<path d="${d}" fill="none" stroke="${K}" stroke-width="${k==3?46:34}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${AGUA}" stroke-width="${k==3?30:19}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${AGUA2}" stroke-width="7" stroke-linecap="round" stroke-dasharray="26 40" stroke-dashoffset="${-t*420-k*17}"/>`});
+    g+=`<path d="M${X} 96V${Y}" stroke="${K}" stroke-width="40"/><path d="M${X} 96V${Y}" stroke="#DCE5EC" stroke-width="24"/><rect x="${X-34}" y="82" width="68" height="26" rx="10" fill="#9FB0C2" ${ST}/>`+jt+[0,1,2,3,4,5,6].map(k=>{const a=k*.9+Math.floor(t*12)*.7,R=k?16+9*rnd(k+Math.floor(t*12)):0;return `<circle cx="${X+Math.cos(a)*R}" cy="${Y+Math.sin(a)*R}" r="${k?17:25}" fill="${k%2?"#fff":AGUA2}"/>`}).join('')+[...Array(12)].map((_,k)=>{const u=(t*1.5+rnd(k))%1,vx=(rnd(k+9)-.25)*420;return gotaP(X+vx*u,Y-150*u*(1+rnd(k+4))+420*u*u,8+rnd(k+2)*5)}).join('');
+    g+=persona(t,{x:398,y:482,s:.5,tipo:'tipo',der:[196,-560+Math.sin(t*6)*8],enDer:G(-231,-209,1.1,0,can),izq:[-150,-330],enIzq:G(0,-18,.8,-6,mateSvg(0)),mira:-6,ceja:-6});
     g+=`<path d="${olas(t,338,8,0,-20,600)}V440H-20Z" fill="${AGUA}" fill-opacity=".88"/><path d="${olas(t,338,8,0,-20,600)}" fill="none" stroke="${K}" stroke-width="7"/>`}
   return `<defs><clipPath id="${id}"><rect x="${x}" y="${y}" width="${PW}" height="${PH}" rx="24"/></clipPath></defs><g clip-path="url(#${id})"><g transform="translate(${x} ${y}) scale(${PW/560})">${g}</g></g><rect x="${x}" y="${y}" width="${PW}" height="${PH}" rx="24" fill="none" stroke="${K}" stroke-width="5"/>`}
 // ---- un mensaje con su borde de abajo en yb
@@ -82,6 +86,6 @@ REEL={dur:23.6,dibujar(t){cid=0;
   if(t<2.85){const a=back(pr(t,.05,.4))*(1-io(pr(t,2.55,2.85))),fs=fit(['"todo bajo control"'],880,86);g+=`<g transform="translate(540 470) scale(${a}) rotate(-2) translate(-540 -470)"><rect x="70" y="350" width="940" height="250" rx="30" fill="${K}" ${ST}/>${T(540,440,62,'Cuando te dicen','fill="#fff"').replace(`fill="${K}" `,'')}${T(540,440+fs*1.12,fs,'"todo bajo control"','fill="#FFD93B"').replace(`fill="${K}" `,'')}</g>`}
   // cierre: sube el agua sobre el chat
   const yL=t<19.5?2100:lerp(1960,420,io(pr(t,19.5,20.4)));let f='';
-  if(yL<1950){const b=Math.sin(t*2.6)*9,r=58;f+=gato(t,{x:240,y:yL+2+b,s:1})+`<path d="M140 ${yL-30+b}H340L326 ${yL+60+b}H154Z" fill="#E5484D" ${ST}/>`+pato(520,yL+4+b*.8,b*.7,1)+`<ellipse cx="820" cy="${yL-40+b}" rx="${r*.92}" ry="${r}" fill="#F6FAFD" fill-opacity=".9" ${ST}/><path d="M808 ${yL-96+b}l-14 -20M822 ${yL-96+b}l14 -22" ${ST} fill="none"/>`+liquido(t,yL,'#1E88A8')+burbujas(t,yL,.16*pr(t,19.9,20.4))}
-  return g+f+cierre(t,20.4,['Etiquetá al','que dice','"tranqui".'],'Una pérdida no se arregla con una bolsa.',{kp:TEAL})}};
+  if(yL<1950){const b=Math.sin(t*2.6)*9,r=58;f+=gato(t,{x:240,y:yL+2+b,s:1})+`<path d="M140 ${yL-30+b}H340L326 ${yL+60+b}H154Z" fill="#E5484D" ${ST}/>`+pato(520,yL+4+b*.8,b*.7,1)+G(822,yL+6+b,1.15,6+b*.5,limb('M0 210V30',40,SKIN)+`<path d="M-44 -34Q-46 -58 -34 -76Q-26 -112 -30 -134Q-14 -152 4 -132Q12 -96 8 -58H44Q56 -54 54 -40L50 30Q48 44 30 44H-28Q-44 42 -44 26Z" fill="${SKIN}" ${ST}/><path d="M14 -30H50M14 -6H50M14 18H48" stroke="${K}" stroke-width="7" stroke-linecap="round"/>`)+liquido(t,yL,'#1E88A8')+burbujas(t,yL,.16*pr(t,19.9,20.4))}
+  return g+f+cierre(t,20.4,['Etiquetá al','que dice','"tranqui".'],'Una pérdida no se arregla a la fuerza.',{kp:TEAL})}};
 arrancar();</script></body></html>
