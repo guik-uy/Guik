@@ -5,3 +5,6 @@ node_modules/
 # copias de trabajo de la voz (la que usa el video es assets/voice/voz.wav)
 */assets/voz/*.wav
 */assets/bgm/*.log
+# temporales del render de HyperFrames
+videos/work-*/
+videos/.*hf-transaction*/
