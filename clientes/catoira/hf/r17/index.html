@@ -195,7 +195,7 @@
       <audio id="fx-grasa" src="assets/sfx/click-soft.mp3" data-start="5.98" data-duration="0.36" data-track-index="7" data-volume="0.45"></audio>
       <audio id="fx-toall" src="assets/sfx/pop.mp3" data-start="6.42" data-duration="0.7" data-track-index="8" data-volume="0.4"></audio>
       <audio id="fx-cuenta" src="assets/sfx/typing.mp3" data-start="7.6" data-duration="1.54" data-track-index="9" data-volume="0.3"></audio>
-      <audio id="fx-iris" src="assets/sfx/whoosh.mp3" data-start="10.12" data-duration="0.57" data-track-index="10" data-volume="0.4"></audio>
+      <audio id="fx-iris" src="assets/sfx/whoosh.mp3" data-start="11.0" data-duration="0.57" data-track-index="10" data-volume="0.4"></audio>
       <audio id="fx-b1" src="assets/sfx/pop.mp3" data-start="11.22" data-duration="0.7" data-track-index="11" data-volume="0.35"></audio>
       <audio id="fx-b2" src="assets/sfx/click-soft.mp3" data-start="11.73" data-duration="0.36" data-track-index="12" data-volume="0.4"></audio>
       <audio id="fx-b3" src="assets/sfx/pop.mp3" data-start="12.49" data-duration="0.7" data-track-index="13" data-volume="0.35"></audio>
@@ -252,14 +252,14 @@
         // iris que cierra A sobre el tapón (receta iris-reveal del registro: un círculo de clip-path y su aro de luz con el mismo radio)
         (function () {
           var R = { r: 1250 }, cx = 540, cy = 1000, ring = document.getElementById("aro");
-          tl.set("#aro", { opacity: 1 }, 10.14);
+          tl.set("#aro", { opacity: 1 }, 10.84);
           tl.to(R, { r: 0, duration: 0.5, ease: "power2.in", onUpdate: function () {
             document.getElementById("sA").style.clipPath = "circle(" + R.r.toFixed(1) + "px at " + cx + "px " + cy + "px)";
             ring.style.width = ring.style.height = (R.r * 2).toFixed(1) + "px";
             ring.style.left = (cx - R.r).toFixed(1) + "px"; ring.style.top = (cy - R.r).toFixed(1) + "px";
-          } }, 10.14);
-          tl.set("#aro", { opacity: 0 }, 10.66);
-          tl.set("#sB", { opacity: 1 }, 10.6);
+          } }, 10.84);
+          tl.set("#aro", { opacity: 0 }, 11.36);
+          tl.set("#sB", { opacity: 1 }, 11.3);
         })();
 
         // ---------- B ----------
