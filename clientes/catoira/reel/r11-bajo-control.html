@@ -1,7 +1,7 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><title>Reel 11 · Bajo control</title><link rel="stylesheet" href="humor.css"></head><body>
 <section class="story" data-file="r11-bajo-control.png" data-video="r11-bajo-control.mp4"><svg id="s" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg></section><script src="humor.js"></script><script>
 // chat de la familia: "es una gotita" -> la aprieta con la pinza -> audio "tranqui, está todo bajo control" con ruido de agua
-// -> foto con la canilla en la mano y el chorro "Bajo control." -> la abuela manda audio "Ya llamé a los que saben." -> Michi (el gato): "Miau."
+// -> foto con la canilla en la mano y el chorro "Bajo control." -> la abuela manda audio "Ya llamé al plomero." -> Michi (el gato): "Miau."
 const YB=1540, GAP=18, XL=56, XR=964, FS=54, PW=650, PH=488, VERDE='#D6F5C9', TEAL='#13857F';
 const NOM={abu:['Abuela','#D13C6B'],michi:['Michi','#7A3FA8']};
 const M=[{t:0,k:'fecha'},
@@ -14,7 +14,7 @@ const M=[{t:0,k:'fecha'},
  {t:9.8,de:'yo',k:'audio',a:10.3,d:2.1,v:[[10.3,10.85],[11.02,12.35]],h:'11:15'},
  {t:12.9,de:'abu',k:'txt',l:['¿Y ese ruido?'],h:'11:16'},
  {t:14.0,de:'yo',k:'foto',f:2,cap:'Bajo control.',h:'11:30'},
- {t:15.6,de:'abu',k:'audio',a:16.0,d:2.2,v:[[16.86,17.71],[17.83,18.1]],h:'11:31'},
+ {t:15.6,de:'abu',k:'audio',a:16.0,d:2.2,v:[[16.12,16.42],[16.74,17.95]],h:'11:31'},
  {t:19.0,de:'michi',k:'txt',l:['Miau.'],h:'11:31'}];
 const TY=[[.3,.9,'abu'],[5.6,6.2,'abu'],[12.3,12.9,'abu'],[15.0,15.6,'abu',1],[18.3,19.0,'michi']];
 const mW=(l,fs,wg=600)=>{const c=mW.c||(mW.c=document.createElement('canvas').getContext('2d'));c.font=`${wg} 100px Mont`;return c.measureText(l).width*fs/100};
