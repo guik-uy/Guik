@@ -1,0 +1,18 @@
+{
+  "generated_at": "2026-12-30T03:59:31.112Z",
+  "enabled": true,
+  "provider": "musicgen",
+  "mode": "detached-seed-trim",
+  "path": "assets/bgm/track.wav",
+  "log": "/home/user/Guik/clientes/catoira/hf/r18/assets/bgm/bgm-1798601283857.log",
+  "pid": 31012,
+  "target_duration_s": 24.8,
+  "seed_duration_s": 30,
+  "loop_count": 1,
+  "timeout_ms": 3000000,
+  "status": "ready",
+  "ready": true,
+  "waited_ms": 120095,
+  "size_bytes": 1587244,
+  "message": "BGM ready at assets/bgm/track.wav."
+}

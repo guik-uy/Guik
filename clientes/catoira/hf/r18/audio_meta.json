@@ -1,0 +1,434 @@
+{
+  "tts_provider": "recording",
+  "voice_id": null,
+  "voice_credit": "Voice: your own recording",
+  "bgm": {
+    "path": "assets/bgm/track.wav",
+    "volume": 0.12,
+    "mode": "detached-seed-trim",
+    "duration_s": null
+  },
+  "bgm_pending": true,
+  "bgm_provider": "musicgen",
+  "bgm_pid": 31012,
+  "bgm_log": "/home/user/Guik/clientes/catoira/hf/r18/assets/bgm/bgm-1798601283857.log",
+  "bgm_mode": "detached-seed-trim",
+  "bgm_target_duration_s": 24.8,
+  "bgm_seed_duration_s": 30,
+  "bgm_loop_count": 1,
+  "bgm_replaces": null,
+  "voices": [
+    {
+      "id": "voz",
+      "path": "assets/voice/voz.wav",
+      "duration_s": 24.8,
+      "words": [
+        {
+          "id": "w0",
+          "text": "Una",
+          "start": 0.12,
+          "end": 0.411
+        },
+        {
+          "id": "w1",
+          "text": "gota",
+          "start": 0.484,
+          "end": 0.775
+        },
+        {
+          "id": "w2",
+          "text": "por",
+          "start": 0.847,
+          "end": 0.993
+        },
+        {
+          "id": "w3",
+          "text": "segundo.",
+          "start": 1.065,
+          "end": 1.575
+        },
+        {
+          "id": "w4",
+          "text": "Parece",
+          "start": 1.862,
+          "end": 2.143
+        },
+        {
+          "id": "w5",
+          "text": "nada,",
+          "start": 2.216,
+          "end": 2.459
+        },
+        {
+          "id": "w6",
+          "text": "¿no?",
+          "start": 2.482,
+          "end": 2.726
+        },
+        {
+          "id": "w7",
+          "text": "Pero",
+          "start": 2.993,
+          "end": 3.102
+        },
+        {
+          "id": "w8",
+          "text": "en",
+          "start": 3.175,
+          "end": 3.247
+        },
+        {
+          "id": "w9",
+          "text": "un",
+          "start": 3.32,
+          "end": 3.393
+        },
+        {
+          "id": "w10",
+          "text": "año",
+          "start": 3.466,
+          "end": 3.756
+        },
+        {
+          "id": "w11",
+          "text": "son",
+          "start": 3.829,
+          "end": 4.047
+        },
+        {
+          "id": "w12",
+          "text": "más",
+          "start": 4.084,
+          "end": 4.193
+        },
+        {
+          "id": "w13",
+          "text": "de",
+          "start": 4.302,
+          "end": 4.411
+        },
+        {
+          "id": "w14",
+          "text": "once",
+          "start": 4.484,
+          "end": 4.775
+        },
+        {
+          "id": "w15",
+          "text": "mil",
+          "start": 4.92,
+          "end": 5.066
+        },
+        {
+          "id": "w16",
+          "text": "litros",
+          "start": 5.138,
+          "end": 5.502
+        },
+        {
+          "id": "w17",
+          "text": "de",
+          "start": 5.538,
+          "end": 5.575
+        },
+        {
+          "id": "w18",
+          "text": "agua.",
+          "start": 5.647,
+          "end": 5.985
+        },
+        {
+          "id": "w19",
+          "text": "Lo",
+          "start": 6.289,
+          "end": 6.362
+        },
+        {
+          "id": "w20",
+          "text": "mismo",
+          "start": 6.434,
+          "end": 6.725
+        },
+        {
+          "id": "w21",
+          "text": "que",
+          "start": 6.798,
+          "end": 6.943
+        },
+        {
+          "id": "w22",
+          "text": "más",
+          "start": 6.98,
+          "end": 7.089
+        },
+        {
+          "id": "w23",
+          "text": "de",
+          "start": 7.198,
+          "end": 7.307
+        },
+        {
+          "id": "w24",
+          "text": "ciento",
+          "start": 7.343,
+          "end": 7.671
+        },
+        {
+          "id": "w25",
+          "text": "ochenta",
+          "start": 7.78,
+          "end": 8.034
+        },
+        {
+          "id": "w26",
+          "text": "duchas.",
+          "start": 8.107,
+          "end": 8.659
+        },
+        {
+          "id": "w27",
+          "text": "Y",
+          "start": 8.954,
+          "end": 9.027
+        },
+        {
+          "id": "w28",
+          "text": "muchas",
+          "start": 9.136,
+          "end": 9.317
+        },
+        {
+          "id": "w29",
+          "text": "veces",
+          "start": 9.354,
+          "end": 9.754
+        },
+        {
+          "id": "w30",
+          "text": "el",
+          "start": 9.827,
+          "end": 9.899
+        },
+        {
+          "id": "w31",
+          "text": "culpable",
+          "start": 9.972,
+          "end": 10.481
+        },
+        {
+          "id": "w32",
+          "text": "es",
+          "start": 10.59,
+          "end": 10.699
+        },
+        {
+          "id": "w33",
+          "text": "un",
+          "start": 10.772,
+          "end": 10.845
+        },
+        {
+          "id": "w34",
+          "text": "cuerito",
+          "start": 10.893,
+          "end": 11.136
+        },
+        {
+          "id": "w35",
+          "text": "gastado.",
+          "start": 11.208,
+          "end": 11.686
+        },
+        {
+          "id": "w36",
+          "text": "¿Querés",
+          "start": 11.962,
+          "end": 12.144
+        },
+        {
+          "id": "w37",
+          "text": "saber",
+          "start": 12.18,
+          "end": 12.362
+        },
+        {
+          "id": "w38",
+          "text": "si",
+          "start": 12.435,
+          "end": 12.507
+        },
+        {
+          "id": "w39",
+          "text": "tenés",
+          "start": 12.58,
+          "end": 12.798
+        },
+        {
+          "id": "w40",
+          "text": "una",
+          "start": 12.835,
+          "end": 12.871
+        },
+        {
+          "id": "w41",
+          "text": "pérdida",
+          "start": 13.017,
+          "end": 13.235
+        },
+        {
+          "id": "w42",
+          "text": "escondida?",
+          "start": 13.307,
+          "end": 13.895
+        },
+        {
+          "id": "w43",
+          "text": "Cerrá",
+          "start": 14.181,
+          "end": 14.492
+        },
+        {
+          "id": "w44",
+          "text": "todas",
+          "start": 14.647,
+          "end": 14.792
+        },
+        {
+          "id": "w45",
+          "text": "las",
+          "start": 14.865,
+          "end": 14.938
+        },
+        {
+          "id": "w46",
+          "text": "canillas",
+          "start": 15.01,
+          "end": 15.519
+        },
+        {
+          "id": "w47",
+          "text": "y",
+          "start": 15.556,
+          "end": 15.592
+        },
+        {
+          "id": "w48",
+          "text": "mirá",
+          "start": 15.665,
+          "end": 15.81
+        },
+        {
+          "id": "w49",
+          "text": "el",
+          "start": 15.847,
+          "end": 15.883
+        },
+        {
+          "id": "w50",
+          "text": "contador",
+          "start": 15.956,
+          "end": 16.319
+        },
+        {
+          "id": "w51",
+          "text": "de",
+          "start": 16.356,
+          "end": 16.392
+        },
+        {
+          "id": "w52",
+          "text": "agua.",
+          "start": 16.465,
+          "end": 16.759
+        },
+        {
+          "id": "w53",
+          "text": "Si",
+          "start": 17.072,
+          "end": 17.145
+        },
+        {
+          "id": "w54",
+          "text": "se",
+          "start": 17.218,
+          "end": 17.29
+        },
+        {
+          "id": "w55",
+          "text": "sigue",
+          "start": 17.363,
+          "end": 17.508
+        },
+        {
+          "id": "w56",
+          "text": "moviendo...",
+          "start": 17.581,
+          "end": 18.119
+        },
+        {
+          "id": "w57",
+          "text": "hay",
+          "start": 18.537,
+          "end": 18.61
+        },
+        {
+          "id": "w58",
+          "text": "una",
+          "start": 18.682,
+          "end": 18.755
+        },
+        {
+          "id": "w59",
+          "text": "pérdida.",
+          "start": 18.828,
+          "end": 19.254
+        },
+        {
+          "id": "w60",
+          "text": "¿Lo",
+          "start": 19.518,
+          "end": 19.567
+        },
+        {
+          "id": "w61",
+          "text": "vas",
+          "start": 19.639,
+          "end": 19.712
+        },
+        {
+          "id": "w62",
+          "text": "a",
+          "start": 19.785,
+          "end": 19.821
+        },
+        {
+          "id": "w63",
+          "text": "probar",
+          "start": 19.858,
+          "end": 20.076
+        },
+        {
+          "id": "w64",
+          "text": "hoy?",
+          "start": 20.148,
+          "end": 20.319
+        },
+        {
+          "id": "w65",
+          "text": "Comentá",
+          "start": 20.632,
+          "end": 21.043
+        },
+        {
+          "id": "w66",
+          "text": "CONTADOR.",
+          "start": 21.17,
+          "end": 21.729
+        }
+      ],
+      "source": "recording"
+    }
+  ],
+  "sfx": [],
+  "total_duration_s": 24.8
+}

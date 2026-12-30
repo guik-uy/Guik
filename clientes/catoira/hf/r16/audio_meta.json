@@ -1,0 +1,488 @@
+{
+  "tts_provider": "recording",
+  "voice_id": null,
+  "voice_credit": "Voice: your own recording",
+  "bgm": {
+    "path": "assets/bgm/track.wav",
+    "volume": 0.12,
+    "mode": "detached-seed-trim",
+    "duration_s": null
+  },
+  "bgm_pending": true,
+  "bgm_provider": "musicgen",
+  "bgm_pid": 30912,
+  "bgm_log": "/home/user/Guik/clientes/catoira/hf/r16/assets/bgm/bgm-1798601261383.log",
+  "bgm_mode": "detached-seed-trim",
+  "bgm_target_duration_s": 27.6,
+  "bgm_seed_duration_s": 30,
+  "bgm_loop_count": 1,
+  "bgm_replaces": null,
+  "voices": [
+    {
+      "id": "voz",
+      "path": "assets/voice/voz.wav",
+      "duration_s": 27.6,
+      "words": [
+        {
+          "id": "w0",
+          "text": "¿Ves",
+          "start": 0.12,
+          "end": 0.365
+        },
+        {
+          "id": "w1",
+          "text": "esta",
+          "start": 0.475,
+          "end": 0.584
+        },
+        {
+          "id": "w2",
+          "text": "mancha",
+          "start": 0.656,
+          "end": 0.947
+        },
+        {
+          "id": "w3",
+          "text": "abajo",
+          "start": 1.093,
+          "end": 1.238
+        },
+        {
+          "id": "w4",
+          "text": "en",
+          "start": 1.275,
+          "end": 1.311
+        },
+        {
+          "id": "w5",
+          "text": "la",
+          "start": 1.347,
+          "end": 1.384
+        },
+        {
+          "id": "w6",
+          "text": "pared?",
+          "start": 1.456,
+          "end": 1.819
+        },
+        {
+          "id": "w7",
+          "text": "No",
+          "start": 2.077,
+          "end": 2.15
+        },
+        {
+          "id": "w8",
+          "text": "es",
+          "start": 2.223,
+          "end": 2.295
+        },
+        {
+          "id": "w9",
+          "text": "pintura",
+          "start": 2.332,
+          "end": 2.586
+        },
+        {
+          "id": "w10",
+          "text": "vieja:",
+          "start": 2.659,
+          "end": 3.094
+        },
+        {
+          "id": "w11",
+          "text": "es",
+          "start": 3.364,
+          "end": 3.473
+        },
+        {
+          "id": "w12",
+          "text": "agua",
+          "start": 3.619,
+          "end": 3.764
+        },
+        {
+          "id": "w13",
+          "text": "que",
+          "start": 3.837,
+          "end": 3.91
+        },
+        {
+          "id": "w14",
+          "text": "sube",
+          "start": 3.982,
+          "end": 4.2
+        },
+        {
+          "id": "w15",
+          "text": "desde",
+          "start": 4.273,
+          "end": 4.419
+        },
+        {
+          "id": "w16",
+          "text": "el",
+          "start": 4.455,
+          "end": 4.491
+        },
+        {
+          "id": "w17",
+          "text": "suelo.",
+          "start": 4.564,
+          "end": 4.961
+        },
+        {
+          "id": "w18",
+          "text": "Los",
+          "start": 5.201,
+          "end": 5.347
+        },
+        {
+          "id": "w19",
+          "text": "ladrillos",
+          "start": 5.419,
+          "end": 5.783
+        },
+        {
+          "id": "w20",
+          "text": "y",
+          "start": 5.856,
+          "end": 5.88
+        },
+        {
+          "id": "w21",
+          "text": "la",
+          "start": 5.904,
+          "end": 5.929
+        },
+        {
+          "id": "w22",
+          "text": "mezcla",
+          "start": 6.001,
+          "end": 6.438
+        },
+        {
+          "id": "w23",
+          "text": "están",
+          "start": 6.51,
+          "end": 6.801
+        },
+        {
+          "id": "w24",
+          "text": "llenos",
+          "start": 6.874,
+          "end": 7.165
+        },
+        {
+          "id": "w25",
+          "text": "de",
+          "start": 7.238,
+          "end": 7.31
+        },
+        {
+          "id": "w26",
+          "text": "poros",
+          "start": 7.383,
+          "end": 7.529
+        },
+        {
+          "id": "w27",
+          "text": "finitos...",
+          "start": 7.601,
+          "end": 8.159
+        },
+        {
+          "id": "w28",
+          "text": "y",
+          "start": 8.505,
+          "end": 8.541
+        },
+        {
+          "id": "w29",
+          "text": "el",
+          "start": 8.577,
+          "end": 8.614
+        },
+        {
+          "id": "w30",
+          "text": "agua",
+          "start": 8.686,
+          "end": 8.905
+        },
+        {
+          "id": "w31",
+          "text": "trepa",
+          "start": 9.05,
+          "end": 9.414
+        },
+        {
+          "id": "w32",
+          "text": "por",
+          "start": 9.486,
+          "end": 9.559
+        },
+        {
+          "id": "w33",
+          "text": "ellos,",
+          "start": 9.632,
+          "end": 10.068
+        },
+        {
+          "id": "w34",
+          "text": "como",
+          "start": 10.141,
+          "end": 10.214
+        },
+        {
+          "id": "w35",
+          "text": "en",
+          "start": 10.25,
+          "end": 10.286
+        },
+        {
+          "id": "w36",
+          "text": "una",
+          "start": 10.359,
+          "end": 10.432
+        },
+        {
+          "id": "w37",
+          "text": "esponja.",
+          "start": 10.505,
+          "end": 10.967
+        },
+        {
+          "id": "w38",
+          "text": "Se",
+          "start": 11.288,
+          "end": 11.361
+        },
+        {
+          "id": "w39",
+          "text": "llama",
+          "start": 11.434,
+          "end": 11.652
+        },
+        {
+          "id": "w40",
+          "text": "capilaridad.",
+          "start": 11.849,
+          "end": 12.619
+        },
+        {
+          "id": "w41",
+          "text": "Cuando",
+          "start": 12.868,
+          "end": 13.05
+        },
+        {
+          "id": "w42",
+          "text": "se",
+          "start": 13.123,
+          "end": 13.195
+        },
+        {
+          "id": "w43",
+          "text": "evapora,",
+          "start": 13.232,
+          "end": 13.85
+        },
+        {
+          "id": "w44",
+          "text": "deja",
+          "start": 13.923,
+          "end": 14.141
+        },
+        {
+          "id": "w45",
+          "text": "sales:",
+          "start": 14.359,
+          "end": 14.657
+        },
+        {
+          "id": "w46",
+          "text": "ese",
+          "start": 14.936,
+          "end": 15.045
+        },
+        {
+          "id": "w47",
+          "text": "polvito",
+          "start": 15.118,
+          "end": 15.409
+        },
+        {
+          "id": "w48",
+          "text": "blanco",
+          "start": 15.481,
+          "end": 15.772
+        },
+        {
+          "id": "w49",
+          "text": "que",
+          "start": 15.845,
+          "end": 15.918
+        },
+        {
+          "id": "w50",
+          "text": "levanta",
+          "start": 15.99,
+          "end": 16.209
+        },
+        {
+          "id": "w51",
+          "text": "la",
+          "start": 16.281,
+          "end": 16.354
+        },
+        {
+          "id": "w52",
+          "text": "pintura.",
+          "start": 16.427,
+          "end": 16.848
+        },
+        {
+          "id": "w53",
+          "text": "Por",
+          "start": 17.115,
+          "end": 17.188
+        },
+        {
+          "id": "w54",
+          "text": "eso",
+          "start": 17.297,
+          "end": 17.406
+        },
+        {
+          "id": "w55",
+          "text": "pintar",
+          "start": 17.478,
+          "end": 17.697
+        },
+        {
+          "id": "w56",
+          "text": "arriba",
+          "start": 17.769,
+          "end": 18.06
+        },
+        {
+          "id": "w57",
+          "text": "no",
+          "start": 18.133,
+          "end": 18.278
+        },
+        {
+          "id": "w58",
+          "text": "sirve:",
+          "start": 18.351,
+          "end": 18.738
+        },
+        {
+          "id": "w59",
+          "text": "vuelve.",
+          "start": 18.972,
+          "end": 19.404
+        },
+        {
+          "id": "w60",
+          "text": "Hay",
+          "start": 19.698,
+          "end": 19.771
+        },
+        {
+          "id": "w61",
+          "text": "que",
+          "start": 19.844,
+          "end": 19.916
+        },
+        {
+          "id": "w62",
+          "text": "cortarle",
+          "start": 19.989,
+          "end": 20.353
+        },
+        {
+          "id": "w63",
+          "text": "el",
+          "start": 20.425,
+          "end": 20.498
+        },
+        {
+          "id": "w64",
+          "text": "paso",
+          "start": 20.535,
+          "end": 20.789
+        },
+        {
+          "id": "w65",
+          "text": "con",
+          "start": 20.862,
+          "end": 20.935
+        },
+        {
+          "id": "w66",
+          "text": "un",
+          "start": 20.971,
+          "end": 21.007
+        },
+        {
+          "id": "w67",
+          "text": "tratamiento",
+          "start": 21.08,
+          "end": 21.589
+        },
+        {
+          "id": "w68",
+          "text": "contra",
+          "start": 21.735,
+          "end": 21.88
+        },
+        {
+          "id": "w69",
+          "text": "la",
+          "start": 21.916,
+          "end": 21.953
+        },
+        {
+          "id": "w70",
+          "text": "humedad.",
+          "start": 22.025,
+          "end": 22.328
+        },
+        {
+          "id": "w71",
+          "text": "¿Tenés",
+          "start": 22.579,
+          "end": 22.822
+        },
+        {
+          "id": "w72",
+          "text": "esta",
+          "start": 22.895,
+          "end": 22.968
+        },
+        {
+          "id": "w73",
+          "text": "mancha?",
+          "start": 23.04,
+          "end": 23.437
+        },
+        {
+          "id": "w74",
+          "text": "Comentá",
+          "start": 23.741,
+          "end": 24.104
+        },
+        {
+          "id": "w75",
+          "text": "HUMEDAD.",
+          "start": 24.29,
+          "end": 24.854
+        }
+      ],
+      "source": "recording"
+    }
+  ],
+  "sfx": [],
+  "total_duration_s": 27.6
+}

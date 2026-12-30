@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Catoira · La humedad que sube</title>
+    <script src="assets/lib/gsap.min.js"></script>
+    <script src="assets/subs.js"></script>
+    <style>
+      @font-face { font-family: "MontserratV"; src: url("assets/fonts/montserrat-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+      @font-face { font-family: "InterV"; src: url("assets/fonts/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+      :root { --noche: #04141c; --petroleo: #0a2c4e; --teal: #13857f; --agua: #5fd0c1; --hueso: #eef3f1; --rojo: #e5484d; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--noche); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "MontserratV", sans-serif; color: var(--hueso); }
+      #stage { position: absolute; inset: 0; }
+      #gl { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; }
+      #velo { position: absolute; left: 0; top: 0; width: 1080px; height: 900px; background: linear-gradient(180deg, rgba(4,20,28,.78) 0%, rgba(4,20,28,.45) 45%, rgba(4,20,28,0) 100%); }
+      #dim { position: absolute; inset: 0; background: #04141c; opacity: 0; }
+      #vig { position: absolute; inset: 0; background: radial-gradient(120% 75% at 50% 45%, rgba(4,20,28,0) 55%, rgba(4,20,28,.55) 100%); pointer-events: none; }
+      .marca { position: absolute; width: 46px; height: 46px; border-color: rgba(95,208,193,.55); border-style: solid; border-width: 0; }
+      .m1 { left: 70px; top: 230px; border-left-width: 3px; border-top-width: 3px; }
+      .m2 { right: 70px; top: 230px; border-right-width: 3px; border-top-width: 3px; }
+      .m3 { left: 70px; bottom: 600px; border-left-width: 3px; border-bottom-width: 3px; }
+      .m4 { right: 70px; bottom: 600px; border-right-width: 3px; border-bottom-width: 3px; }
+      .layer { position: absolute; inset: 0; pointer-events: none; }
+      .t-hook { position: absolute; left: 0; width: 1080px; top: 330px; text-align: center; font-weight: 800; text-transform: uppercase; line-height: .98; letter-spacing: -.01em; }
+      .t-hook .l1 { display: block; font-size: 104px; color: #fff; text-shadow: 0 8px 30px rgba(0,0,0,.55); }
+      .t-hook .l2 { display: block; font-size: 104px; color: var(--agua); text-shadow: 0 8px 30px rgba(0,0,0,.55); }
+      .pill { position: absolute; display: inline-flex; align-items: center; gap: 14px; padding: 16px 28px 18px; border-radius: 22px; background: rgba(4,20,28,.78); border: 3px solid rgba(95,208,193,.75); font-weight: 800; font-size: 46px; text-transform: uppercase; letter-spacing: .01em; color: #fff; white-space: nowrap; box-shadow: 0 14px 40px rgba(0,0,0,.35); }
+      .pill.ac { color: var(--agua); }
+      .pill.mal { border-color: rgba(229,72,77,.9); }
+      .pill .tach { position: absolute; left: 18px; right: 18px; top: 50%; height: 7px; margin-top: -3px; background: var(--rojo); border-radius: 4px; transform-origin: 0 50%; }
+      .equis { position: absolute; width: 120px; height: 120px; }
+      .flecha { position: absolute; overflow: visible; }
+      .big { position: absolute; left: 0; width: 1080px; text-align: center; font-weight: 900; text-transform: uppercase; }
+      #capi { top: 760px; font-size: 118px; letter-spacing: -.015em; color: #fff; text-shadow: 0 10px 40px rgba(0,0,0,.6); }
+      #capi span { display: inline-block; }
+      #capi-sub { top: 905px; font-family: "InterV", sans-serif; font-weight: 700; font-size: 42px; color: var(--agua); text-transform: none; }
+      #sello { position: absolute; left: 220px; top: 640px; width: 640px; padding: 18px 0 22px; text-align: center; border: 10px solid var(--rojo); border-radius: 22px; color: var(--rojo); font-weight: 900; font-size: 116px; letter-spacing: .02em; background: rgba(238,243,241,.9); }
+      #fin-t { top: 400px; font-size: 96px; line-height: 1; }
+      #fin-t .l2 { color: var(--agua); }
+      #fin-c { top: 640px; font-size: 58px; font-weight: 800; color: #fff; letter-spacing: .06em; }
+      #fin-pill { position: absolute; left: 240px; top: 730px; width: 600px; height: 150px; border-radius: 75px; background: linear-gradient(135deg, #13857f, #2fb3a5); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 84px; color: #fff; letter-spacing: .02em; box-shadow: 0 20px 60px rgba(19,133,127,.45); }
+      #seguir { position: absolute; left: 110px; top: 1010px; width: 860px; height: 168px; border-radius: 84px; background: #fff; display: flex; align-items: center; gap: 26px; padding-left: 34px; box-shadow: 0 18px 50px rgba(0,0,0,.35); }
+      #seguir img { width: 112px; height: 112px; }
+      #seguir .s1 { font-weight: 800; font-size: 34px; color: var(--teal); letter-spacing: .02em; }
+      #seguir .s2 { font-weight: 800; font-size: 46px; color: #04141c; }
+      /* subtítulos: estilo del bloque caption-highlight del registro, con los colores de Catoira */
+      #caps { position: absolute; inset: 0; }
+      .cg { position: absolute; left: 0; width: 1080px; top: 1120px; display: flex; justify-content: center; gap: 6px; padding: 0 150px; opacity: 0; visibility: hidden; }
+      .cw { position: relative; display: inline-block; padding: 6px 14px 10px; font-weight: 800; font-size: 74px; line-height: 1; text-transform: uppercase; color: #fff; letter-spacing: .01em; text-shadow: 0 5px 16px rgba(0,0,0,.6); white-space: nowrap; }
+      .cw .bg { position: absolute; inset: 0; border-radius: 12px; background: linear-gradient(135deg, #13857f, #1d9e94); opacity: 0; transform-origin: 0 50%; box-shadow: 0 10px 26px rgba(19,133,127,.35); }
+      .cw.k .bg { background: linear-gradient(135deg, #5fd0c1, #8fe8db); }
+      .cw .tx { position: relative; }
+      .cw.k .tx { text-shadow: 0 5px 16px rgba(0,0,0,.35); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="27.6" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="27.6" data-track-index="0">
+        <canvas id="gl" width="1080" height="1920"></canvas>
+        <div id="velo"></div>
+        <div id="dim"></div>
+        <div id="vig"></div>
+        <div class="marca m1"></div><div class="marca m2"></div><div class="marca m3"></div><div class="marca m4"></div>
+      </div>
+
+      <div id="ov" class="layer clip" data-start="0" data-duration="27.6" data-track-index="1">
+        <!-- 0 · gancho -->
+        <div id="hook" class="t-hook"><span class="l1">Esta mancha</span><span class="l2">sube del suelo</span></div>
+        <svg id="fl-hook" class="flecha" style="left:560px;top:640px" width="300" height="360" viewBox="0 0 300 360"><path id="fl-hook-p" d="M40 10 C 160 40, 230 150, 200 330" pathLength="100" fill="none" stroke="#5fd0c1" stroke-width="12" stroke-linecap="round" style="stroke-dasharray:100 120;stroke-dashoffset:110"/><path id="fl-hook-h" d="M160 300 L200 340 L238 296" fill="none" stroke="#5fd0c1" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" opacity="0"/></svg>
+        <!-- 2 · no es pintura vieja -->
+        <div id="p-vieja" class="pill" style="left:230px;top:560px">¿Pintura vieja?<i class="tach"></i></div>
+        <!-- 3.5 · corte -->
+        <div id="p-suelo" class="pill ac" style="left:150px;top:1010px">Agua del suelo</div>
+        <div id="p-sube" class="pill" style="left:560px;top:430px">Sube ↑</div>
+        <!-- 5.2 · ladrillo y mezcla -->
+        <div id="p-ladrillo" class="pill" style="left:150px;top:470px">Ladrillo</div>
+        <div id="p-mezcla" class="pill ac" style="left:560px;top:860px">Mezcla</div>
+        <!-- 7.4 · poros -->
+        <div id="p-poros" class="pill" style="left:270px;top:300px">Poros finitos</div>
+        <div id="p-fino" class="pill ac" style="left:170px;top:300px">Más fino → sube más</div>
+        <!-- 11.8 · capilaridad -->
+        <div id="capi" class="big"></div>
+        <div id="capi-sub" class="big">el agua trepa por los poros</div>
+        <!-- 13 · evapora, sales, pintura -->
+        <div id="p-evap" class="pill" style="left:190px;top:420px">Se evapora</div>
+        <div id="p-sales" class="pill ac" style="left:520px;top:600px">Sales</div>
+        <div id="p-levanta" class="pill" style="left:170px;top:880px">Levanta la pintura</div>
+        <!-- 17 · pintar arriba no sirve -->
+        <div id="p-pintar" class="pill" style="left:250px;top:420px">Pintar arriba<i class="tach"></i></div>
+        <div id="sello">VUELVE</div>
+        <!-- 19.7 · barrera -->
+        <div id="p-barrera" class="pill ac" style="left:150px;top:950px">Barrera</div>
+        <div id="p-trat" class="pill" style="left:150px;top:360px;white-space:normal;width:780px;text-align:center;justify-content:center;line-height:1.08">Tratamiento contra la humedad</div>
+        <!-- 22.5 · cierre -->
+        <div id="fin-t" class="big"><span class="l1">¿Tenés esta</span><br /><span class="l2">mancha?</span></div>
+        <div id="fin-c" class="big">COMENTÁ</div>
+        <div id="fin-pill">HUMEDAD</div>
+        <div id="seguir"><img src="assets/simbolo.png" alt="" /><div><div class="s1">SEGUINOS PARA MÁS</div><div class="s2">@a.servicios.integrales</div></div></div>
+      </div>
+
+      <div id="caps" class="layer clip" data-start="0" data-duration="27.6" data-track-index="2" data-track-kind="captions"></div>
+
+      <audio id="voz" src="assets/voice/voz.wav" data-start="0" data-duration="27.6" data-track-index="3" data-volume="1.62181"></audio>
+      <audio id="musica" src="assets/bgm/track.wav" data-start="0" data-duration="27.6" data-track-index="4" data-volume="1" data-fade-out="1.2"
+        data-automation='{"version":1,"lanes":[{"target":"volume","points":[{"t":0,"v":0.171},{"t":0.25,"v":0.111},{"t":11.45,"v":0.111},{"t":11.6,"v":0},{"t":11.85,"v":0},{"t":12.0,"v":0.111},{"t":22.4,"v":0.111},{"t":24.9,"v":0.273},{"t":27.6,"v":0.273}]}]}'></audio>
+    </div>
+
+    <svg width="0" height="0" style="position:absolute"><filter id="hblur" x="-10%" y="0" width="120%" height="100%"><feGaussianBlur id="hblur-n" stdDeviation="0 0" /></filter></svg>
+
+    <script>
+      // ---- reloj compartido: el 3D (módulo) dibuja desde el tiempo del seek ----
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady.three = new Promise(function (r) { window.__threeListo = r; });
+      window.__tSeek = 0;
+      window.addEventListener("hf-seek", function (e) { window.__tSeek = e.detail.time; if (window.__dibujar) window.__dibujar(e.detail.time); });
+
+      (function () {
+        var tl = gsap.timeline({ paused: true });
+        var D = 27.6;
+        function entra(sel, t, o) {
+          o = o || {};
+          tl.fromTo(sel, { opacity: 0, scale: o.s0 || 0.86, y: o.y0 || 18, filter: "blur(8px)" },
+            { opacity: 1, scale: 1, y: 0, filter: "blur(0px)", duration: o.d || 0.32, ease: o.e || "back.out(1.6)", immediateRender: t < 0.01 ? false : true }, t);
+        }
+        function sale(sel, t, d) {
+          tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: d || 0.16, ease: "power2.in" }, t);
+        }
+        // estados de inicio: todo lo que entra después arranca oculto
+        gsap.set(["#p-vieja", "#p-suelo", "#p-sube", "#p-ladrillo", "#p-mezcla", "#p-poros", "#p-fino", "#capi-sub", "#p-evap", "#p-sales", "#p-levanta", "#p-pintar", "#sello", "#p-barrera", "#p-trat", "#fin-t", "#fin-c", "#fin-pill", "#seguir"], { opacity: 0 });
+
+        // 0 · gancho: ya está en pantalla en el cuadro 0 (es la portada)
+        tl.to("#fl-hook-p", { strokeDashoffset: 0, duration: 0.45, ease: "power2.out", autoRound: false }, 0.25);
+        tl.to("#fl-hook-h", { opacity: 1, duration: 0.1 }, 0.62);
+        sale(["#hook", "#fl-hook"], 1.88, 0.18);
+
+        // 2.08 · "No es pintura vieja"
+        entra("#p-vieja", 2.08);
+        tl.fromTo("#p-vieja .tach", { scaleX: 0 }, { scaleX: 1, duration: 0.22, ease: "power3.out" }, 2.66);
+        tl.to("#p-vieja", { borderColor: "rgba(229,72,77,.9)", duration: 0.1 }, 2.66);
+        sale("#p-vieja", 3.2);
+
+        // 3.5 · corte de la pared
+        entra("#p-suelo", 3.9); entra("#p-sube", 4.0);
+        sale(["#p-suelo", "#p-sube"], 5.15);
+        entra("#p-ladrillo", 5.42); entra("#p-mezcla", 6.0);
+        sale(["#p-ladrillo", "#p-mezcla"], 6.3, 0.14);
+
+        // 7.4 · poros
+        entra("#p-poros", 7.38);
+        entra("#p-fino", 9.6);
+        sale("#p-poros", 9.45, 0.14);
+        sale("#p-fino", 11.55, 0.14);
+
+        // 11.85 · CAPILARIDAD: letra por letra, cae y queda quieta
+        var capi = document.getElementById("capi");
+        "CAPILARIDAD".split("").forEach(function (c, i) {
+          var s = document.createElement("span"); s.textContent = c; capi.appendChild(s);
+        });
+        tl.fromTo("#capi span", { opacity: 0, y: -90, scale: 1.5, filter: "blur(10px)" },
+          { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.26, ease: "back.out(2)", stagger: 0.034 }, 11.85);
+        entra("#capi-sub", 12.2, { d: 0.25, e: "expo.out" });
+        sale(["#capi", "#capi-sub"], 12.7, 0.15);
+
+        // 13 · evaporación, sales, pintura
+        entra("#p-evap", 13.23); entra("#p-sales", 14.36); entra("#p-levanta", 15.99);
+        sale(["#p-evap", "#p-sales", "#p-levanta"], 16.95);
+
+        // 17.5 · pintar arriba no sirve: vuelve
+        entra("#p-pintar", 17.48);
+        tl.fromTo("#p-pintar .tach", { scaleX: 0 }, { scaleX: 1, duration: 0.22, ease: "power3.out" }, 18.35);
+        tl.to("#p-pintar", { borderColor: "rgba(229,72,77,.9)", duration: 0.1 }, 18.35);
+        tl.fromTo("#sello", { opacity: 0, scale: 2.4, rotation: -4 }, { opacity: 1, scale: 1, rotation: -9, duration: 0.2, ease: "power4.in" }, 18.92);
+        tl.fromTo(["#gl", "#sello"], { x: 0 }, { x: 12, duration: 0.04, yoyo: true, repeat: 3, ease: "none", immediateRender: false }, 19.12);
+        sale(["#p-pintar", "#sello"], 19.4, 0.14);
+
+        // 19.7 · barrera
+        entra("#p-barrera", 20.0);
+        entra("#p-trat", 21.08, { d: 0.3, e: "expo.out" });
+        sale(["#p-barrera", "#p-trat"], 22.3);
+
+        // 22.58 · cierre
+        tl.fromTo("#dim", { opacity: 0 }, { opacity: 0.62, duration: 0.4, ease: "power2.inOut" }, 22.45);
+        entra("#fin-t", 22.58, { d: 0.36 });
+        entra("#fin-c", 23.74, { d: 0.28, e: "expo.out" });
+        tl.fromTo("#fin-pill", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.34, ease: "back.out(2.2)" }, 24.29);
+        tl.fromTo("#seguir", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 24.95);
+
+        // subtítulos (bloque caption-highlight adaptado): un grupo a la vez, la palabra que suena se marca
+        var caps = document.getElementById("caps");
+        (window.SUBS || []).filter(function (g) { return !(g.s > 11.7 && g.s < 12.8); }).forEach(function (g, gi) {
+          var el = document.createElement("div"); el.className = "cg"; el.id = "cg" + gi;
+          g.w.forEach(function (w, wi) {
+            var s = document.createElement("span"); s.className = "cw" + (w[3] ? " k" : ""); s.id = "cw" + gi + "_" + wi;
+            s.innerHTML = '<i class="bg"></i><span class="tx"></span>'; s.querySelector(".tx").textContent = w[0].toUpperCase();
+            el.appendChild(s);
+          });
+          caps.appendChild(el);
+          var largo = g.w.map(function (w) { return w[0]; }).join(" ").length;
+          if (largo > 15) gsap.set(el, { scale: Math.max(0.72, 15 / largo) });
+          tl.set(el, { visibility: "visible" }, g.s);
+          tl.fromTo(el, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.1, ease: "power2.out" }, g.s);
+          g.w.forEach(function (w, wi) {
+            var bg = el.children[wi].querySelector(".bg");
+            var tx = el.children[wi].querySelector(".tx");
+            tl.fromTo(bg, { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: Math.min(0.12, w[2] - w[1]), ease: "power2.out" }, w[1]);
+            if (w[3]) tl.fromTo(tx, { color: "#ffffff" }, { color: "#04141c", duration: 0.06 }, w[1] + 0.04);
+            if (wi < g.w.length - 1) {
+              tl.to(bg, { opacity: 0, duration: 0.08, ease: "power2.in" }, g.w[wi + 1][1]);
+              if (w[3]) tl.to(tx, { color: "#ffffff", duration: 0.06 }, g.w[wi + 1][1]);
+            }
+          });
+          tl.to(el, { opacity: 0, duration: 0.08, ease: "power2.in" }, g.e - 0.08);
+          tl.set(el, { opacity: 0, visibility: "hidden" }, g.e);
+        });
+
+        tl.to({}, { duration: 0.01 }, D - 0.01);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = tl;
+      })();
+    </script>
+
+    <script type="module">
+      import * as THREE from "./assets/lib/three.module.js";
+      const W = 1080, H = 1920;
+      const canvas = document.getElementById("gl");
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+      renderer.setPixelRatio(1);
+      renderer.setSize(W, H, false);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.05;
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color("#04141c");
+      const cam = new THREE.PerspectiveCamera(40, W / H, 0.02, 200);
+
+      // ---------- utilidades puras ----------
+      const E = (n) => gsap.parseEase(n);
+      const eOut = E("expo.out"), eIn = E("power3.in"), eIO = E("power2.inOut"), eP2o = E("power2.out"), eBack = E("back.out(1.8)");
+      const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+      const pr = (t, a, b) => cl((t - a) / (b - a));
+      const mix = (a, b, k) => a + (b - a) * k;
+      function rng(seed) { return function () { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+      const R = rng(16);
+
+      // ---------- luces ----------
+      scene.add(new THREE.HemisphereLight("#cfe9ff", "#3a2a20", 1.1));
+      const key = new THREE.DirectionalLight("#ffe2c0", 2.4); key.position.set(3, 6, 5); scene.add(key);
+      const rim = new THREE.DirectionalLight("#6fd6ff", 1.3); rim.position.set(-5, 2, -3); scene.add(rim);
+
+      // ================= A · la pared (sombreador propio: mancha, borde, sales, pintura) =================
+      const gA = new THREE.Group(); scene.add(gA);
+      const NOISE = `
+        float h21(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
+        float vn(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
+          return mix(mix(h21(i),h21(i+vec2(1,0)),f.x), mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x), f.y); }
+        float fbm(vec2 p){ float s=0., a=.5; for(int i=0;i<5;i++){ s+=a*vn(p); p*=2.03; a*=.5; } return s; }`;
+      // A · la pared: revoque pintado, mancha que sube con borde amarillento, eflorescencia (polvo blanco) y pintura que se levanta
+      function matPared(lado) {
+        return new THREE.ShaderMaterial({
+          uniforms: { uWet: { value: 0.9 }, uSalt: { value: 0.25 }, uPeel: { value: 0.2 }, uPaint: { value: 0 }, uPaintX: { value: -9 }, uBleed: { value: 0 } },
+          vertexShader: `varying vec2 vP; void main(){ vec4 w=modelMatrix*vec4(position,1.); vP=${lado ? "vec2(w.z+7.3,w.y)" : "w.xy"}; gl_Position=projectionMatrix*viewMatrix*w; }`,
+          fragmentShader: `varying vec2 vP; uniform float uWet,uSalt,uPeel,uPaint,uPaintX,uBleed;
+            ${NOISE}
+            void main(){
+              vec2 p=vP; float on=step(.001,uWet);
+              float g=vn(p*38.); float gm=fbm(p*3.2);
+              vec3 base=vec3(.915,.9,.865)*(.975+.035*gm+.012*g);
+              float edge=uWet+.2*(fbm(vec2(p.x*1.05,1.7))-.5)+.06*(fbm(vec2(p.x*4.2,5.3))-.5);
+              float d=edge-p.y;
+              float wet=smoothstep(-.012,.07,d)*on;
+              float deep=smoothstep(0.,.7,d);
+              vec3 wc=mix(vec3(.80,.765,.69),vec3(.60,.565,.49),deep)*(.92+.13*fbm(p*2.6+9.));
+              vec3 col=mix(base,wc,wet);
+              float tide=exp(-pow((d-.012)/.028,2.))*on; col=mix(col,vec3(.60,.50,.35),tide*.55);
+              float band=smoothstep(0.,.05,d)*smoothstep(.5,.1,d)*on;
+              float powder=smoothstep(.5,.78,fbm(p*5.5+2.))*band*uSalt;
+              float grano=smoothstep(.86,.97,vn(p*95.))*band*uSalt;
+              col=mix(col,vec3(.975,.975,.96),clamp(powder*.9+grano*.55,0.,1.));
+              float pf=fbm(p*1.9+7.); float band2=smoothstep(-.02,.06,d)*smoothstep(.6,.15,d)*on;
+              float peel=smoothstep(.635,.655,pf)*band2*uPeel;
+              float rimL=(smoothstep(.605,.635,pf)-smoothstep(.635,.655,pf))*band2*uPeel;
+              col=mix(col,vec3(.70,.66,.59)*(.9+.2*g),peel);
+              col=mix(col,vec3(.99,.985,.97),rimL*.75);
+              col=mix(col,col*.72,smoothstep(.0,.02,pf-.655)*smoothstep(.04,.0,pf-.655)*band2*uPeel);
+              float roll=step(p.x,uPaintX)*step(.12,p.y)*step(p.y,1.5)*uPaint;
+              vec3 fresh=vec3(.94,.928,.895)*(.985+.02*gm);
+              vec3 back=mix(fresh,wc*1.02,wet*.85); back=mix(back,vec3(.6,.5,.35),tide*.5);
+              col=mix(col,mix(fresh,back,uBleed),roll);
+              float lum=.86+.2*smoothstep(-.2,2.6,p.y)-.05*abs(p.x-.2);
+              lum*=1.-.18*smoothstep(.35,0.,p.y);
+              gl_FragColor=vec4(col*lum,1.);
+            }`
+        });
+      }
+      const wallMat = matPared(false), sideMat = matPared(true);
+      wallMat.toneMapped = sideMat.toneMapped = false;
+      const wall = new THREE.Mesh(new THREE.PlaneGeometry(9, 7), wallMat); wall.position.set(1.0, 3.5, 0); gA.add(wall);
+      const side = new THREE.Mesh(new THREE.PlaneGeometry(7, 7), sideMat); side.rotation.y = Math.PI / 2; side.position.set(-1.55, 3.5, 3.5); gA.add(side);
+      // piso de baldosas
+      const piso = (() => { const c = document.createElement("canvas"); c.width = c.height = 512; const x = c.getContext("2d");
+        for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { const v = 52 + ((i + j) % 2) * 6 + (R() * 6) | 0; x.fillStyle = `rgb(${v + 8},${v + 4},${v})`; x.fillRect(i * 128, j * 128, 128, 128); }
+        x.strokeStyle = "rgba(20,18,16,.9)"; x.lineWidth = 6; for (let i = 0; i <= 4; i++) { x.beginPath(); x.moveTo(i * 128, 0); x.lineTo(i * 128, 512); x.stroke(); x.beginPath(); x.moveTo(0, i * 128); x.lineTo(512, i * 128); x.stroke(); }
+        const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(4, 3); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+      const floorA = new THREE.Mesh(new THREE.PlaneGeometry(9, 7), new THREE.MeshStandardMaterial({ map: piso, roughness: 0.55, metalness: 0.0 }));
+      floorA.rotation.x = -Math.PI / 2; floorA.position.set(1.0, 0, 3.5); gA.add(floorA);
+      const zocM = new THREE.MeshStandardMaterial({ color: "#d9d2c4", roughness: 0.6 });
+      const zoc = new THREE.Mesh(new THREE.BoxGeometry(9, 0.1, 0.025), zocM); zoc.position.set(1.0, 0.05, 0.0125); gA.add(zoc);
+      const zoc2 = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.1, 7), zocM); zoc2.position.set(-1.537, 0.05, 3.5); gA.add(zoc2);
+      // enchufe (en la zona húmeda, como pasa en las casas)
+      const enchufe = new THREE.Group(); enchufe.position.set(0.58, 0.36, 0.008); gA.add(enchufe);
+      enchufe.add(new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.11, 0.014), new THREE.MeshStandardMaterial({ color: "#f4f2ec", roughness: 0.35 })));
+      [-0.022, 0.022].forEach((x) => { const h = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.007, 0.004, 12), new THREE.MeshStandardMaterial({ color: "#222" })); h.rotation.x = Math.PI / 2; h.position.set(x, 0, 0.008); enchufe.add(h); });
+      // cristalitos de sal
+      const NS = 60, saltM = new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.25, emissive: "#ffffff", emissiveIntensity: 0.2 });
+      const salts = new THREE.InstancedMesh(new THREE.OctahedronGeometry(0.009), saltM, NS); gA.add(salts);
+      const saltP = Array.from({ length: NS }, () => ({ x: -0.6 + R() * 1.9, y: 0.6 + R() * 0.28, d: R() * 0.6, r: R() * 6 }));
+      // escamas de pintura que se caen
+      const NF = 14, flakes = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.06, 0.04), new THREE.MeshStandardMaterial({ color: "#ece7dc", side: THREE.DoubleSide, roughness: 0.9 }), NF); gA.add(flakes);
+      const flakeP = Array.from({ length: NF }, () => ({ x: -0.5 + R() * 1.6, y: 0.62 + R() * 0.25, d: R() * 0.5, vx: (R() - 0.5) * 0.2, vz: 0.12 + R() * 0.2, s: R() * 10 }));
+      // vapor
+      const NV = 120, vG = new THREE.BufferGeometry(), vPos = new Float32Array(NV * 3); vG.setAttribute("position", new THREE.BufferAttribute(vPos, 3));
+      const vTex = (() => { const c = document.createElement("canvas"); c.width = c.height = 64; const x = c.getContext("2d"); const g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+      const vM = new THREE.PointsMaterial({ size: 0.09, map: vTex, transparent: true, depthWrite: false, opacity: 0, color: "#e8fbf8" });
+      const vapor = new THREE.Points(vG, vM); gA.add(vapor);
+      const vapP = Array.from({ length: NV }, () => ({ x: -0.6 + R() * 1.9, y: 0.15 + R() * 0.7, d: R(), sp: 0.3 + R() * 0.3, w: R() * 6 }));
+      // rodillo
+      const roller = new THREE.Group(); gA.add(roller);
+      const rol = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.75, 32), new THREE.MeshStandardMaterial({ color: "#f2efe6", roughness: 0.95 })); rol.position.set(0, 0, 0.07); roller.add(rol);
+      const mango = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.32, 12), new THREE.MeshStandardMaterial({ color: "#8a8f94", metalness: 0.6, roughness: 0.4 })); mango.rotation.x = Math.PI / 2; mango.position.set(0, 0, 0.24); roller.add(mango);
+      const puno = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.36, 16), new THREE.MeshStandardMaterial({ color: "#13857f", roughness: 0.6 })); puno.rotation.x = Math.PI / 2; puno.position.set(0, 0, 0.56); roller.add(puno);
+
+      // ================= B · corte: suelo con agua, cimiento y pared =================
+      const XB = 40; const gB = new THREE.Group(); gB.position.x = XB; scene.add(gB);
+      const texTierra = (() => { const c = document.createElement("canvas"); c.width = c.height = 256; const x = c.getContext("2d"); x.fillStyle = "#6b4a33"; x.fillRect(0, 0, 256, 256);
+        for (let i = 0; i < 1400; i++) { const v = R(); x.fillStyle = v < 0.5 ? "rgba(40,26,16,.35)" : "rgba(150,110,80,.3)"; const r = 1 + R() * 3; x.fillRect(R() * 256, R() * 256, r, r); }
+        const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(6, 2); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+      const tierra = new THREE.Mesh(new THREE.BoxGeometry(10, 2.6, 2.0), new THREE.MeshStandardMaterial({ map: texTierra, roughness: 1 })); tierra.position.set(0, -1.3, -0.74); gB.add(tierra);
+      const napa = new THREE.Mesh(new THREE.BoxGeometry(10.02, 0.75, 2.02), new THREE.MeshStandardMaterial({ color: "#36c2b2", transparent: true, opacity: 0.85, emissive: "#13857f", emissiveIntensity: 0.75, roughness: 0.15 }));
+      napa.position.set(0, -2.225, -0.74); gB.add(napa);
+      const humSuelo = new THREE.Mesh(new THREE.BoxGeometry(10.03, 1.1, 2.03), new THREE.MeshBasicMaterial({ color: "#123f45", transparent: true, opacity: 0.0, depthWrite: false })); humSuelo.position.set(0, -1.3, -0.74); gB.add(humSuelo);
+      const pasto = new THREE.Mesh(new THREE.BoxGeometry(10, 0.08, 2.0), new THREE.MeshStandardMaterial({ color: "#4f7d3f", roughness: 1 })); pasto.position.set(0, 0.0, -0.74); gB.add(pasto);
+      const contra = new THREE.Mesh(new THREE.BoxGeometry(5.4, 0.12, 1.4), new THREE.MeshStandardMaterial({ color: "#8e9296", roughness: 0.9 })); contra.position.set(0, 0.06, 0.95); gB.add(contra);
+      const ROWS = 15, BW = 0.54, BH = 0.2, GAP = 0.04, XW0 = -2.5, XW1 = 2.5;
+      const mezclaB = new THREE.Mesh(new THREE.BoxGeometry(XW1 - XW0, ROWS * (BH + GAP), 0.46), new THREE.MeshStandardMaterial({ color: "#bdb5a8", roughness: 1 }));
+      mezclaB.position.set(0, -0.75 + ROWS * (BH + GAP) / 2, 0.02); gB.add(mezclaB);
+      const bricks = new THREE.InstancedMesh(new THREE.BoxGeometry(BW, BH, 0.48), new THREE.MeshStandardMaterial({ roughness: 0.92 }), 200); gB.add(bricks);
+      const bInfo = []; { const m = new THREE.Matrix4(); let k = 0; const ST = BW + GAP;
+        for (let r = 0; r < ROWS; r++) { const y = -0.75 + r * (BH + GAP) + BH / 2;
+          for (let x0 = XW0 - (r % 2 ? ST / 2 : 0); x0 < XW1; x0 += ST) { const l = Math.max(x0, XW0), rr = Math.min(x0 + BW, XW1); if (rr - l < 0.08) continue;
+            m.makeScale((rr - l) / BW, 1, 1); m.setPosition((l + rr) / 2, y, 0.03); bricks.setMatrixAt(k, m); bInfo.push({ y, x: (l + rr) / 2, n: R() }); k++; } }
+        bricks.count = k; }
+      const cDry = new THREE.Color("#b5603a"), cWet = new THREE.Color("#4b2b27"), cTmp = new THREE.Color();
+      const arrM = new THREE.MeshStandardMaterial({ color: "#7fe3d6", emissive: "#2fb3a5", emissiveIntensity: 1.0, transparent: true, opacity: 0 });
+      const arrows = [-1.5, 0, 1.5].map((x) => { const g = new THREE.Group(); const c = new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.34, 24), arrM); c.position.y = 0.42; const s = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.55, 14), arrM); g.add(c, s); g.position.set(x, 0, 0.36); gB.add(g); return g; });
+      const barM = new THREE.MeshStandardMaterial({ color: "#5fd0c1", emissive: "#5fd0c1", emissiveIntensity: 1.5, roughness: 0.3 });
+      const barrera = new THREE.Mesh(new THREE.BoxGeometry(XW1 - XW0 + 0.04, 0.08, 0.5), barM); barrera.position.set(0, 0.24, 0.03); gB.add(barrera);
+      const glowM = new THREE.MeshBasicMaterial({ color: "#5fd0c1", transparent: true, opacity: 0.25, blending: THREE.AdditiveBlending, depthWrite: false });
+      const glow = new THREE.Mesh(new THREE.BoxGeometry(XW1 - XW0 + 0.1, 0.3, 0.56), glowM); glow.position.copy(barrera.position); gB.add(glow);
+
+      // ================= C · adentro del ladrillo: los poros como tubitos =================
+      const XC = 80; const gC = new THREE.Group(); gC.position.x = XC; scene.add(gC);
+      const fondoC = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.ShaderMaterial({ vertexShader: `varying vec2 vU; void main(){ vU=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+        fragmentShader: `varying vec2 vU; ${NOISE} void main(){ vec2 p=vU*12.; float n=fbm(p); float holes=smoothstep(.6,.7,fbm(p*2.2+4.)); vec3 c=mix(vec3(.28,.12,.07),vec3(.50,.24,.14),n); c=mix(c,vec3(.13,.06,.04),holes*.7); float v=1.-.7*length(vU-.5); gl_FragColor=vec4(c*v,1.); }` }));
+      fondoC.material.toneMapped = false; fondoC.position.set(0, 1.4, -2.4); gC.add(fondoC);
+      const charco = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.3, 1.4), new THREE.MeshStandardMaterial({ color: "#36c2b2", emissive: "#13857f", emissiveIntensity: 0.6, transparent: true, opacity: 0.88, roughness: 0.15 }));
+      charco.position.set(0, -0.15, 0); gC.add(charco);
+      const RAD = [0.17, 0.13, 0.095, 0.065, 0.04], XS = [-0.66, -0.26, 0.1, 0.42, 0.68];
+      const glassM = new THREE.MeshStandardMaterial({ color: "#e6fbf7", transparent: true, opacity: 0.2, roughness: 0.05, metalness: 0.1, side: THREE.DoubleSide, depthWrite: false });
+      const waterM = new THREE.MeshStandardMaterial({ color: "#4fc9bb", emissive: "#13857f", emissiveIntensity: 0.75, roughness: 0.15 });
+      const cols = RAD.map((r, i) => {
+        const tube = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 2.9, 40, 1, true), glassM); tube.position.set(XS[i], 1.35, 0); gC.add(tube);
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(r, 0.01, 8, 40), new THREE.MeshBasicMaterial({ color: "#bff5ec" })); ring.rotation.x = Math.PI / 2; ring.position.set(XS[i], 2.8, 0); gC.add(ring);
+        const w = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.88, r * 0.88, 1, 40), waterM); w.position.set(XS[i], 0, 0); gC.add(w);
+        const men = new THREE.Mesh(new THREE.SphereGeometry(r * 0.88, 24, 10, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), new THREE.MeshStandardMaterial({ color: "#a6f0e5", emissive: "#2fb3a5", emissiveIntensity: 0.7 }));
+        men.scale.y = -0.35; gC.add(men);
+        return { w, men, x: XS[i], h: Math.min(2.55, 0.088 / r) };
+      });
+
+      // ================= cámara: tramos con su curva =================
+      const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
+      const lin = (k) => k;
+      const TR = [
+        [0, 3.25, v3(0.42, 1.3, 3.85), v3(0.34, 1.2, 3.45), v3(0.15, 0.82, 0), v3(0.15, 0.8, 0), eIO],
+        [3.25, 3.5, v3(0.34, 1.2, 3.45), v3(0.9, 2.1, 5.6), v3(0.15, 0.8, 0), v3(0.15, 1.2, 0), eIn],
+        [3.5, 4.2, v3(XB + 2.0, 0.2, 5.2), v3(XB + 2.9, 0.45, 8.0), v3(XB, -0.35, 0), v3(XB + 0.1, -0.2, 0), eOut],
+        [4.2, 5.2, v3(XB + 2.9, 0.45, 8.0), v3(XB + 3.1, 0.55, 8.3), v3(XB + 0.1, -0.2, 0), v3(XB + 0.1, -0.15, 0), eIO],
+        [5.2, 6.2, v3(XB + 3.1, 0.55, 8.3), v3(XB - 0.2, 0.62, 1.05), v3(XB + 0.1, -0.15, 0), v3(XB - 0.28, 0.57, 0.27), eIO],
+        [6.2, 6.55, v3(XB - 0.2, 0.62, 1.05), v3(XB - 0.27, 0.57, 0.36), v3(XB - 0.28, 0.57, 0.27), v3(XB - 0.28, 0.57, 0.27), eIn],
+        [6.55, 7.4, v3(XC, 1.2, 1.6), v3(XC, 1.25, 4.6), v3(XC, 1.2, 0), v3(XC, 1.22, 0), eOut],
+        [7.4, 12.55, v3(XC, 1.25, 4.6), v3(XC + 0.12, 1.38, 4.95), v3(XC, 1.22, 0), v3(XC + 0.03, 1.3, 0), lin],
+        [12.55, 12.87, v3(XC + 0.12, 1.38, 4.95), v3(XC + 0.75, 2.05, 0.5), v3(XC + 0.03, 1.3, 0), v3(XC + 0.75, 2.0, 0), eIn],
+        [12.87, 13.6, v3(0.3, 0.85, 1.35), v3(0.32, 0.98, 2.35), v3(0.3, 0.75, 0), v3(0.3, 0.72, 0), eOut],
+        [13.6, 19.4, v3(0.32, 0.98, 2.35), v3(0.36, 0.95, 2.1), v3(0.3, 0.72, 0), v3(0.32, 0.7, 0), eIO],
+        [19.4, 19.65, v3(0.36, 0.95, 2.1), v3(1.9, 0.95, 2.1), v3(0.32, 0.7, 0), v3(1.9, 0.7, 0), eIn],
+        [19.65, 20.3, v3(XB + 1.2, 0.4, 6.6), v3(XB + 2.8, 0.5, 7.6), v3(XB - 1.2, -0.2, 0), v3(XB + 0.1, -0.15, 0), eOut],
+        [20.3, 22.55, v3(XB + 2.8, 0.5, 7.6), v3(XB + 3.0, 0.55, 7.9), v3(XB + 0.1, -0.15, 0), v3(XB + 0.1, -0.1, 0), eIO],
+        [22.55, 27.6, v3(0.7, 1.35, 4.1), v3(-0.05, 1.3, 3.85), v3(0.2, 0.95, 0), v3(0.15, 0.95, 0), lin]
+      ];
+      const P = new THREE.Vector3(), L = new THREE.Vector3();
+      function camara(t) {
+        let s = TR[0];
+        for (const x of TR) if (t >= x[0]) s = x;
+        const k = s[6](pr(t, s[0], s[1]));
+        P.lerpVectors(s[2], s[3], k); L.lerpVectors(s[4], s[5], k);
+        cam.position.copy(P); cam.lookAt(L);
+      }
+      const CORTES = [[3.5, 0.22, 0.45, "v"], [6.55, 0.3, 0.5, "v"], [12.87, 0.28, 0.5, "v"], [19.65, 0.24, 0.4, "h"], [22.55, 0.2, 0.4, "v"]];
+      const hb = document.getElementById("hblur-n");
+      function blur(t) {
+        let b = 0, horiz = false;
+        for (const [c, a, d, o] of CORTES) {
+          if (t >= c - a && t < c) { b = Math.max(b, 16 * eIn(pr(t, c - a, c))); horiz = o === "h"; }
+          if (t >= c && t < c + d) { b = Math.max(b, 14 * (1 - eOut(pr(t, c, c + d)))); horiz = o === "h"; }
+        }
+        if (horiz && b > 0.05) { hb.setAttribute("stdDeviation", (b * 2.2).toFixed(2) + " 0"); canvas.style.filter = "url(#hblur)"; }
+        else { canvas.style.filter = b > 0.05 ? `blur(${(b * 0.6).toFixed(2)}px)` : "none"; }
+      }
+
+      const M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), EU = new THREE.Euler(), S3 = new THREE.Vector3(), T3 = new THREE.Vector3();
+      function dibujar(t) {
+        const enA = t < 3.5 || (t >= 12.87 && t < 19.65) || t >= 22.55;
+        const enB = (t >= 3.5 && t < 6.55) || (t >= 19.65 && t < 22.55);
+        const enC = t >= 6.55 && t < 12.87;
+        gA.visible = enA; gB.visible = enB; gC.visible = enC;
+        camara(t); blur(t);
+
+        // --- A ---
+        const fin = t >= 22.55, pintada = t >= 17.48 && !fin;
+        const rx = mix(-0.9, 1.6, eIO(pr(t, 17.48, 18.25)));
+        for (const m of [wallMat, sideMat]) { const u = m.uniforms;
+          u.uWet.value = fin ? 0 : 0.9;
+          u.uSalt.value = fin ? 0 : (t < 14.36 ? 0.25 : mix(0.25, 1, eOut(pr(t, 14.36, 15.3))));
+          u.uPeel.value = fin ? 0 : (t < 15.99 ? 0.2 : mix(0.2, 1, eOut(pr(t, 15.99, 16.7))));
+          u.uPaint.value = fin || t >= 17.48 ? 1 : 0;
+          u.uPaintX.value = fin ? 9 : (t >= 17.48 ? rx : -9);
+          u.uBleed.value = fin ? 0 : eP2o(pr(t, 18.35, 19.05)); }
+        sideMat.uniforms.uPaintX.value = fin ? 9 : (t >= 18.25 ? 9 : -9);
+        roller.visible = t >= 17.3 && t < 18.7;
+        roller.position.set(t < 17.48 ? mix(-1.6, -0.9, eOut(pr(t, 17.3, 17.48))) : (t < 18.25 ? rx : mix(1.6, 2.6, eIn(pr(t, 18.25, 18.7)))), 0.78, 0.0);
+        rol.rotation.y = rx * 5;
+        for (let i = 0; i < NS; i++) { const p = saltP[i]; const k = pintada || fin ? 0 : (t < 14.36 ? 0 : eBack(pr(t, 14.36 + p.d, 14.62 + p.d)));
+          S3.setScalar(Math.max(0.0001, k)); EU.set(p.r, p.r * 1.3, 0); Q.setFromEuler(EU); T3.set(p.x, p.y, 0.008); M4.compose(T3, Q, S3); salts.setMatrixAt(i, M4); }
+        salts.instanceMatrix.needsUpdate = true;
+        for (let i = 0; i < NF; i++) { const p = flakeP[i]; const t0 = 16.0 + p.d; const dt = Math.max(0, t - t0); const vis = !pintada && !fin && t >= t0;
+          const y = Math.max(0.02, p.y - 2.2 * dt * dt), z = 0.01 + p.vz * dt; EU.set(dt * 7 + p.s, dt * 5, dt * 3); Q.setFromEuler(EU);
+          S3.setScalar(vis ? 1 : 0.0001); T3.set(p.x + p.vx * dt, y, z); M4.compose(T3, Q, S3); flakes.setMatrixAt(i, M4); }
+        flakes.instanceMatrix.needsUpdate = true;
+        const ve = pr(t, 13.1, 13.5) * (1 - pr(t, 14.9, 15.5));
+        vM.opacity = 0.7 * ve;
+        for (let i = 0; i < NV; i++) { const p = vapP[i]; const dt = ((t - 13.1 + p.d * 1.8) % 1.8 + 1.8) % 1.8;
+          vPos[i * 3] = p.x + 0.06 * Math.sin(dt * 2.5 + p.w); vPos[i * 3 + 1] = p.y + dt * p.sp; vPos[i * 3 + 2] = 0.04 + dt * 0.2; }
+        vG.attributes.position.needsUpdate = true;
+
+        // --- B ---
+        const sube = t < 19.65 ? mix(-0.85, 1.0, eP2o(pr(t, 3.65, 5.0))) : 1.0;
+        const seca = mix(1.0, 0.24, eIO(pr(t, 20.6, 22.3)));
+        humSuelo.material.opacity = 0.4 * pr(t, 3.55, 4.2);
+        for (let i = 0; i < bricks.count; i++) { const b = bInfo[i]; const ruido = (b.n - 0.5) * 0.16;
+          const w = t < 19.65 ? cl((sube + ruido - b.y) / 0.25) : (b.y < 0.24 ? 1 : cl((seca + ruido - b.y) / 0.25));
+          cTmp.copy(cDry).lerp(cWet, w * 0.9); cTmp.offsetHSL(0, 0, (b.n - 0.5) * 0.05); bricks.setColorAt(i, cTmp); }
+        bricks.instanceColor.needsUpdate = true;
+        let ao = 0;
+        if (t < 19.65) { ao = pr(t, 3.75, 3.95) * (1 - pr(t, 4.9, 5.15));
+          arrows.forEach((a, j) => { a.position.y = mix(-1.6, 0.75, eP2o(pr(t, 3.75 + j * 0.08, 5.0))); }); }
+        else { ao = pr(t, 20.55, 20.75) * (1 - pr(t, 21.9, 22.2));
+          arrows.forEach((a, j) => { a.position.y = mix(-1.6, -0.45, eBack(pr(t, 20.55 + j * 0.1, 21.2 + j * 0.1))); }); }
+        arrM.opacity = ao;
+        const bk = t >= 19.65 ? eOut(pr(t, 19.99, 20.6)) : 0;
+        barrera.visible = glow.visible = bk > 0.001;
+        barrera.scale.x = Math.max(0.001, bk); barrera.position.x = -2.5 * (1 - bk);
+        glow.scale.x = barrera.scale.x; glow.position.x = barrera.position.x; glowM.opacity = 0.25 + 0.08 * Math.sin(t * 6);
+
+        // --- C ---
+        cols.forEach((c, i) => {
+          const k = eOut(pr(t, 8.6 + i * 0.12, 10.9 + i * 0.12));
+          const h = Math.max(0.02, mix(0.02, c.h, k));
+          c.w.scale.y = h; c.w.position.y = h / 2 - 0.02; c.men.position.set(c.x, h - 0.02, 0);
+        });
+
+        renderer.render(scene, cam);
+      }
+      window.__dibujar = dibujar;
+      await renderer.compileAsync(scene, cam);
+      dibujar(window.__tSeek || 0);
+      const px = new Uint8Array(4); const gl = renderer.getContext(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+      window.__threeListo();
+    </script>
+  </body>
+</html>

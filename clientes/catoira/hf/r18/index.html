@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Catoira · Una gota por segundo</title>
+    <script src="assets/lib/gsap.min.js"></script>
+    <script src="assets/subs.js"></script>
+    <style>
+      @font-face { font-family: "MontserratV"; src: url("assets/fonts/montserrat-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+      @font-face { font-family: "InterV"; src: url("assets/fonts/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+      :root { --noche: #04141c; --petroleo: #0a2c4e; --teal: #13857f; --agua: #5fd0c1; --hueso: #eef3f1; --rojo: #e5484d; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--noche); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "MontserratV", sans-serif; color: var(--hueso); }
+      .layer { position: absolute; inset: 0; }
+      #fondo { background: radial-gradient(70% 45% at 50% 48%, #0e3b54 0%, #072232 48%, #04141c 100%); }
+      #grilla { background-image:
+          linear-gradient(rgba(95,208,193,.10) 2px, transparent 2px), linear-gradient(90deg, rgba(95,208,193,.10) 2px, transparent 2px),
+          linear-gradient(rgba(95,208,193,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(95,208,193,.045) 1px, transparent 1px);
+        background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+        -webkit-mask-image: radial-gradient(60% 42% at 50% 48%, #000 30%, transparent 100%); mask-image: radial-gradient(60% 42% at 50% 48%, #000 30%, transparent 100%); }
+      .marca { position: absolute; width: 46px; height: 46px; border: 0 solid rgba(95,208,193,.5); }
+      .m1 { left: 70px; top: 230px; border-left-width: 3px; border-top-width: 3px; }
+      .m2 { right: 70px; top: 230px; border-right-width: 3px; border-top-width: 3px; }
+      .m3 { left: 70px; bottom: 600px; border-left-width: 3px; border-bottom-width: 3px; }
+      .m4 { right: 70px; bottom: 600px; border-right-width: 3px; border-bottom-width: 3px; }
+      .sc { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      .tit { position: absolute; left: 0; width: 1080px; text-align: center; font-weight: 900; text-transform: uppercase; line-height: .98; }
+      .ac { color: var(--agua); }
+      .pill { position: absolute; display: inline-flex; align-items: center; gap: 12px; padding: 14px 26px 16px; border-radius: 20px; background: rgba(4,20,28,.82); border: 3px solid rgba(95,208,193,.8); font-weight: 800; font-size: 42px; color: #fff; text-transform: uppercase; white-space: nowrap; box-shadow: 0 12px 34px rgba(0,0,0,.35); }
+      .pill.ac { color: var(--agua); }
+      .pill.mal { border-color: var(--rojo); color: #fff; background: rgba(229,72,77,.92); }
+      .badge { position: absolute; width: 70px; height: 70px; border-radius: 35px; display: flex; align-items: center; justify-content: center; background: var(--agua); box-shadow: 0 10px 24px rgba(0,0,0,.35); }
+      .big { position: absolute; left: 0; width: 1080px; text-align: center; font-weight: 900; }
+      #cal { position: absolute; left: 330px; top: 320px; width: 420px; height: 150px; border-radius: 30px; background: rgba(238,243,241,.08); border: 2px solid rgba(95,208,193,.4); display: flex; align-items: center; justify-content: center; gap: 22px; font-weight: 900; font-size: 74px; color: #fff; }
+      #litros-n { top: 650px; font-size: 168px; color: #fff; letter-spacing: -.02em; text-shadow: 0 12px 40px rgba(0,0,0,.55); }
+      #litros-u { top: 830px; font-size: 64px; color: var(--agua); letter-spacing: .04em; text-shadow: 0 8px 26px rgba(0,0,0,.5); }
+      #litros-m { top: 590px; font-size: 48px; color: #fff; letter-spacing: .06em; text-shadow: 0 8px 26px rgba(0,0,0,.5); }
+      #duchas-n { top: 320px; font-size: 130px; color: var(--agua); letter-spacing: -.02em; line-height: 1; }
+      #duchas-u { top: 450px; font-size: 52px; color: #fff; letter-spacing: .05em; }
+      /* subtítulos (bloque caption-highlight del registro, colores de Catoira) */
+      #caps { position: absolute; inset: 0; }
+      .cg { position: absolute; left: 0; width: 1080px; top: 1110px; display: flex; justify-content: center; gap: 6px; padding: 0 150px; opacity: 0; visibility: hidden; }
+      .cw { position: relative; display: inline-block; padding: 6px 14px 10px; font-weight: 800; font-size: 72px; line-height: 1; text-transform: uppercase; color: #fff; letter-spacing: .01em; text-shadow: 0 5px 16px rgba(0,0,0,.6); white-space: nowrap; }
+      .cw .bg { position: absolute; inset: 0; border-radius: 12px; background: linear-gradient(135deg, #13857f, #1d9e94); opacity: 0; transform-origin: 0 50%; box-shadow: 0 10px 26px rgba(19,133,127,.35); }
+      .cw.k .bg { background: linear-gradient(135deg, #5fd0c1, #8fe8db); }
+      .cw .tx { position: relative; }
+      #e-t { top: 320px; font-size: 92px; }
+      #e-c { top: 830px; font-size: 56px; color: #fff; letter-spacing: .06em; }
+      #e-pill { position: absolute; left: 240px; top: 905px; width: 600px; height: 140px; border-radius: 70px; background: linear-gradient(135deg, #13857f, #2fb3a5); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 78px; color: #fff; letter-spacing: .02em; box-shadow: 0 20px 60px rgba(19,133,127,.45); }
+      #seguir { position: absolute; left: 110px; top: 1080px; width: 860px; height: 160px; border-radius: 80px; background: #fff; display: flex; align-items: center; gap: 26px; padding-left: 32px; box-shadow: 0 18px 50px rgba(0,0,0,.35); }
+      #seguir img { width: 106px; height: 106px; }
+      #seguir .s1 { font-weight: 800; font-size: 32px; color: var(--teal); letter-spacing: .02em; }
+      #seguir .s2 { font-weight: 800; font-size: 44px; color: #04141c; }
+      #lupa { position: absolute; left: 0; top: 0; width: 260px; height: 260px; border-radius: 130px; border: 10px solid var(--agua); box-shadow: 0 0 30px rgba(95,208,193,.5), inset 0 0 30px rgba(95,208,193,.25); }
+      #lupa i { position: absolute; left: 218px; top: 218px; width: 110px; height: 26px; border-radius: 13px; background: var(--agua); transform-origin: 0 50%; rotate: 45deg; }
+      svg { overflow: visible; }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute">
+      <defs>
+        <!-- la canilla, dibujada una vez y usada en varias escenas -->
+        <symbol id="canilla" viewBox="0 0 520 300">
+          <rect x="14" y="60" width="40" height="120" rx="10" fill="#0b2a3a" stroke="#eef3f1" stroke-width="7" />
+          <path d="M50 95 H380 a85 85 0 0 1 85 85 V280 H415 V180 a35 35 0 0 0 -35 -35 H50 Z" fill="#0b2a3a" stroke="#eef3f1" stroke-width="7" stroke-linejoin="round" />
+          <path d="M70 108 H370 a72 72 0 0 1 72 72" fill="none" stroke="#5fd0c1" stroke-width="5" stroke-linecap="round" opacity=".7" />
+          <rect x="196" y="55" width="28" height="42" fill="#0b2a3a" stroke="#eef3f1" stroke-width="7" />
+        </symbol>
+        <symbol id="manija" viewBox="0 0 520 300"><rect x="140" y="30" width="140" height="28" rx="14" fill="#0b2a3a" stroke="#eef3f1" stroke-width="7" /></symbol>
+        <symbol id="ducha" viewBox="0 0 40 40"><path d="M8 12 a12 9 0 0 1 24 0 z" fill="#5fd0c1" /><path d="M12 18 v4 M20 18 v6 M28 18 v4 M16 26 v4 M24 26 v4" stroke="#5fd0c1" stroke-width="3" stroke-linecap="round" /></symbol>
+        <filter id="whip" x="-5%" y="0" width="110%" height="100%"><feGaussianBlur id="whip-n" stdDeviation="0 0" /></filter>
+      </defs>
+    </svg>
+
+    <div id="root" data-composition-id="main" data-start="0" data-duration="24.8" data-width="1080" data-height="1920">
+      <div id="bg" class="layer clip" data-start="0" data-duration="24.8" data-track-index="0">
+        <div id="fondo" class="layer"></div>
+        <div id="grilla" class="layer"></div>
+        <div class="marca m1"></div><div class="marca m2"></div><div class="marca m3"></div><div class="marca m4"></div>
+      </div>
+
+      <div id="escenas" class="layer clip" data-start="0" data-duration="24.8" data-track-index="1" style="filter:url(#whip)">
+        <!-- 1 · la gota (gancho) -->
+        <div id="s1" class="sc">
+          <div id="hook" class="tit" style="top:320px;font-size:112px">Una gota<br /><span class="ac">por segundo</span></div>
+          <svg style="position:absolute;left:260px;top:560px" width="520" height="300"><use href="#canilla" /><use href="#manija" /></svg>
+          <svg id="gotas" style="position:absolute;left:0;top:0" width="1080" height="1200">
+            <ellipse cx="700" cy="1052" rx="210" ry="28" fill="#13857f" fill-opacity=".25" stroke="#eef3f1" stroke-opacity=".7" stroke-width="6" />
+            <ellipse id="spl0" cx="700" cy="1052" rx="60" ry="9" fill="none" stroke="#5fd0c1" stroke-width="5" opacity="0" />
+            <ellipse id="spl1" cx="700" cy="1052" rx="60" ry="9" fill="none" stroke="#5fd0c1" stroke-width="5" opacity="0" />
+            <ellipse id="spl2" cx="700" cy="1052" rx="60" ry="9" fill="none" stroke="#5fd0c1" stroke-width="5" opacity="0" />
+            <g transform="translate(700 862)"><path id="g0" d="M0 -30 C0 -30 -19 -4 -19 9 a19 19 0 0 0 38 0 C19 -4 0 -30 0 -30 z" fill="#5fd0c1" /></g>
+            <g transform="translate(700 862)"><path id="g1" d="M0 -30 C0 -30 -19 -4 -19 9 a19 19 0 0 0 38 0 C19 -4 0 -30 0 -30 z" fill="#5fd0c1" /></g>
+            <g transform="translate(700 862)"><path id="g2" d="M0 -30 C0 -30 -19 -4 -19 9 a19 19 0 0 0 38 0 C19 -4 0 -30 0 -30 z" fill="#5fd0c1" /></g>
+          </svg>
+          <div id="p-nada" class="pill" style="left:150px;top:960px">¿Parece nada?</div>
+        </div>
+        <div id="zoomgota" style="position:absolute;left:670px;top:1020px;width:60px;height:60px;border-radius:30px;background:#13857f;opacity:0"></div>
+
+        <!-- 2 · un año: más de 11.000 litros -->
+        <div id="s2" class="sc">
+          <div id="cal"><svg width="84" height="84" viewBox="0 0 84 84" fill="none" stroke="#5fd0c1" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><rect x="8" y="14" width="68" height="62" rx="10" /><path d="M8 32 H76 M26 6 V20 M58 6 V20" /><path d="M24 48 h8 M40 48 h8 M56 48 h4 M24 62 h8 M40 62 h8" /></svg>1 AÑO</div>
+          <svg style="position:absolute;left:180px;top:520px" width="720" height="540" viewBox="0 0 720 540">
+            <defs><clipPath id="cTanque"><rect x="10" y="10" width="700" height="520" rx="40" /></clipPath></defs>
+            <rect x="10" y="10" width="700" height="520" rx="40" fill="#0b2a3a" fill-opacity=".6" />
+            <g clip-path="url(#cTanque)"><rect id="nivel" x="0" y="540" width="720" height="540" fill="#13857f" fill-opacity=".8" /><path id="ola" d="M0 540 q45 -16 90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0" fill="none" stroke="#5fd0c1" stroke-width="6" /></g>
+            <rect x="10" y="10" width="700" height="520" rx="40" fill="none" stroke="#eef3f1" stroke-opacity=".8" stroke-width="7" />
+            <path d="M710 130 h-26 M710 230 h-18 M710 330 h-26 M710 430 h-18" stroke="#eef3f1" stroke-opacity=".6" stroke-width="5" />
+          </svg>
+          <div id="litros-m" class="big">MÁS DE</div>
+          <div id="litros-n" class="big">0</div>
+          <div id="litros-u" class="big">LITROS</div>
+        </div>
+
+        <!-- 3 · = 180 duchas -->
+        <div id="s3" class="sc">
+          <div id="duchas-n" class="big">+0</div>
+          <div id="duchas-u" class="big">DUCHAS</div>
+          <svg id="grid" style="position:absolute;left:210px;top:540px" width="660" height="528"></svg>
+        </div>
+
+        <!-- 4 · el culpable: un cuerito gastado -->
+        <div id="s4" class="sc">
+          <svg id="c4" style="position:absolute;left:120px;top:400px" width="520" height="300"><use href="#canilla" /><use href="#manija" /></svg>
+          <div id="q4" style="position:absolute;left:620px;top:380px;width:110px;height:110px;border-radius:55px;background:#e5484d;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:76px;color:#fff">?</div>
+          <svg style="position:absolute;left:0;top:0" width="1080" height="1200">
+            <path id="callout" d="M560 700 C600 760 640 780 680 790" fill="none" stroke="#5fd0c1" stroke-width="5" stroke-dasharray="10 10" />
+            <g transform="translate(760 850)"><g id="cuerito">
+              <circle r="170" fill="none" stroke="#5fd0c1" stroke-width="10" />
+              <circle r="125" fill="#1f2b31" stroke="#5a6b73" stroke-width="6" />
+              <circle r="46" fill="#04141c" stroke="#5a6b73" stroke-width="6" />
+              <path id="grieta" d="M-118 -30 L-80 -18 L-62 -34 L-46 -10 M60 70 L86 52 L94 78 L118 70 M20 -120 L30 -86 L12 -70" fill="none" stroke="#e5484d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" pathLength="100" style="stroke-dasharray:100 100;stroke-dashoffset:100" />
+            </g></g>
+          </svg>
+          <div id="p-cuerito" class="pill mal" style="left:150px;top:960px">Cuerito gastado</div>
+        </div>
+
+        <!-- 5 · la pérdida escondida -->
+        <div id="s5" class="sc">
+          <div id="pared" style="position:absolute;left:120px;top:440px;width:840px;height:620px;border-radius:26px;background:linear-gradient(180deg,#d9d3c5,#c7c0b0);box-shadow:inset 0 0 60px rgba(0,0,0,.25)"></div>
+          <div id="adentro" style="position:absolute;left:120px;top:440px;width:840px;height:620px;border-radius:26px;overflow:hidden">
+            <svg width="840" height="620" viewBox="0 0 840 620">
+              <rect width="840" height="620" fill="#6e5848" />
+              <g fill="#8b6a52" stroke="#5a4535" stroke-width="4"><path d="M0 0 H840 V620 H0 Z" fill="none" /></g>
+              <g stroke="#5a4535" stroke-width="4" opacity=".7"><path d="M0 70 H840 M0 150 H840 M0 230 H840 M0 310 H840 M0 390 H840 M0 470 H840 M0 550 H840" /></g>
+              <rect x="0" y="250" width="840" height="64" fill="#9aa4a8" stroke="#eef3f1" stroke-width="5" />
+              <rect x="560" y="236" width="44" height="92" rx="8" fill="#7d878b" stroke="#eef3f1" stroke-width="5" />
+              <path d="M582 330 C582 330 566 352 566 364 a16 16 0 0 0 32 0 C598 352 582 330 582 330 z" fill="#5fd0c1" />
+              <ellipse cx="582" cy="440" rx="120" ry="70" fill="#2a5560" fill-opacity=".6" />
+            </svg>
+          </div>
+          <div id="lupa"><i></i></div>
+          <div id="alerta" class="badge" style="left:820px;top:560px;background:#e5484d;font-weight:900;font-size:52px;color:#fff">!</div>
+          <div id="p-escondida" class="pill ac" style="left:150px;top:330px">¿Pérdida escondida?</div>
+        </div>
+
+        <!-- 6 · paso 1: cerrá todas las canillas -->
+        <div id="s6" class="sc">
+          <div id="p-paso1" class="pill ac" style="left:150px;top:330px">1 · Cerrá todas las canillas</div>
+          <svg style="position:absolute;left:120px;top:620px" width="260" height="150" viewBox="0 0 520 300"><use href="#canilla" /><g id="mj1"><use href="#manija" /></g></svg>
+          <svg style="position:absolute;left:410px;top:620px" width="260" height="150" viewBox="0 0 520 300"><use href="#canilla" /><g id="mj2"><use href="#manija" /></g></svg>
+          <svg style="position:absolute;left:700px;top:620px" width="260" height="150" viewBox="0 0 520 300"><use href="#canilla" /><g id="mj3"><use href="#manija" /></g></svg>
+          <div id="k1" class="badge" style="left:215px;top:820px"><svg width="40" height="40" viewBox="0 0 44 44"><path d="M8 23 l10 10 l18 -20" fill="none" stroke="#04141c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+          <div id="k2" class="badge" style="left:505px;top:820px"><svg width="40" height="40" viewBox="0 0 44 44"><path d="M8 23 l10 10 l18 -20" fill="none" stroke="#04141c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+          <div id="k3" class="badge" style="left:795px;top:820px"><svg width="40" height="40" viewBox="0 0 44 44"><path d="M8 23 l10 10 l18 -20" fill="none" stroke="#04141c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+        </div>
+
+        <!-- 7 · paso 2: el contador -->
+        <div id="s7" class="sc">
+          <div id="p-paso2" class="pill ac" style="left:150px;top:330px">2 · Mirá el contador</div>
+          <div id="p-perdida" class="pill mal" style="left:150px;top:330px">Si se mueve: hay pérdida</div>
+          <div id="medidor" style="position:absolute;left:270px;top:520px;width:540px;height:540px">
+            <svg width="540" height="540" viewBox="0 0 540 540">
+              <defs><clipPath id="cDig"><rect x="130" y="170" width="280" height="64" rx="8" /></clipPath></defs>
+              <circle cx="270" cy="270" r="262" fill="#33434b" />
+              <circle cx="270" cy="270" r="244" fill="#7b8a90" />
+              <circle cx="270" cy="270" r="226" fill="#eef3f1" />
+              <circle id="pulso" cx="270" cy="270" r="250" fill="none" stroke="#e5484d" stroke-width="14" opacity="0" />
+              <text x="270" y="140" text-anchor="middle" font-family="MontserratV" font-weight="800" font-size="30" fill="#0a2c4e" letter-spacing="3">AGUA</text>
+              <rect x="126" y="166" width="288" height="72" rx="10" fill="#0a2c4e" />
+              <g clip-path="url(#cDig)" font-family="MontserratV" font-weight="800" font-size="50" text-anchor="middle">
+                <g fill="#fff"><rect x="134" y="174" width="42" height="56" rx="5" fill="#13303f" /><text x="155" y="220">0</text><rect x="180" y="174" width="42" height="56" rx="5" fill="#13303f" /><text x="201" y="220">0</text><rect x="226" y="174" width="42" height="56" rx="5" fill="#13303f" /><text x="247" y="220">4</text><rect x="272" y="174" width="42" height="56" rx="5" fill="#13303f" /><text x="293" y="220">2</text></g>
+                <rect x="318" y="174" width="42" height="56" rx="5" fill="#8d1f24" /><rect x="364" y="174" width="42" height="56" rx="5" fill="#8d1f24" />
+                <text x="339" y="220" fill="#fff">7</text>
+                <g id="rollo" fill="#fff"><text x="385" y="220">3</text><text x="385" y="284">4</text><text x="385" y="348">5</text><text x="385" y="412">6</text></g>
+              </g>
+              <text x="430" y="214" font-family="MontserratV" font-weight="800" font-size="26" fill="#0a2c4e">m³</text>
+              <g transform="translate(200 340)"><circle r="44" fill="#fff" stroke="#0a2c4e" stroke-width="4" /><path d="M0 -32 V-22 M0 32 V22 M-32 0 H-22 M32 0 H22" stroke="#0a2c4e" stroke-width="3" /><path id="aguja" d="M0 6 L-4 0 L0 -30 L4 0 Z" fill="#e5484d" /></g>
+              <g transform="translate(340 360)"><g id="estrella"><path d="M0 -40 L10 -12 L38 -12 L16 6 L24 34 L0 18 L-24 34 L-16 6 L-38 -12 L-10 -12 Z" fill="#e5484d" stroke="#8d1f24" stroke-width="3" stroke-linejoin="round" /><circle r="7" fill="#fff" /></g></g>
+            </svg>
+          </div>
+          <svg id="fl-estrella" style="position:absolute;left:700px;top:960px" width="200" height="120" viewBox="0 0 200 120"><path d="M180 100 C140 100 110 90 80 -20" fill="none" stroke="#e5484d" stroke-width="8" stroke-linecap="round" /><path d="M60 0 L80 -24 L102 -2" fill="none" stroke="#e5484d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </div>
+
+        <!-- 8 · cierre -->
+        <div id="s8" class="sc">
+          <div id="e-t" class="tit">¿Lo vas a<br /><span class="ac">probar hoy?</span></div>
+          <div id="e-c" class="big">COMENTÁ</div>
+          <div id="e-pill">CONTADOR</div>
+          <div id="seguir"><img src="assets/simbolo.png" alt="" /><div><div class="s1">SEGUINOS PARA MÁS</div><div class="s2">@a.servicios.integrales</div></div></div>
+        </div>
+      </div>
+
+      <div id="caps" class="layer clip" data-start="0" data-duration="24.8" data-track-index="2" data-track-kind="captions"></div>
+
+      <audio id="voz" src="assets/voice/voz.wav" data-start="0" data-duration="24.8" data-track-index="3" data-volume="1.566751"></audio>
+      <audio id="musica" src="assets/bgm/track.wav" data-start="0" data-duration="24.8" data-track-index="4" data-volume="1" data-fade-out="1.2"
+        data-automation='{"version":1,"lanes":[{"target":"volume","points":[{"t":0,"v":0.3},{"t":0.3,"v":0.195},{"t":18.15,"v":0.195},{"t":18.3,"v":0},{"t":18.8,"v":0},{"t":18.95,"v":0.195},{"t":19.6,"v":0.195},{"t":21.9,"v":0.45},{"t":24.8,"v":0.45}]}]}'></audio>
+      <!-- efectos: biblioteca incluida en media-use (Pixabay) -->
+      <audio id="fx-g0" src="assets/sfx/pop.mp3" data-start="0.37" data-duration="0.7" data-track-index="5" data-volume="0.35"></audio>
+      <audio id="fx-g1" src="assets/sfx/click-soft.mp3" data-start="1.43" data-duration="0.36" data-track-index="6" data-volume="0.4"></audio>
+      <audio id="fx-g2" src="assets/sfx/pop.mp3" data-start="2.37" data-duration="0.7" data-track-index="7" data-volume="0.35"></audio>
+      <audio id="fx-zoom" src="assets/sfx/whoosh-short.mp3" data-start="2.86" data-duration="0.57" data-track-index="8" data-volume="0.4"></audio>
+      <audio id="fx-cal" src="assets/sfx/click.mp3" data-start="3.43" data-duration="0.36" data-track-index="9" data-volume="0.4"></audio>
+      <audio id="fx-cuenta" src="assets/sfx/typing.mp3" data-start="3.4" data-duration="1.45" data-track-index="10" data-volume="0.25"></audio>
+      <audio id="fx-litros" src="assets/sfx/impact-bass-1.mp3" data-start="4.8" data-duration="1.4" data-track-index="11" data-volume="0.35"></audio>
+      <audio id="fx-whip1" src="assets/sfx/whoosh.mp3" data-start="6.3" data-duration="0.57" data-track-index="12" data-volume="0.4"></audio>
+      <audio id="fx-duchas" src="assets/sfx/sparkle.mp3" data-start="8.1" data-duration="1.2" data-track-index="13" data-volume="0.25"></audio>
+      <audio id="fx-whip2" src="assets/sfx/whoosh-short.mp3" data-start="8.96" data-duration="0.57" data-track-index="14" data-volume="0.4"></audio>
+      <audio id="fx-q" src="assets/sfx/pop.mp3" data-start="9.86" data-duration="0.7" data-track-index="15" data-volume="0.35"></audio>
+      <audio id="fx-cuerito" src="assets/sfx/click.mp3" data-start="10.84" data-duration="0.36" data-track-index="16" data-volume="0.4"></audio>
+      <audio id="fx-iris" src="assets/sfx/whoosh.mp3" data-start="11.95" data-duration="0.57" data-track-index="17" data-volume="0.4"></audio>
+      <audio id="fx-alerta" src="assets/sfx/pop.mp3" data-start="13.2" data-duration="0.7" data-track-index="18" data-volume="0.4"></audio>
+      <audio id="fx-k1" src="assets/sfx/click-soft.mp3" data-start="14.3" data-duration="0.36" data-track-index="19" data-volume="0.4"></audio>
+      <audio id="fx-k2" src="assets/sfx/key-press.mp3" data-start="14.46" data-duration="0.43" data-track-index="20" data-volume="0.45"></audio>
+      <audio id="fx-k3" src="assets/sfx/click-soft.mp3" data-start="14.7" data-duration="0.36" data-track-index="21" data-volume="0.4"></audio>
+      <audio id="fx-whip3" src="assets/sfx/whoosh.mp3" data-start="15.52" data-duration="0.57" data-track-index="22" data-volume="0.4"></audio>
+      <audio id="fx-perdida" src="assets/sfx/error.mp3" data-start="18.23" data-duration="1.4" data-track-index="23" data-volume="0.9"></audio>
+      <audio id="fx-swap" src="assets/sfx/whoosh-short.mp3" data-start="19.4" data-duration="0.57" data-track-index="24" data-volume="0.35"></audio>
+      <audio id="fx-comenta" src="assets/sfx/pop.mp3" data-start="20.52" data-duration="0.7" data-track-index="25" data-volume="0.4"></audio>
+      <audio id="fx-pill" src="assets/sfx/click.mp3" data-start="21.12" data-duration="0.36" data-track-index="26" data-volume="0.4"></audio>
+      <audio id="fx-seguir" src="assets/sfx/notification.mp3" data-start="21.85" data-duration="1.2" data-track-index="27" data-volume="0.3"></audio>
+    </div>
+
+    <script>
+      (function () {
+        var D = 24.8;
+        var tl = gsap.timeline({ paused: true });
+        function at(sel, t, from, to) { tl.fromTo(sel, from, Object.assign({ immediateRender: false }, to), t); }
+        function pop(sel, t, d) { at(sel, t, { opacity: 0, scale: 0.6, y: 24 }, { opacity: 1, scale: 1, y: 0, duration: d || 0.32, ease: "back.out(2)" }); }
+        function fade(sel, t, d) { tl.to(sel, { opacity: 0, duration: d || 0.14, ease: "power2.in" }, t); }
+        function whip(fuera, dentro, t) { // receta whip-pan-cut del registro
+          tl.set(dentro, { opacity: 1 }, t);
+          at(fuera, t, { x: 0 }, { x: -1080, duration: 0.42, ease: "power3.inOut" });
+          at(dentro, t, { x: 1080 }, { x: 0, duration: 0.42, ease: "power3.inOut" });
+          tl.fromTo("#whip-n", { attr: { stdDeviation: "0 0" } }, { attr: { stdDeviation: "18 0" }, duration: 0.21, ease: "power3.in", immediateRender: false }, t);
+          tl.to("#whip-n", { attr: { stdDeviation: "0 0" }, duration: 0.21, ease: "power3.out" }, t + 0.21);
+          tl.set(fuera, { opacity: 0 }, t + 0.43);
+        }
+        function cuenta(sel, t0, dur, hasta, fmt) { // receta count-up del registro: un valor por cuadro
+          var el = document.querySelector(sel), P = { v: 0 };
+          el.textContent = fmt(0);
+          tl.to(P, { v: hasta, duration: dur, ease: "power3.out", onUpdate: function () { el.textContent = fmt(Math.round(P.v)); } }, t0);
+        }
+        var miles = function (v) { return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, "."); };
+
+        gsap.set(["#s2", "#s3", "#s4", "#s5", "#s6", "#s7", "#s8", "#p-nada", "#cal", "#litros-m", "#litros-u", "#q4", "#cuerito", "#callout", "#p-cuerito", "#alerta", "#p-escondida", "#k1", "#k2", "#k3", "#p-paso1", "#p-paso2", "#p-perdida", "#fl-estrella", "#e-t", "#e-c", "#e-pill", "#seguir"], { opacity: 0 });
+        gsap.set(["#g1", "#g2"], { scale: 0, transformOrigin: "50% 0%" });
+        gsap.set("#g0", { scale: 0.7, transformOrigin: "50% 0%" });
+        ["#mj1", "#mj2", "#mj3"].forEach(function (m) { gsap.set(m, { svgOrigin: "210 44" }); });
+
+        // ---------- 1 · una gota por segundo (la gota cae al ritmo de la voz) ----------
+        [[0, 0.48], [1, 1.48], [2, 2.48]].forEach(function (p) {
+          var g = "#g" + p[0], T = p[1];
+          if (p[0] > 0) tl.to(g, { scale: 1, duration: 0.55, ease: "power1.out" }, T - 0.85);
+          else tl.to(g, { scale: 1, duration: 0.16, ease: "power1.out" }, 0.02);
+          tl.to(g, { y: 182, scaleY: 1.18, duration: 0.3, ease: "power2.in" }, T - 0.3);
+          tl.set(g, { opacity: 0 }, T);
+          at("#spl" + p[0], T, { opacity: 1, scale: 0.3, transformOrigin: "700px 1052px" }, { opacity: 0, scale: 1.8, duration: 0.45, ease: "power2.out" });
+        });
+        pop("#p-nada", 2.22);
+        fade("#p-nada", 2.86);
+        // zoom-through: entramos en el agua
+        tl.set("#zoomgota", { opacity: 1 }, 2.9);
+        at("#zoomgota", 2.9, { scale: 1 }, { scale: 48, duration: 0.36, ease: "power3.in" });
+        tl.set("#s1", { opacity: 0 }, 3.26);
+        tl.set("#s2", { opacity: 1 }, 3.26);
+        tl.to("#zoomgota", { opacity: 0, duration: 0.22, ease: "power2.out" }, 3.26);
+
+        // ---------- 2 · un año: más de 11.000 litros ----------
+        pop("#cal", 3.47);
+        tl.to("#nivel", { attr: { y: 110 }, duration: 2.0, ease: "power2.out" }, 3.6);
+        tl.to("#ola", { y: -430, duration: 2.0, ease: "power2.out" }, 3.6);
+        tl.to("#ola", { x: -90, duration: 2.6, ease: "none" }, 3.4);
+        cuenta("#litros-n", 3.6, 1.25, 11000, miles);
+        tl.to(["#litros-m", "#litros-u"], { opacity: 1, duration: 0.2 }, 4.1);
+        tl.fromTo("#litros-n", { scale: 1 }, { scale: 1.12, duration: 0.1, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 4.85);
+
+        // ---------- 3 · 180 duchas ----------
+        (function () {
+          var g = document.getElementById("grid"), NS = "http://www.w3.org/2000/svg";
+          for (var r = 0; r < 12; r++) for (var c = 0; c < 15; c++) {
+            var u = document.createElementNS(NS, "use"); u.setAttribute("href", "#ducha");
+            u.setAttribute("x", c * 44 + 4); u.setAttribute("y", r * 44 + 4); u.setAttribute("width", 36); u.setAttribute("height", 36);
+            u.setAttribute("class", "du"); g.appendChild(u);
+          }
+          gsap.set(".du", { opacity: 0, scale: 0, transformOrigin: "50% 50%" });
+        })();
+        whip("#s2", "#s3", 6.26);
+        tl.to(".du", { opacity: 1, scale: 1, duration: 0.16, ease: "back.out(2)", stagger: 0.0058 }, 7.1);
+        cuenta("#duchas-n", 7.1, 1.05, 180, function (v) { return "+" + v; });
+        tl.fromTo("#duchas-n", { scale: 1 }, { scale: 1.12, duration: 0.1, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 8.15);
+
+        // ---------- 4 · el culpable ----------
+        whip("#s3", "#s4", 8.92);
+        pop("#q4", 9.97, 0.3);
+        tl.to("#callout", { opacity: 1, duration: 0.15 }, 10.8);
+        pop("#cuerito", 10.89, 0.4);
+        tl.to("#grieta", { strokeDashoffset: 0, duration: 0.4, ease: "power2.out" }, 11.21);
+        pop("#p-cuerito", 11.21);
+
+        // ---------- 5 · iris hacia la pérdida escondida (receta iris-reveal) ----------
+        tl.set("#s5", { opacity: 1 }, 11.93);
+        at("#s5", 11.93, { clipPath: "circle(0px at 540px 760px)" }, { clipPath: "circle(1300px at 540px 760px)", duration: 0.55, ease: "power3.inOut" });
+        tl.set("#s4", { opacity: 0 }, 12.5);
+        tl.set("#s5", { clipPath: "none" }, 12.5);
+        pop("#p-escondida", 12.44);
+        (function () { // la lupa revela lo que hay adentro de la pared
+          var L = { x: 330, y: 620 }, ad = document.getElementById("adentro"), lu = document.getElementById("lupa");
+          function pinta() {
+            ad.style.clipPath = "circle(118px at " + (L.x - 120).toFixed(1) + "px " + (L.y - 440).toFixed(1) + "px)";
+            lu.style.left = (L.x - 130).toFixed(1) + "px"; lu.style.top = (L.y - 130).toFixed(1) + "px";
+          }
+          pinta();
+          tl.to(L, { x: 470, y: 900, duration: 0.6, ease: "sine.inOut", onUpdate: pinta }, 12.2);
+          tl.to(L, { x: 700, y: 760, duration: 0.55, ease: "power2.inOut", onUpdate: pinta }, 12.8);
+        })();
+        pop("#alerta", 13.31, 0.3);
+
+        // ---------- 6 · paso 1 ----------
+        whip("#s5", "#s6", 14.15);
+        pop("#p-paso1", 14.2);
+        [["#mj1", "#k1", 14.32], ["#mj2", "#k2", 14.5], ["#mj3", "#k3", 14.72]].forEach(function (p) {
+          tl.to(p[0], { rotation: 90, duration: 0.28, ease: "back.out(1.6)" }, p[2]);
+          pop(p[1], p[2] + 0.12, 0.26);
+        });
+
+        // ---------- 7 · paso 2: el contador ----------
+        whip("#s6", "#s7", 15.53);
+        pop("#p-paso2", 15.66);
+        tl.fromTo("#medidor", { scale: 1 }, { scale: 1.06, duration: 0.3, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, 15.96);
+        // "si se sigue moviendo": la estrellita gira y el último número rueda
+        tl.to("#estrella", { rotation: 1080, transformOrigin: "50% 50%", duration: 2.4, ease: "none" }, 17.05);
+        tl.to("#aguja", { rotation: 300, svgOrigin: "0 0", duration: 2.4, ease: "none" }, 17.05);
+        tl.to("#rollo", { y: -192, duration: 2.4, ease: "none" }, 17.05);
+        pop("#fl-estrella", 17.36, 0.3);
+        fade("#p-paso2", 18.5, 0.1);
+        pop("#p-perdida", 18.6);
+        tl.fromTo("#pulso", { opacity: 0, scale: 1, transformOrigin: "270px 270px" }, { opacity: 1, scale: 1.06, duration: 0.25, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, 18.83);
+
+        // ---------- 8 · cierre ----------
+        fade(["#p-perdida", "#fl-estrella", "#p-paso1"], 19.45, 0.12);
+        tl.to("#medidor", { scale: 0.42, y: -130, duration: 0.55, ease: "expo.inOut" }, 19.45);
+        tl.set("#s8", { opacity: 1 }, 19.55);
+        at("#e-t", 19.55, { opacity: 0, filter: "blur(14px)", y: 20 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.36, ease: "expo.out" });
+        at("#e-c", 20.63, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.28, ease: "expo.out" });
+        at("#e-pill", 21.17, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.34, ease: "back.out(2.2)" });
+        at("#seguir", 21.9, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.42, ease: "expo.out" });
+        tl.set("#medidor", { opacity: 1 }, 19.5);
+        tl.to("#medidor", { y: -170, duration: 0.5, ease: "power2.inOut" }, 20.5);
+
+        // ---------- subtítulos (bloque caption-highlight adaptado) ----------
+        var caps = document.getElementById("caps");
+        (window.SUBS || []).forEach(function (g, gi) {
+          var el = document.createElement("div"); el.className = "cg"; el.id = "cg" + gi;
+          g.w.forEach(function (w) {
+            var s = document.createElement("span"); s.className = "cw" + (w[3] ? " k" : "");
+            s.innerHTML = '<i class="bg"></i><span class="tx"></span>'; s.querySelector(".tx").textContent = w[0].toUpperCase();
+            el.appendChild(s);
+          });
+          caps.appendChild(el);
+          var largo = g.w.map(function (w) { return w[0]; }).join(" ").length;
+          if (largo > 15) gsap.set(el, { scale: Math.max(0.72, 15 / largo) });
+          tl.set(el, { visibility: "visible" }, g.s);
+          tl.fromTo(el, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.1, ease: "power2.out" }, g.s);
+          g.w.forEach(function (w, wi) {
+            var bg = el.children[wi].querySelector(".bg"), tx = el.children[wi].querySelector(".tx");
+            tl.fromTo(bg, { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: Math.min(0.12, w[2] - w[1]), ease: "power2.out" }, w[1]);
+            if (w[3]) tl.fromTo(tx, { color: "#ffffff" }, { color: "#04141c", duration: 0.06 }, w[1] + 0.04);
+            if (wi < g.w.length - 1) {
+              tl.to(bg, { opacity: 0, duration: 0.08, ease: "power2.in" }, g.w[wi + 1][1]);
+              if (w[3]) tl.to(tx, { color: "#ffffff", duration: 0.06 }, g.w[wi + 1][1]);
+            }
+          });
+          tl.to(el, { opacity: 0, duration: 0.08, ease: "power2.in" }, g.e - 0.08);
+          tl.set(el, { opacity: 0, visibility: "hidden" }, g.e);
+        });
+
+        tl.to({}, { duration: 0.01 }, D - 0.01);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = tl;
+      })();
+    </script>
+  </body>
+</html>
