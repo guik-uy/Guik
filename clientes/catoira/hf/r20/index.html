@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Catoira · La culpa es del gato</title>
+    <script src="assets/lib/gsap.min.js"></script>
+    <script src="assets/dialogo.js"></script>
+    <script src="assets/mezcla.js"></script>
+    <link rel="stylesheet" href="assets/mezcla.css" />
+    <style>
+      :root { --carlos: #1b78b0; }
+      .sos { left: 62px; top: 520px; padding: 16px 34px 18px 28px; border-left: 26px solid var(--rojo); }
+      .sos .b { font-size: 30px; letter-spacing: .06em; color: var(--rojo); }
+      .sos .a { font-size: 60px; line-height: 1; margin-top: 4px; }
+      .cul { position: absolute; padding: 8px 34px 14px; border: 15px solid var(--rojo); border-radius: 26px; background: rgba(255,255,255,.93); font-weight: 900; font-size: 116px; color: var(--rojo); line-height: 1; white-space: nowrap; }
+      .cul.v { border-color: var(--teal); color: var(--teal); }
+      .miau { border-radius: 60px; padding: 14px 46px 20px; font-size: 84px; line-height: 1; }
+      #num { top: 800px; font-size: 270px; line-height: 1; letter-spacing: -.04em; color: #fff; text-shadow: 0 14px 40px rgba(0,0,0,.5); }
+      #n-a { top: 730px; font-size: 62px; color: var(--agua); }
+      #n-b { top: 1066px; font-size: 84px; color: var(--agua); }
+      #e-t { font-size: 66px; line-height: 1.1; }
+      #seguir { top: 606px; }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute"><defs><filter id="whip" x="-5%" y="0" width="110%" height="100%"><feGaussianBlur id="whip-n" stdDeviation="0 0" /></filter></defs></svg>
+
+    <div id="root" data-composition-id="main" data-start="0" data-duration="30.8" data-width="1080" data-height="1920">
+      <!-- el mundo dibujado (personajes de los reels de humor) -->
+      <div id="dib" class="layer clip" data-start="0" data-duration="30.8" data-track-index="0" style="filter:url(#whip)">
+        <svg id="sd" class="lienzo" viewBox="0 0 1080 1920"></svg>
+      </div>
+
+      <!-- vista técnica (motion graphics de r16-r18, identidad de Catoira) -->
+      <div id="tec" class="layer clip" data-start="0" data-duration="30.8" data-track-index="1" style="filter:url(#whip)">
+        <div id="fondoT" class="layer"></div>
+        <div id="grilla" class="layer"></div>
+        <div class="marca m1"></div><div class="marca m2"></div><div class="marca m3"></div><div class="marca m4"></div>
+        <svg id="st" class="lienzo" viewBox="0 0 1080 1920"></svg>
+        <div class="vt">VISTA TÉCNICA</div>
+        <div id="p-gota" class="pill ac" style="left:62px;top:1150px">1 gota por segundo</div>
+        <div id="n-a" class="slam">Más de</div>
+        <div id="num" class="slam">0</div>
+        <div id="n-b" class="slam">litros por año</div>
+        <div id="p-uno" class="pill ac" style="left:62px;top:540px">1 · Cerrá las canillas</div>
+        <div id="p-dos" class="pill ac" style="left:62px;top:540px">2 · Mirá el contador</div>
+      </div>
+
+      <!-- tarjetas, carteles y cierre -->
+      <div id="ui" class="layer clip" data-start="0" data-duration="30.8" data-track-index="2">
+        <svg class="lienzo" viewBox="0 0 1080 1920"><circle id="aro" cx="540" cy="960" r="0" fill="none" stroke="#ffd93b" stroke-width="16" opacity="0" /></svg>
+        <div id="cab"><div class="tab">CURIOSIDADES DE TU CASA · #8</div><span>¿Por dónde se va <span class="ac">el agua?</span></span></div>
+        <div id="so1" class="tarj sos"><div class="b">SOSPECHOSO 1</div><div class="a">PAPÁ</div></div>
+        <div id="so2" class="tarj sos"><div class="b">SOSPECHOSO 2</div><div class="a">EL NENE</div></div>
+        <div id="so3" class="tarj sos"><div class="b">SOSPECHOSO 3</div><div class="a">MICHI</div></div>
+        <div id="cul" class="cul" style="left:62px;top:700px">CULPABLE</div>
+        <div id="ino" class="cul v" style="left:62px;top:700px">INOCENTE</div>
+        <div id="mi1" class="tarj miau" style="left:640px;top:690px">Miau.</div>
+        <div id="p-esc" class="pill mal" style="left:330px;top:1080px">Pérdida escondida</div>
+        <div id="p-gira" class="pill mal" style="left:62px;top:540px">Si gira: hay pérdida</div>
+        <div id="cul2" class="cul" style="left:62px;top:560px">CULPABLE</div>
+        <div id="mi2" class="tarj miau" style="left:640px;top:690px">Miau.</div>
+        <div id="e-t" class="tarj">Etiquetá al que le echa<br />la culpa <span class="ac">al gato</span></div>
+        <div id="seguir"><img src="assets/simbolo.png" alt="" /><div><div class="s1">SEGUINOS PARA MÁS</div><div class="s2">@a.servicios.integrales</div></div></div>
+      </div>
+
+      <div id="caps" class="layer clip" data-start="0" data-duration="30.8" data-track-index="3" data-track-kind="captions"></div>
+
+      <audio id="voz" src="assets/voice/voz.wav" data-start="0" data-duration="30.8" data-track-index="4" data-volume="1"></audio>
+      <audio id="musica" src="assets/bgm/track.wav" data-start="0" data-duration="30.8" data-track-index="5" data-volume="1" data-fade-out="1.2"
+        data-automation='{"version":1,"lanes":[{"target":"volume","points":[{"t":0,"v":0.214},{"t":4.45,"v":0.214},{"t":4.6,"v":0.0},{"t":5.65,"v":0.0},{"t":5.85,"v":0.214},{"t":21.3,"v":0.214},{"t":21.45,"v":0.082},{"t":22.6,"v":0.082},{"t":22.8,"v":0.214},{"t":25.4,"v":0.214},{"t":25.55,"v":0.0},{"t":26.6,"v":0.0},{"t":26.8,"v":0.214},{"t":28.9,"v":0.214},{"t":29.4,"v":0.46},{"t":30.8,"v":0.46}]}]}'></audio>
+      <!-- efectos: biblioteca de media-use (Pixabay, assets/sfx/CREDITS.md). Los escribe scripts/fx.py -->
+      <!--fx-->
+      <audio id="fx-00" src="assets/sfx/pop.mp3" data-start="0.005" data-duration="0.72" data-track-index="6" data-volume="0.35"></audio>
+      <audio id="fx-01" src="assets/sfx/whoosh-short.mp3" data-start="1.339" data-duration="0.574" data-track-index="7" data-volume="0.25"></audio>
+      <audio id="fx-02" src="assets/sfx/whoosh-short.mp3" data-start="2.239" data-duration="0.574" data-track-index="8" data-volume="0.3"></audio>
+      <audio id="fx-03" src="assets/sfx/whoosh-short.mp3" data-start="3.289" data-duration="0.574" data-track-index="9" data-volume="0.3"></audio>
+      <audio id="fx-04" src="assets/sfx/whoosh.mp3" data-start="4.459" data-duration="0.574" data-track-index="10" data-volume="0.35"></audio>
+      <audio id="fx-05" src="assets/sfx/miau-corto.wav" data-start="4.767" data-duration="0.95" data-track-index="11" data-volume="0.6"></audio>
+      <audio id="fx-06" src="assets/sfx/golpe-2.wav" data-start="5.878" data-duration="0.56" data-track-index="12" data-volume="0.32"></audio>
+      <audio id="fx-07" src="assets/sfx/whoosh-short.mp3" data-start="6.959" data-duration="0.574" data-track-index="13" data-volume="0.25"></audio>
+      <audio id="fx-08" src="assets/sfx/golpe-2.wav" data-start="7.458" data-duration="0.56" data-track-index="14" data-volume="0.28"></audio>
+      <audio id="fx-09" src="assets/sfx/ping.mp3" data-start="7.180" data-duration="1.3" data-track-index="15" data-volume="0.3"></audio>
+      <audio id="fx-10" src="assets/sfx/whoosh.mp3" data-start="8.089" data-duration="0.574" data-track-index="16" data-volume="0.4"></audio>
+      <audio id="fx-11" src="assets/sfx/gota.wav" data-start="8.730" data-duration="0.16" data-track-index="17" data-volume="0.5"></audio>
+      <audio id="fx-12" src="assets/sfx/click.mp3" data-start="9.534" data-duration="0.365" data-track-index="18" data-volume="0.35"></audio>
+      <audio id="fx-13" src="assets/sfx/gota.wav" data-start="9.730" data-duration="0.16" data-track-index="19" data-volume="0.5"></audio>
+      <audio id="fx-14" src="assets/sfx/gota.wav" data-start="10.730" data-duration="0.16" data-track-index="20" data-volume="0.4"></audio>
+      <audio id="fx-15" src="assets/sfx/pop.mp3" data-start="11.085" data-duration="0.72" data-track-index="21" data-volume="0.35"></audio>
+      <audio id="fx-16" src="assets/sfx/click.mp3" data-start="11.354" data-duration="0.365" data-track-index="22" data-volume="0.3"></audio>
+      <audio id="fx-17" src="assets/sfx/click.mp3" data-start="11.554" data-duration="0.365" data-track-index="23" data-volume="0.3"></audio>
+      <audio id="fx-18" src="assets/sfx/click.mp3" data-start="11.754" data-duration="0.365" data-track-index="24" data-volume="0.3"></audio>
+      <audio id="fx-19" src="assets/sfx/golpe-1.wav" data-start="12.012" data-duration="0.56" data-track-index="25" data-volume="0.35"></audio>
+      <audio id="fx-20" src="assets/sfx/whoosh.mp3" data-start="13.439" data-duration="0.574" data-track-index="26" data-volume="0.4"></audio>
+      <audio id="fx-21" src="assets/sfx/whoosh-short.mp3" data-start="14.039" data-duration="0.574" data-track-index="27" data-volume="0.3"></audio>
+      <audio id="fx-22" src="assets/sfx/pop.mp3" data-start="15.805" data-duration="0.72" data-track-index="28" data-volume="0.4"></audio>
+      <audio id="fx-23" src="assets/sfx/error.mp3" data-start="16.100" data-duration="1.2" data-track-index="29" data-volume="0.3"></audio>
+      <audio id="fx-24" src="assets/sfx/whoosh.mp3" data-start="17.239" data-duration="0.574" data-track-index="30" data-volume="0.4"></audio>
+      <audio id="fx-25" src="assets/sfx/click.mp3" data-start="17.594" data-duration="0.365" data-track-index="31" data-volume="0.3"></audio>
+      <audio id="fx-26" src="assets/sfx/click.mp3" data-start="18.374" data-duration="0.365" data-track-index="32" data-volume="0.4"></audio>
+      <audio id="fx-27" src="assets/sfx/click.mp3" data-start="18.774" data-duration="0.365" data-track-index="33" data-volume="0.4"></audio>
+      <audio id="fx-28" src="assets/sfx/click.mp3" data-start="19.214" data-duration="0.365" data-track-index="34" data-volume="0.4"></audio>
+      <audio id="fx-29" src="assets/sfx/ping.mp3" data-start="19.180" data-duration="1.3" data-track-index="35" data-volume="0.25"></audio>
+      <audio id="fx-30" src="assets/sfx/pop.mp3" data-start="19.835" data-duration="0.72" data-track-index="36" data-volume="0.4"></audio>
+      <audio id="fx-31" src="assets/sfx/whoosh-short.mp3" data-start="20.939" data-duration="0.574" data-track-index="37" data-volume="0.3"></audio>
+      <audio id="fx-32" src="assets/sfx/click-soft.mp3" data-start="21.574" data-duration="0.365" data-track-index="38" data-volume="0.4"></audio>
+      <audio id="fx-33" src="assets/sfx/click-soft.mp3" data-start="21.904" data-duration="0.365" data-track-index="39" data-volume="0.4"></audio>
+      <audio id="fx-34" src="assets/sfx/pop.mp3" data-start="21.935" data-duration="0.72" data-track-index="40" data-volume="0.3"></audio>
+      <audio id="fx-35" src="assets/sfx/click-soft.mp3" data-start="22.154" data-duration="0.365" data-track-index="41" data-volume="0.4"></audio>
+      <audio id="fx-36" src="assets/sfx/click-soft.mp3" data-start="22.374" data-duration="0.365" data-track-index="42" data-volume="0.4"></audio>
+      <audio id="fx-37" src="assets/sfx/whoosh-short.mp3" data-start="24.289" data-duration="0.574" data-track-index="43" data-volume="0.35"></audio>
+      <audio id="fx-38" src="assets/sfx/gota.wav" data-start="24.860" data-duration="0.16" data-track-index="44" data-volume="0.5"></audio>
+      <audio id="fx-39" src="assets/sfx/golpe-2.wav" data-start="25.058" data-duration="0.56" data-track-index="45" data-volume="0.35"></audio>
+      <audio id="fx-40" src="assets/sfx/miau-corto.wav" data-start="25.677" data-duration="0.95" data-track-index="46" data-volume="0.6"></audio>
+      <audio id="fx-41" src="assets/sfx/whoosh-short.mp3" data-start="26.789" data-duration="0.574" data-track-index="47" data-volume="0.3"></audio>
+      <audio id="fx-42" src="assets/sfx/sparkle.mp3" data-start="27.177" data-duration="1.5" data-track-index="48" data-volume="0.2"></audio>
+      <audio id="fx-43" src="assets/sfx/notification.mp3" data-start="28.666" data-duration="1.2" data-track-index="49" data-volume="0.3"></audio>
+      <!--/fx-->
+    </div>
+
+    <script>
+      (function () {
+        var D = 30.8;
+        var tl = gsap.timeline({ paused: true });
+        var R = recetas(tl), at = R.at, pop = R.pop, fade = R.fade;
+        var sd = document.getElementById("sd"), st = document.getElementById("st");
+
+        // ================= mundo dibujado =================
+        var Z0 = 1430, MX = 765, MY = 800, GX = 715; // la mancha de la pared está desde el cuadro 0 y le gotea al gato en la cabeza
+        var dedo = limb("M0 0H40", 15, SKIN);
+        function sala(t) {
+          var w = '<rect x="-400" y="-400" width="1880" height="' + (Z0 + 400) + '" fill="#CBE6DE"/>';
+          for (var x = -400; x < 1480; x += 120) w += '<rect x="' + x + '" y="-400" width="56" height="' + (Z0 + 400) + '" fill="#BFDDD4"/>';
+          w += '<rect x="-400" y="' + Z0 + '" width="1880" height="56" fill="#FBF6EC" ' + ST + '/><rect x="-400" y="' + (Z0 + 56) + '" width="1880" height="900" fill="#E7D3AE"/>';
+          for (var f = 0; f < 5; f++) for (var c = 0; c < 16; c++) if ((f + c) % 2) w += '<rect x="' + (-400 + c * 120) + '" y="' + (Z0 + 56 + f * 110) + '" width="120" height="110" fill="#D6BC8C"/>';
+          w += '<path d="M-400 ' + (Z0 + 56) + 'H1480" stroke="' + K + '" stroke-width="9"/>';
+          // cuadro de Michi
+          w += G(300, 850, 1, -2, '<rect x="-105" y="-90" width="210" height="180" rx="12" fill="#C98B4F" ' + ST + '/><rect x="-78" y="-63" width="156" height="126" fill="#FBF6EC" stroke="' + K + '" stroke-width="6"/><path d="M-60 63L-10 -10L20 30L40 6L78 63Z" fill="#13857F" stroke="' + K + '" stroke-width="6" stroke-linejoin="round"/><circle cx="40" cy="-30" r="14" fill="#FFD93B" stroke="' + K + '" stroke-width="5"/>');
+          return w;
+        }
+        function blob(cx, cy, r, sd, t, k) { var d = ""; for (var i = 0; i <= 60; i++) { var a = i / 60 * 6.2832, q = r * k * (1 + 0.11 * Math.sin(a * 5 + sd) + 0.05 * Math.sin(a * 11 + sd * 2) + 0.01 * Math.sin(t * 2 + a * 3)); d += (i ? "L" : "M") + (cx + Math.cos(a) * q * 1.2).toFixed(1) + " " + (cy + Math.sin(a) * q).toFixed(1); } return d + "Z"; }
+        function mancha(t, k) { // aureola de humedad en la pared
+          return '<path d="' + blob(MX, MY, 118, 2, t, k) + '" fill="#8E6B34" opacity=".34"/>' + [1, 0.72, 0.42].map(function (q, i) { return '<path d="' + blob(MX, MY, 118, 2 + i, t, q * k) + '" fill="none" stroke="#7E5B27" stroke-width="' + [8, 6, 5][i] + '" opacity="' + [0.7, 0.42, 0.34][i] + '"/>'; }).join("");
+        }
+        function goteo(t, y0, y1) { // una gota por segundo, de la mancha a la cabeza del gato
+          var u = t % 1, s = ""; if (u < 0.45) s += gotaP(GX, y0 + 6, 13 * u / 0.45); else if (u < 0.75) { var q = (u - 0.45) / 0.3; s += gotaP(GX, lerp(y0 + 6, y1, q * q), 14); } else { var e = (u - 0.75) / 0.25; s += [-1, 1, -0.4, 0.5].map(function (d, i) { return '<circle cx="' + (GX + d * 52 * e) + '" cy="' + (y1 - 46 * Math.sin(Math.PI * e) * (i < 2 ? 0.7 : 1.2)) + '" r="' + (8 * (1 - e)) + '" fill="' + AGUA + '" stroke="' + K + '" stroke-width="4"/>'; }).join(""); }
+          return s;
+        }
+        var mesa = '<path d="M' + (GX - 80) + " 1390V1690M" + (GX + 80) + ' 1390V1690" stroke="' + K + '" stroke-width="34" stroke-linecap="round"/><path d="M' + (GX - 80) + " 1390V1690M" + (GX + 80) + ' 1390V1690" stroke="#A3653D" stroke-width="16" stroke-linecap="round"/><rect x="' + (GX - 128) + '" y="1366" width="256" height="40" rx="14" fill="#B9774A" ' + ST + "/>";
+        var papel = '<g transform="rotate(8)"><rect x="-66" y="-176" width="136" height="180" rx="8" fill="#fff" ' + ST + '/><text x="2" y="-122" font-size="36" fill="#1b78b0" text-anchor="middle">AGUA</text><text x="2" y="-32" font-size="86" fill="#E5484D" text-anchor="middle">!!!</text></g>';
+        function abuela(t, o) { return persona(t, Object.assign({ x: 192, y: 1740, s: 0.9, tipo: "abuela", habla: hab("abuela", t), fase: 0.3 }, o)); }
+        function papa(t, o) { return persona(t, Object.assign({ x: 472, y: 1740, s: 0.9, tipo: "tipo", habla: hab("bigote", t), fase: 1.1 }, o)); }
+        function nene(t, o) { return persona(t, Object.assign({ x: 930, y: 1740, s: 0.7, tipo: "nene", habla: hab("nene", t), fase: 2 }, o)); }
+        var miau = function (t) { return Math.max(boca1(t, 4.8, 5.45), boca1(t, 25.71, 26.36)); };
+        function boca1(t, a, b) { return t > a && t < b ? Math.sin(Math.PI * Math.pow((t - a) / (b - a), 0.6)) : 0; }
+        // la lupa muestra la pared por dentro, en estilo técnico
+        function porDentro(t) {
+          var s = '<rect x="0" y="400" width="1300" height="900" fill="#061c27"/>', roto = pr(t, 15.7, 16.0);
+          for (var f = 0; f < 12; f++) for (var c = -1; c < 11; c++) s += '<rect x="' + (c * 130 + (f % 2) * 65 + 4) + '" y="' + (440 + f * 62 + 4) + '" width="122" height="54" rx="6" fill="#12384b" stroke="#eef3f1" stroke-opacity=".35" stroke-width="3"/>';
+          s += '<path d="' + blob(MX, MY + 60, 150, 1, t, 1) + '" fill="#13857f" opacity=".6"/>';
+          s += '<rect x="-20" y="' + (MY - 34) + '" width="1300" height="68" fill="#0a2c4e" stroke="#eef3f1" stroke-width="7"/><path d="M-20 ' + (MY - 14) + 'H1280" stroke="#5fd0c1" stroke-width="6" stroke-dasharray="46 26" stroke-dashoffset="' + (-t * 160) + '"/>';
+          s += '<rect x="' + (MX - 34) + '" y="' + (MY - 48) + '" width="68" height="96" rx="8" fill="#0a2c4e" stroke="#eef3f1" stroke-width="7"/><path d="M' + (MX + 4) + " " + (MY + 6) + 'l-16 14l20 12l-12 18" fill="none" stroke="#e5484d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>';
+          for (var k = 0; k < 7; k++) { var u = (t * 1.5 + k / 7) % 1, d = (k % 3 - 1) * 60; s += gotaP(MX + d * u, MY + 56 + 170 * u * u, 13 * (1 - u * 0.4), "#5fd0c1", "#eef3f1"); }
+          return s;
+        }
+        function lupa(t, x, y, r) {
+          return '<defs><clipPath id="cL"><circle cx="' + x + '" cy="' + y + '" r="' + r + '"/></clipPath></defs><path d="M' + (x + r * 0.72) + " " + (y + r * 0.72) + 'l110 110" stroke="' + K + '" stroke-width="56" stroke-linecap="round"/><path d="M' + (x + r * 0.72) + " " + (y + r * 0.72) + 'l110 110" stroke="#E5484D" stroke-width="34" stroke-linecap="round"/><g clip-path="url(#cL)">' + porDentro(t) + '</g><circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="none" stroke="' + K + '" stroke-width="34"/><circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="none" stroke="#FFD93B" stroke-width="16"/><path d="M' + (x - r * 0.72) + " " + (y - r * 0.3) + "A" + (r * 0.8) + " " + (r * 0.8) + " 0 0 1 " + (x - r * 0.3) + " " + (y - r * 0.72) + '" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".7"/>';
+        }
+        // el contador de agua, en los dos estilos (c: dibujo, t: técnico): permite pasar de uno a otro sin corte
+        function medidor(t, x, y, r, est, giro) {
+          var c = est == "c", b = c ? K : "#eef3f1", s = "";
+          s += '<rect x="-330" y="-46" width="660" height="92" rx="14" fill="' + (c ? "#9FB3BD" : "#0a2c4e") + '" stroke="' + b + '" stroke-width="9"/><rect x="-300" y="-66" width="40" height="132" rx="8" fill="' + (c ? "#7C929E" : "#12384b") + '" stroke="' + b + '" stroke-width="9"/><rect x="260" y="-66" width="40" height="132" rx="8" fill="' + (c ? "#7C929E" : "#12384b") + '" stroke="' + b + '" stroke-width="9"/>';
+          s += '<circle r="236" fill="' + (c ? "#2F7FC1" : "#0a2c4e") + '" stroke="' + b + '" stroke-width="10"/><circle r="194" fill="' + (c ? "#fff" : "#061c27") + '" stroke="' + b + '" stroke-width="9"/>';
+          s += '<text y="-108" text-anchor="middle" font-size="38" fill="' + (c ? "#1b78b0" : "#5fd0c1") + '" style="font-weight:900;letter-spacing:.1em">AGUA</text>';
+          for (var i = 0; i < 5; i++) s += '<rect x="' + (-140 + i * 57) + '" y="-86" width="52" height="68" rx="8" fill="' + (i > 3 ? "#C62F3A" : c ? K : "#12384b") + '"/><text x="' + (-114 + i * 57) + '" y="-34" text-anchor="middle" font-size="50" fill="#fff">' + (i < 4 ? "0042"[i] : 3 + Math.floor(giro / 1080)) + "</text>";
+          s += '<g transform="translate(-88 78)"><circle r="52" fill="none" stroke="' + b + '" stroke-width="7"/><path d="M0 -40V-30M0 40V30M-40 0H-30M40 0H30" stroke="' + b + '" stroke-width="6"/><path d="M0 8L-7 0L0 -34L7 0Z" fill="#E5484D" stroke="#E5484D" stroke-width="4" transform="rotate(' + (40 + giro / 6) + ')"/></g>';
+          s += '<g transform="translate(74 78) rotate(' + giro + ') scale(1.55)"><path d="M0 -40L10 -12L38 -12L16 6L24 34L0 18L-24 34L-16 6L-38 -12L-10 -12Z" fill="#E5484D" stroke="' + b + '" stroke-width="5" stroke-linejoin="round"/><circle r="7" fill="#fff"/></g>';
+          return G(x, y, r / 236, 0, s);
+        }
+        var giroEn = function (t) { return t < 21.45 ? 0 : 420 * Math.pow(t - 21.45, 1.25); };
+        function dib(t) {
+          var z = 1, cx = 540, cy = 960, w = "";
+          if (t >= 21 && t < 24.42) { // el contador, con toda la familia mirando
+            z = lerp(1, 1.05, pr(t, 21.4, 24.4)) + 0.05 * eo(pr(t, 21.87, 21.97)) * (1 - pr(t, 22.3, 22.7)) + 0.05 * eo(pr(t, 23.41, 23.5)); cy = lerp(960, 1000, pr(t, 21.4, 24.4));
+            w = '<rect x="-400" y="-400" width="1880" height="2700" fill="#F1DDB8"/>'; // pared del frente, de ladrillo a la vista
+            for (var f = 0; f < 22; f++) for (var c = -3; c < 10; c++) if (rnd(f * 13 + c * 7) > 0.8) w += '<rect x="' + (c * 170 + (f % 2) * 85) + '" y="' + (f * 100 - 60) + '" width="158" height="88" rx="8" fill="#E8CD9F"/>';
+            w += '<rect x="-400" y="1620" width="1880" height="900" fill="#B8C4C9"/><path d="M-400 1620H1480M-400 1790H1480M120 1620L40 1790M480 1620L460 1790M820 1620L860 1790" stroke="#8FA0A8" stroke-width="8"/><path d="M-400 1620H1480" stroke="' + K + '" stroke-width="9"/>';
+            w += '<rect x="20" y="585" width="1040" height="570" rx="30" fill="#DDBF8D" ' + ST + '/><rect x="-60" y="1150" width="1200" height="50" fill="#C98B4F" ' + ST + "/>";
+            var g = giroEn(t), a = g * Math.PI / 180;
+            w += medidor(t, 400, 920, 212, "c", g);
+            w += gato(t, { x: 850, y: 1156, s: 1.2, m: 0, dx: -7 + 4 * Math.cos(a / 3), dy: 5 + 5 * Math.sin(a / 3), cab: 7 * Math.sin(a / 3) });
+            var gri = t > 22.75;
+            w += abuela(t, { x: 190, y: 1850, mira: 8, miraY: -9, ceja: gri ? -16 : -6, izq: gri ? [-150, -560] : [-120, -330], der: gri ? [150, -560] : [110, -330], sq: bounce(t, 22.83, 0.08, 3, 6) });
+            w += nene(t, { x: 540, y: 1740, s: 0.7, mira: -2, miraY: -9, ceja: -10, sq: bounce(t, 22.95, 0.07, 3, 6) });
+            w += papa(t, { x: 890, y: 1850, mira: -10, miraY: -8, ceja: -12, izq: t > 21.6 ? [-180, -520] : [-140, -300], enIzq: t > 21.6 ? G(0, 0, 1, -130, dedo) : "", sq: bounce(t, 21.87, 0.06, 3, 6) });
+            return '<g transform="' + cam(z, cx, cy) + '">' + w + "</g>";
+          }
+          // --- cámara
+          if (t < 2.3) { var p = io(pr(t, 1.25, 1.85)); z = lerp(lerp(1.5, 1.58, pr(t, 0, 1.25)), 1, p); cx = lerp(330, 540, p); cy = lerp(1130, 960, p); }
+          else if (t < 3.35) { var p1 = eo(pr(t, 2.3, 2.55)); z = lerp(1, 1.42, p1); cx = lerp(540, 520, p1); cy = lerp(960, 1190, p1); }
+          else if (t < 4.55) { var p2 = eo(pr(t, 3.35, 3.65)); z = lerp(1.42, 1.62, p2); cx = lerp(520, 860, p2); cy = lerp(1190, 1290, p2); }
+          else if (t < 5.7) { var p3 = eo(pr(t, 4.55, 4.75)), p4 = 1 + 0.06 * pr(t, 4.75, 5.7); z = lerp(1.62, 1.72, p3) * p4; cx = lerp(860, GX, p3); cy = lerp(1290, 1180, p3); }
+          else if (t < 8.7) { var p5 = eo(pr(t, 5.7, 6.05)); z = lerp(1.8, 1, p5) * (1 + 0.05 * pr(t, 6.05, 8.5)); cx = lerp(GX, 540, p5); cy = lerp(1180, 960, p5); }
+          else if (t < 17.8) { var p6 = io(pr(t, 13.5, 14.2)); z = lerp(1.05, 1.35, p6); cx = lerp(540, 740, p6); cy = lerp(960, 950, p6); }
+          else if (t >= 25.45) { var p7 = eo(pr(t, 25.5, 25.7)) * (1 - io(pr(t, 26.55, 26.95))); z = lerp(1, 1.8, p7); cx = lerp(540, GX, p7); cy = lerp(960, 1180, p7); }
+          w = sala(t) + mancha(t, t >= 24.4 ? 1.35 : 1);
+          if (t >= 24.7) for (var k = 0; k < 5; k++) { var u = (t * 1.8 + k / 5) % 1, d = [-90, 70, -40, 110, 10][k]; w += '<g opacity="' + pr(t, 24.8, 24.95) * (1 - u) + '">' + gotaP(MX + d * u, MY + 20 - 120 * u + 260 * u * u, 15) + "</g>"; }
+          w += goteo(t, MY + 104, 1165);
+          w += mesa;
+          var acusa = t >= 4.5 && t < 8.7, tel = t >= 13.4 && t < 17.8, pared2 = t >= 24.4 && t < 25.6, fin = t >= 26.6;
+          var asusta = t > 1.4 && t < 2.3;
+          // Michi: mira de reojo, sin culpa ninguna
+          var mz = (t > 4.6 && t < 8.7) || t > 25.5 ? 1 : 0;
+          w += gato(t, { x: GX, y: 1370, s: 1.05, m: mz, habla: miau(t), dx: tel || pared2 ? 3 : -8, dy: tel || pared2 ? -9 : 5, cab: tel ? -6 : t > 25.5 && t < 26.6 ? 6 * Math.sin((t - 25.5) * 5) : 0, r: 0 });
+          // la abuela con el papel del agua
+          var oa = { mira: 12, ceja: -14, izq: [-150, -500], der: [170, -520], enDer: papel, sq: bounce(t, 0.0, 0.07, 3, 5) + bounce(t, 0.98, 0.05, 3, 6) };
+          if (t < 1.25) oa.mira = 0;
+          if (acusa) oa = { mira: 14, ceja: 8, der: [205, -430], enDer: G(8, 0, 1, 0, dedo), izq: [-120, -300], sq: bounce(t, 4.5, 0.05, 3, 6) };
+          if (tel) oa = { mira: 14, miraY: -9, ceja: -14 };
+          if (pared2) oa = { mira: 14, miraY: -9, ceja: -16, izq: [-140, -520], der: [150, -540], sq: bounce(t, 24.86, 0.05, 3, 6) };
+          if (fin) oa = { mira: 10, ceja: -4, der: [160, -330] };
+          w += abuela(t, oa);
+          var op = { mira: t < 2.3 ? -12 : 0, ceja: -8, izq: [-130, -260], der: [130, -260] };
+          if (t >= 2.3 && t < 3.4) op = { mira: 0, ceja: -14, izq: [-165, -500], der: [165, -500], sq: bounce(t, 2.36, 0.07, 3, 6) };
+          if (acusa) op = { mira: 14, ceja: 8, der: [165, -420], enDer: G(8, 0, 1, 8, dedo), izq: [-120, -260], sq: bounce(t, 4.55, 0.05, 3, 6) };
+          if (tel) op = { mira: 14, miraY: -9, ceja: -12 };
+          if (pared2) op = { mira: 14, miraY: -10, ceja: -18, izq: [-150, -480], der: [140, -500], sq: bounce(t, 24.86, 0.05, 3, 6) };
+          if (fin) op = { mira: 12, ceja: -2, der: [150, -330] };
+          w += papa(t, op);
+          var on = { mira: -14, ceja: -4 };
+          if (t >= 3.35 && t < 4.5) on = { mira: 0, ceja: -12, izq: [-150, -470], der: [150, -470], sq: bounce(t, 3.4, 0.07, 3, 6) };
+          if (acusa) on = { mira: -14, ceja: 8, izq: [-165, -400], enIzq: G(-20, 10, 1, 180, dedo), sq: bounce(t, 4.6, 0.05, 3, 6) };
+          if (tel) on = { mira: -10, miraY: -10, ceja: -12 };
+          if (pared2) on = { mira: -10, miraY: -10, ceja: -14, izq: [-130, -690], enIzq: G(-14, 6, 1, 240, dedo), sq: bounce(t, 24.57, 0.07, 3, 6) };
+          if (fin) on = { mira: -10, ceja: -4, izq: [-160, -420] };
+          w += nene(t, on);
+          if (t > 7.36 && t < 8.7) { for (var b = 0; b < 4; b++) w += brillo([610, 880, 640, 860][b], [1110, 1130, 1290, 1270][b], back(pr(t, 7.4 + b * 0.08, 7.65 + b * 0.08)) * 0.7); }
+          if (fin) for (var h = 0; h < 5; h++) { var uh = (t * 0.6 + h / 5) % 1; w += G(GX + Math.sin(h * 2.4) * 90, 1130 - 190 * uh, 0.9 * Math.sin(Math.PI * uh), Math.sin(t * 3 + h) * 12, '<path d="M0 30C-60 -10 -34 -48 0 -20C34 -48 60 -10 0 30Z" fill="#E5484D" ' + ST + "/>"); }
+          if (tel) { // la lupa recorre el caño hasta la pérdida
+            var q = io(pr(t, 14.1, 14.7)), q2 = io(pr(t, 15.2, 15.95)), lx = lerp(lerp(300, 520, q), MX, q2), ly = lerp(lerp(560, 780, q), MY, q2);
+            w += '<g opacity="' + pr(t, 14.05, 14.2) + '">' + lupa(t, lx, ly, lerp(150, 200, q2) * back(pr(t, 14.05, 14.4))) + "</g>";
+          }
+          return '<g transform="' + cam(z, cx, cy) + '">' + w + "</g>";
+        }
+
+        // ================= vista técnica =================
+        function canilla(x, y, s, man) { // man: giro de la manija (0..1 = cerrada)
+          var an = Math.cos(man * Math.PI * 3), W = 24 + 116 * Math.abs(an);
+          return G(x, y, s, 0, '<rect x="14" y="60" width="40" height="120" rx="10" fill="#0b2a3a" ' + TL + '/><path d="M50 95H380a85 85 0 0 1 85 85V280H415V180a35 35 0 0 0 -35 -35H50Z" fill="#0b2a3a" ' + TL + '/><path d="M70 108H370a72 72 0 0 1 72 72" fill="none" stroke="#5fd0c1" stroke-width="5" stroke-linecap="round" opacity=".7"/><rect x="196" y="55" width="28" height="42" fill="#0b2a3a" ' + TL + '/><rect x="' + (210 - W / 2) + '" y="30" width="' + W + '" height="28" rx="14" fill="' + (man >= 1 ? "#13857f" : "#0b2a3a") + '" ' + TL + "/>");
+        }
+        var T0 = 8.41; // primera gota del plano: una por segundo exacto
+        function gotea(t, x, y0, y1, r) {
+          var u = (t - T0 + 10) % 1, s = "";
+          if (u > 0.5) { s += gotaP(x, y0 + r * 1.6, r * Math.min(1, (u - 0.5) / 0.4), "#5fd0c1", "#eef3f1"); }
+          else if (u < 0.32) s += gotaP(x, lerp(y0 + r * 1.6, y1, (u / 0.32) * (u / 0.32)), r, "#5fd0c1", "#eef3f1");
+          if (u >= 0.3 || u < 0.05) { var e = ((u - 0.3 + 1) % 1) / 0.75; if (e < 1) s += [0, 0.35].map(function (d) { var q = cl(e - d); return q > 0 ? '<ellipse cx="' + x + '" cy="' + (y1 + 12) + '" rx="' + (q * 190) + '" ry="' + (q * 38) + '" fill="none" stroke="#5fd0c1" stroke-width="6" opacity="' + (1 - q) + '"/>' : ""; }).join(""); }
+          return s;
+        }
+        var tanque = function (x, y, k, ll) { return k <= 0 ? "" : G(x, y, k, 0, '<path d="M-34 -92H34V0H-34Z" fill="#0b2a3a" ' + TL + '/><rect x="-31" y="' + (-88 * ll) + '" width="62" height="' + (85 * ll) + '" fill="#13857f"/><path d="M-34 -92H34V0H-34Z" fill="none" ' + TL + '/><path d="M-20 -92V-106H20V-92" fill="#0b2a3a" ' + TL + "/>"); };
+        function tec(t) {
+          var s = "";
+          if (t < 15) {
+            var q = io(pr(t, 10.6, 11.15)), sc = lerp(1.5, 0.5, q), x = lerp(70, 62, q), y = lerp(560, 516, q);
+            var sx = x + 440 * sc, sy = y + 280 * sc;
+            s += canilla(x, y, sc, 0) + gotea(t, sx, sy, lerp(1370, 720, q), lerp(30, 14, q));
+            for (var i = 0; i < 11; i++) { var ti = 11.3 + i * 0.085; s += tanque(100 + i * 88, 1330, back(pr(t, ti, ti + 0.25)) * 1.0, out(pr(t, ti + 0.12, ti + 0.5))); }
+            s += '<g opacity="' + pr(t, 12.3, 12.5) + '">' + etq(540, 1396, "MÁS DE 11 TANQUES DE 1.000 LITROS", "middle") + "</g>";
+          } else {
+            var z = io(pr(t, 20.85, 21.3)), fs = 1 - pr(t, 20.7, 20.95);
+            var TC = [18.3, 18.7, 19.14], NM = ["COCINA", "BAÑO", "PATIO"];
+            s += '<g opacity="' + fs + '">';
+            TC.forEach(function (c, i) {
+              var x = 62 + i * 330, m = pr(t, c, c + 0.42), en = back(pr(t, 17.45 + i * 0.09, 17.8 + i * 0.09));
+              if (en <= 0) return;
+              var g = canilla(0, 0, 0.56, m);
+              if (m < 1) g += '<path d="M246 156V' + lerp(300, 156, m) + '" stroke="#5fd0c1" stroke-width="' + (20 * (1 - m * 0.6)) + '" stroke-linecap="round" stroke-dasharray="34 14" stroke-dashoffset="' + (-t * 300) + '"/>';
+              g += '<text x="146" y="350" font-size="34" fill="#eef3f1" text-anchor="middle" style="font-weight:800;letter-spacing:.06em">' + NM[i] + "</text>";
+              var ok = back(pr(t, c + 0.36, c + 0.6)); if (ok > 0) g += G(246, 232, ok, 0, '<circle r="38" fill="#13857f" stroke="#eef3f1" stroke-width="6"/><path d="M-17 1L-5 14L18 -12" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>');
+              s += G(x, lerp(850, 640, io(pr(t, 19.62, 20.0))) + (1 - en) * 60, 1, 0, g);
+            });
+            s += "</g>";
+            var mv = back(pr(t, 19.82, 20.2));
+            if (mv > 0) s += medidor(t, lerp(540, 400, z), lerp(1200 + (1 - mv) * 500, 920, z), lerp(168, 212, z), "t", 0);
+            var pu = pr(t, 20.2, 20.8); if (pu > 0 && pu < 1) s += '<circle cx="' + (540 + 53) + '" cy="1255" r="' + (40 + 60 * pu) + '" fill="none" stroke="#e5484d" stroke-width="8" opacity="' + (1 - pu) + '"/>';
+          }
+          return s;
+        }
+        function pinta(t) { sd.innerHTML = dib(t); st.innerHTML = tec(t); }
+        var P = { t: 0 };
+        pinta(0);
+        tl.fromTo(P, { t: 0 }, { t: D, duration: D, ease: "none", onUpdate: function () { pinta(P.t); }, immediateRender: false }, 0);
+
+        // ================= capas, carteles y transiciones =================
+        gsap.set(["#tec", ".sos", ".cul", ".miau", "#p-esc", "#p-gira", "#p-gota", "#p-uno", "#p-dos", "#n-a", "#num", "#n-b", "#e-t", "#seguir"], { opacity: 0 });
+        var lado = function (sel, a, b) { at(sel, a, { opacity: 0, x: -700 }, { opacity: 1, x: 0, duration: 0.34, ease: "expo.out" }); tl.to(sel, { opacity: 0, x: -700, duration: 0.16, ease: "power3.in" }, b); };
+        lado("#so1", 2.34, 3.22); lado("#so2", 3.4, 4.42); lado("#so3", 4.62, 8.0);
+        pop("#mi1", 4.8, 0.3, 0.3); fade("#mi1", 5.65);
+        var sello = function (sel, t, r) { at(sel, t, { opacity: 0, scale: 2.4, rotation: 2 }, { opacity: 1, scale: 1, rotation: r, duration: 0.18, ease: "power2.in" }); tl.fromTo(sel, { y: 0 }, { y: 8, duration: 0.06, yoyo: true, repeat: 1, immediateRender: false }, t + 0.18); };
+        sello("#cul", 5.72, -6); tl.to("#cul", { opacity: 0, scale: 0.7, rotation: 14, y: 90, duration: 0.2, ease: "power2.in" }, 7.05);
+        sello("#ino", 7.3, -5); fade("#ino", 8.05);
+        // 8 s: iris a la vista técnica
+        R.iris("#dib", "#tec", 8.05, 745, 1180);
+        tl.fromTo("#st", { scale: 1, transformOrigin: "50% 50%" }, { scale: 1.07, duration: 2.5, ease: "none", immediateRender: false }, 8.05); tl.to("#st", { scale: 1, duration: 0.4, ease: "power2.inOut" }, 10.6);
+        pop("#p-gota", 9.55); fade("#p-gota", 10.6);
+        pop("#n-a", 10.95); fade("#n-a", 13.4, 0.1);
+        at("#num", 11.1, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.8)" });
+        R.cuenta("#num", 11.1, 0.95, 11000, function (v) { return v >= 1000 ? Math.floor(v / 1000) + "." + String(v % 1000).padStart(3, "0") : String(v); });
+        tl.fromTo("#num", { scale: 1 }, { scale: 1.07, duration: 0.1, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 12.05);
+        pop("#n-b", 11.95);
+        // 13,4 s: barrido al cuarto; la lupa mira adentro de la pared
+        R.whip("#tec", "#dib", 13.4);
+        tl.set(["#n-a", "#num", "#n-b"], { opacity: 0 }, 14.0);
+        pop("#p-esc", 16.1); fade("#p-esc", 17.15, 0.1);
+        // 17,2 s: la prueba
+        R.whip("#dib", "#tec", 17.2, -1);
+        pop("#p-uno", 17.6); fade("#p-uno", 19.72);
+        pop("#p-dos", 19.86); fade("#p-dos", 20.9);
+        // 21,3 s: el contador técnico se convierte en el dibujado
+        tl.set("#dib", { opacity: 1, x: 0 }, 21.3);
+        tl.to("#tec", { opacity: 0, duration: 0.22, ease: "none" }, 21.3);
+        pop("#p-gira", 22.0); fade("#p-gira", 24.2);
+        // 24,4 s: corte seco con sacudida: fue la pared
+        tl.fromTo("#sd", { x: 0 }, { x: 14, duration: 0.04, yoyo: true, repeat: 5, ease: "none", immediateRender: false }, 24.86);
+        sello("#cul2", 24.9, -6); fade("#cul2", 25.45, 0.1);
+        pop("#mi2", 25.7, 0.3, 0.3); fade("#mi2", 26.5);
+        // cierre
+        fade("#cab", 26.5, 0.2);
+        at("#e-t", 26.85, { opacity: 0, y: -40, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.8)" });
+        at("#seguir", 28.7, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.42, ease: "expo.out" });
+        tl.fromTo("#seguir", { scale: 1 }, { scale: 1.03, duration: 0.35, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, 29.3);
+
+        armarSubs(tl, document.getElementById("caps"), { no: [10], acento: new Set(["agua", "fui", "tampoco", "no", "gato", "segundo", "once", "mil", "litros", "pérdida", "adentro", "pared", "cerrá", "contador", "mueve"]) });
+
+        tl.to({}, { duration: 0.01 }, D - 0.01);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = tl;
+      })();
+    </script>
+  </body>
+</html>

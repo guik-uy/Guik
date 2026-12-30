@@ -1,0 +1,464 @@
+{
+  "tts_provider": "recording",
+  "voice_id": null,
+  "voice_credit": "Voice: your own recording",
+  "bgm": {
+    "path": "assets/bgm/track.wav",
+    "volume": 0.12,
+    "mode": "detached-seed-loop",
+    "duration_s": null
+  },
+  "bgm_pending": true,
+  "bgm_provider": "musicgen",
+  "bgm_pid": 26248,
+  "bgm_log": "/home/user/Guik/clientes/catoira/hf/r21/assets/bgm/bgm-1798657386618.log",
+  "bgm_mode": "detached-seed-loop",
+  "bgm_target_duration_s": 32.7,
+  "bgm_seed_duration_s": 30,
+  "bgm_loop_count": 2,
+  "bgm_replaces": null,
+  "voices": [
+    {
+      "id": "voz",
+      "path": "assets/voice/voz.wav",
+      "duration_s": 32.7,
+      "words": [
+        {
+          "id": "w0",
+          "text": "¡Chau,",
+          "start": 0.165,
+          "end": 0.517
+        },
+        {
+          "id": "w1",
+          "text": "toallita!",
+          "start": 0.554,
+          "end": 1.099
+        },
+        {
+          "id": "w2",
+          "text": "Aquí",
+          "start": 2.023,
+          "end": 2.277
+        },
+        {
+          "id": "w3",
+          "text": "vemos",
+          "start": 2.314,
+          "end": 2.605
+        },
+        {
+          "id": "w4",
+          "text": "a",
+          "start": 2.641,
+          "end": 2.677
+        },
+        {
+          "id": "w5",
+          "text": "una",
+          "start": 2.75,
+          "end": 2.823
+        },
+        {
+          "id": "w6",
+          "text": "toallita",
+          "start": 2.896,
+          "end": 3.259
+        },
+        {
+          "id": "w7",
+          "text": "húmeda...",
+          "start": 3.332,
+          "end": 4.132
+        },
+        {
+          "id": "w8",
+          "text": "iniciando",
+          "start": 4.205,
+          "end": 4.714
+        },
+        {
+          "id": "w9",
+          "text": "su",
+          "start": 4.787,
+          "end": 4.859
+        },
+        {
+          "id": "w10",
+          "text": "gran",
+          "start": 4.932,
+          "end": 5.223
+        },
+        {
+          "id": "w11",
+          "text": "viaje.",
+          "start": 5.296,
+          "end": 5.732
+        },
+        {
+          "id": "w12",
+          "text": "A",
+          "start": 6.181,
+          "end": 6.217
+        },
+        {
+          "id": "w13",
+          "text": "diferencia",
+          "start": 6.29,
+          "end": 6.726
+        },
+        {
+          "id": "w14",
+          "text": "del",
+          "start": 6.799,
+          "end": 6.872
+        },
+        {
+          "id": "w15",
+          "text": "papel...",
+          "start": 6.944,
+          "end": 7.89
+        },
+        {
+          "id": "w16",
+          "text": "ella",
+          "start": 8.035,
+          "end": 8.181
+        },
+        {
+          "id": "w17",
+          "text": "no",
+          "start": 8.326,
+          "end": 8.399
+        },
+        {
+          "id": "w18",
+          "text": "se",
+          "start": 8.472,
+          "end": 8.544
+        },
+        {
+          "id": "w19",
+          "text": "deshace.",
+          "start": 8.617,
+          "end": 9.126
+        },
+        {
+          "id": "w20",
+          "text": "En",
+          "start": 9.57,
+          "end": 9.643
+        },
+        {
+          "id": "w21",
+          "text": "el",
+          "start": 9.679,
+          "end": 9.716
+        },
+        {
+          "id": "w22",
+          "text": "caño",
+          "start": 9.788,
+          "end": 10.079
+        },
+        {
+          "id": "w23",
+          "text": "conoce",
+          "start": 10.152,
+          "end": 10.443
+        },
+        {
+          "id": "w24",
+          "text": "al",
+          "start": 10.479,
+          "end": 10.516
+        },
+        {
+          "id": "w25",
+          "text": "aceite,",
+          "start": 10.588,
+          "end": 11.243
+        },
+        {
+          "id": "w26",
+          "text": "que",
+          "start": 11.279,
+          "end": 11.316
+        },
+        {
+          "id": "w27",
+          "text": "se",
+          "start": 11.388,
+          "end": 11.461
+        },
+        {
+          "id": "w28",
+          "text": "enfría",
+          "start": 11.534,
+          "end": 11.97
+        },
+        {
+          "id": "w29",
+          "text": "y",
+          "start": 12.116,
+          "end": 12.152
+        },
+        {
+          "id": "w30",
+          "text": "se",
+          "start": 12.188,
+          "end": 12.261
+        },
+        {
+          "id": "w31",
+          "text": "pega.",
+          "start": 12.407,
+          "end": 12.77
+        },
+        {
+          "id": "w32",
+          "text": "Y",
+          "start": 13.111,
+          "end": 13.184
+        },
+        {
+          "id": "w33",
+          "text": "a",
+          "start": 13.22,
+          "end": 13.256
+        },
+        {
+          "id": "w34",
+          "text": "los",
+          "start": 13.329,
+          "end": 13.402
+        },
+        {
+          "id": "w35",
+          "text": "pelos.",
+          "start": 13.474,
+          "end": 13.911
+        },
+        {
+          "id": "w36",
+          "text": "Juntos...",
+          "start": 14.409,
+          "end": 15.209
+        },
+        {
+          "id": "w37",
+          "text": "forman",
+          "start": 15.318,
+          "end": 15.572
+        },
+        {
+          "id": "w38",
+          "text": "algo",
+          "start": 15.718,
+          "end": 15.863
+        },
+        {
+          "id": "w39",
+          "text": "más",
+          "start": 16.009,
+          "end": 16.154
+        },
+        {
+          "id": "w40",
+          "text": "grande.",
+          "start": 16.227,
+          "end": 16.663
+        },
+        {
+          "id": "w41",
+          "text": "En",
+          "start": 17.258,
+          "end": 17.331
+        },
+        {
+          "id": "w42",
+          "text": "Londres",
+          "start": 17.368,
+          "end": 17.768
+        },
+        {
+          "id": "w43",
+          "text": "sacaron",
+          "start": 17.84,
+          "end": 18.204
+        },
+        {
+          "id": "w44",
+          "text": "uno",
+          "start": 18.277,
+          "end": 18.422
+        },
+        {
+          "id": "w45",
+          "text": "de",
+          "start": 18.531,
+          "end": 18.64
+        },
+        {
+          "id": "w46",
+          "text": "ciento",
+          "start": 18.677,
+          "end": 19.004
+        },
+        {
+          "id": "w47",
+          "text": "treinta",
+          "start": 19.149,
+          "end": 19.44
+        },
+        {
+          "id": "w48",
+          "text": "toneladas.",
+          "start": 19.513,
+          "end": 20.24
+        },
+        {
+          "id": "w49",
+          "text": "Fascinante.",
+          "start": 20.688,
+          "end": 21.573
+        },
+        {
+          "id": "w50",
+          "text": "Al",
+          "start": 22.223,
+          "end": 22.296
+        },
+        {
+          "id": "w51",
+          "text": "inodoro",
+          "start": 22.368,
+          "end": 22.732
+        },
+        {
+          "id": "w52",
+          "text": "van",
+          "start": 22.878,
+          "end": 23.023
+        },
+        {
+          "id": "w53",
+          "text": "tres",
+          "start": 23.096,
+          "end": 23.314
+        },
+        {
+          "id": "w54",
+          "text": "cosas:",
+          "start": 23.459,
+          "end": 23.896
+        },
+        {
+          "id": "w55",
+          "text": "pis,",
+          "start": 24.041,
+          "end": 24.441
+        },
+        {
+          "id": "w56",
+          "text": "caca",
+          "start": 24.55,
+          "end": 24.914
+        },
+        {
+          "id": "w57",
+          "text": "y",
+          "start": 24.987,
+          "end": 25.059
+        },
+        {
+          "id": "w58",
+          "text": "papel.",
+          "start": 25.132,
+          "end": 25.641
+        },
+        {
+          "id": "w59",
+          "text": "¿Y",
+          "start": 26.035,
+          "end": 26.06
+        },
+        {
+          "id": "w60",
+          "text": "la",
+          "start": 26.132,
+          "end": 26.205
+        },
+        {
+          "id": "w61",
+          "text": "toallita?",
+          "start": 26.278,
+          "end": 26.932
+        },
+        {
+          "id": "w62",
+          "text": "A",
+          "start": 27.295,
+          "end": 27.332
+        },
+        {
+          "id": "w63",
+          "text": "la",
+          "start": 27.404,
+          "end": 27.477
+        },
+        {
+          "id": "w64",
+          "text": "basura.",
+          "start": 27.586,
+          "end": 28.116
+        },
+        {
+          "id": "w65",
+          "text": "Etiquetá",
+          "start": 28.731,
+          "end": 29.168
+        },
+        {
+          "id": "w66",
+          "text": "al",
+          "start": 29.204,
+          "end": 29.24
+        },
+        {
+          "id": "w67",
+          "text": "que",
+          "start": 29.277,
+          "end": 29.313
+        },
+        {
+          "id": "w68",
+          "text": "tira",
+          "start": 29.386,
+          "end": 29.531
+        },
+        {
+          "id": "w69",
+          "text": "toallitas",
+          "start": 29.604,
+          "end": 30.04
+        },
+        {
+          "id": "w70",
+          "text": "al",
+          "start": 30.077,
+          "end": 30.113
+        },
+        {
+          "id": "w71",
+          "text": "inodoro.",
+          "start": 30.186,
+          "end": 30.832
+        }
+      ],
+      "source": "recording"
+    }
+  ],
+  "sfx": [],
+  "total_duration_s": 32.7
+}

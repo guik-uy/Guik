@@ -33,3 +33,5 @@ All files are distributed under the [Pixabay Content License](https://pixabay.co
 - Redistribution as part of derivative works (such as videos rendered with HyperFrames)
 
 without any attribution requirement.
+
+golpe-1.wav y golpe-2.wav: recortes de impact-bass-1/2 con caída corta (`hf/scripts/golpes.sh`).

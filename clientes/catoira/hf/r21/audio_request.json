@@ -1,0 +1,375 @@
+{
+ "lang": "es",
+ "lines": [
+  {
+   "id": "voz",
+   "audio": "assets/voz/r21-voz-pad.wav",
+   "words": [
+    {
+     "text": "¡Chau,",
+     "start": 0.165,
+     "end": 0.517
+    },
+    {
+     "text": "toallita!",
+     "start": 0.554,
+     "end": 1.099
+    },
+    {
+     "text": "Aquí",
+     "start": 2.023,
+     "end": 2.277
+    },
+    {
+     "text": "vemos",
+     "start": 2.314,
+     "end": 2.605
+    },
+    {
+     "text": "a",
+     "start": 2.641,
+     "end": 2.677
+    },
+    {
+     "text": "una",
+     "start": 2.75,
+     "end": 2.823
+    },
+    {
+     "text": "toallita",
+     "start": 2.896,
+     "end": 3.259
+    },
+    {
+     "text": "húmeda...",
+     "start": 3.332,
+     "end": 4.132
+    },
+    {
+     "text": "iniciando",
+     "start": 4.205,
+     "end": 4.714
+    },
+    {
+     "text": "su",
+     "start": 4.787,
+     "end": 4.859
+    },
+    {
+     "text": "gran",
+     "start": 4.932,
+     "end": 5.223
+    },
+    {
+     "text": "viaje.",
+     "start": 5.296,
+     "end": 5.732
+    },
+    {
+     "text": "A",
+     "start": 6.181,
+     "end": 6.217
+    },
+    {
+     "text": "diferencia",
+     "start": 6.29,
+     "end": 6.726
+    },
+    {
+     "text": "del",
+     "start": 6.799,
+     "end": 6.872
+    },
+    {
+     "text": "papel...",
+     "start": 6.944,
+     "end": 7.89
+    },
+    {
+     "text": "ella",
+     "start": 8.035,
+     "end": 8.181
+    },
+    {
+     "text": "no",
+     "start": 8.326,
+     "end": 8.399
+    },
+    {
+     "text": "se",
+     "start": 8.472,
+     "end": 8.544
+    },
+    {
+     "text": "deshace.",
+     "start": 8.617,
+     "end": 9.126
+    },
+    {
+     "text": "En",
+     "start": 9.57,
+     "end": 9.643
+    },
+    {
+     "text": "el",
+     "start": 9.679,
+     "end": 9.716
+    },
+    {
+     "text": "caño",
+     "start": 9.788,
+     "end": 10.079
+    },
+    {
+     "text": "conoce",
+     "start": 10.152,
+     "end": 10.443
+    },
+    {
+     "text": "al",
+     "start": 10.479,
+     "end": 10.516
+    },
+    {
+     "text": "aceite,",
+     "start": 10.588,
+     "end": 11.243
+    },
+    {
+     "text": "que",
+     "start": 11.279,
+     "end": 11.316
+    },
+    {
+     "text": "se",
+     "start": 11.388,
+     "end": 11.461
+    },
+    {
+     "text": "enfría",
+     "start": 11.534,
+     "end": 11.97
+    },
+    {
+     "text": "y",
+     "start": 12.116,
+     "end": 12.152
+    },
+    {
+     "text": "se",
+     "start": 12.188,
+     "end": 12.261
+    },
+    {
+     "text": "pega.",
+     "start": 12.407,
+     "end": 12.77
+    },
+    {
+     "text": "Y",
+     "start": 13.111,
+     "end": 13.184
+    },
+    {
+     "text": "a",
+     "start": 13.22,
+     "end": 13.256
+    },
+    {
+     "text": "los",
+     "start": 13.329,
+     "end": 13.402
+    },
+    {
+     "text": "pelos.",
+     "start": 13.474,
+     "end": 13.911
+    },
+    {
+     "text": "Juntos...",
+     "start": 14.409,
+     "end": 15.209
+    },
+    {
+     "text": "forman",
+     "start": 15.318,
+     "end": 15.572
+    },
+    {
+     "text": "algo",
+     "start": 15.718,
+     "end": 15.863
+    },
+    {
+     "text": "más",
+     "start": 16.009,
+     "end": 16.154
+    },
+    {
+     "text": "grande.",
+     "start": 16.227,
+     "end": 16.663
+    },
+    {
+     "text": "En",
+     "start": 17.258,
+     "end": 17.331
+    },
+    {
+     "text": "Londres",
+     "start": 17.368,
+     "end": 17.768
+    },
+    {
+     "text": "sacaron",
+     "start": 17.84,
+     "end": 18.204
+    },
+    {
+     "text": "uno",
+     "start": 18.277,
+     "end": 18.422
+    },
+    {
+     "text": "de",
+     "start": 18.531,
+     "end": 18.64
+    },
+    {
+     "text": "ciento",
+     "start": 18.677,
+     "end": 19.004
+    },
+    {
+     "text": "treinta",
+     "start": 19.149,
+     "end": 19.44
+    },
+    {
+     "text": "toneladas.",
+     "start": 19.513,
+     "end": 20.24
+    },
+    {
+     "text": "Fascinante.",
+     "start": 20.688,
+     "end": 21.573
+    },
+    {
+     "text": "Al",
+     "start": 22.223,
+     "end": 22.296
+    },
+    {
+     "text": "inodoro",
+     "start": 22.368,
+     "end": 22.732
+    },
+    {
+     "text": "van",
+     "start": 22.878,
+     "end": 23.023
+    },
+    {
+     "text": "tres",
+     "start": 23.096,
+     "end": 23.314
+    },
+    {
+     "text": "cosas:",
+     "start": 23.459,
+     "end": 23.896
+    },
+    {
+     "text": "pis,",
+     "start": 24.041,
+     "end": 24.441
+    },
+    {
+     "text": "caca",
+     "start": 24.55,
+     "end": 24.914
+    },
+    {
+     "text": "y",
+     "start": 24.987,
+     "end": 25.059
+    },
+    {
+     "text": "papel.",
+     "start": 25.132,
+     "end": 25.641
+    },
+    {
+     "text": "¿Y",
+     "start": 26.035,
+     "end": 26.06
+    },
+    {
+     "text": "la",
+     "start": 26.132,
+     "end": 26.205
+    },
+    {
+     "text": "toallita?",
+     "start": 26.278,
+     "end": 26.932
+    },
+    {
+     "text": "A",
+     "start": 27.295,
+     "end": 27.332
+    },
+    {
+     "text": "la",
+     "start": 27.404,
+     "end": 27.477
+    },
+    {
+     "text": "basura.",
+     "start": 27.586,
+     "end": 28.116
+    },
+    {
+     "text": "Etiquetá",
+     "start": 28.731,
+     "end": 29.168
+    },
+    {
+     "text": "al",
+     "start": 29.204,
+     "end": 29.24
+    },
+    {
+     "text": "que",
+     "start": 29.277,
+     "end": 29.313
+    },
+    {
+     "text": "tira",
+     "start": 29.386,
+     "end": 29.531
+    },
+    {
+     "text": "toallitas",
+     "start": 29.604,
+     "end": 30.04
+    },
+    {
+     "text": "al",
+     "start": 30.077,
+     "end": 30.113
+    },
+    {
+     "text": "inodoro.",
+     "start": 30.186,
+     "end": 30.832
+    }
+   ]
+  }
+ ],
+ "bgm": {
+  "mode": "generate",
+  "prompt": "calm nature documentary orchestral score, soft strings, flute and harp, sense of wonder, gentle, BPM 76, instrumental, no vocals"
+ }
+}

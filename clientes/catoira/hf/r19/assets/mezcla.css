@@ -1,0 +1,53 @@
+/* estilo común de r19-r21 (se copia a rNN/assets/mezcla.css). --ac es el color de cada reel */
+@font-face { font-family: "MontserratV"; src: url("fonts/montserrat-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+:root { --noche: #04141c; --petroleo: #0a2c4e; --teal: #13857f; --agua: #5fd0c1; --hueso: #eef3f1; --rojo: #e5484d; --k: #1c2233; --carlos: #c62f3a; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--noche); }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "MontserratV", sans-serif; color: var(--hueso); }
+.layer { position: absolute; inset: 0; }
+svg.lienzo { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+svg.lienzo text { font-family: "MontserratV", sans-serif; font-weight: 900; letter-spacing: -.02em; }
+/* vista técnica: identidad de Catoira */
+#fondoT { background: radial-gradient(70% 45% at 50% 52%, #0e3b54 0%, #072232 48%, #04141c 100%); }
+#grilla { background-image:
+    linear-gradient(rgba(95,208,193,.10) 2px, transparent 2px), linear-gradient(90deg, rgba(95,208,193,.10) 2px, transparent 2px),
+    linear-gradient(rgba(95,208,193,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(95,208,193,.045) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  -webkit-mask-image: radial-gradient(62% 46% at 50% 52%, #000 30%, transparent 100%); mask-image: radial-gradient(62% 46% at 50% 52%, #000 30%, transparent 100%); }
+.marca { position: absolute; width: 46px; height: 46px; border: 0 solid rgba(95,208,193,.5); }
+.m1 { left: 70px; top: 500px; border-left-width: 3px; border-top-width: 3px; }
+.m2 { right: 70px; top: 500px; border-right-width: 3px; border-top-width: 3px; }
+.m3 { left: 70px; bottom: 300px; border-left-width: 3px; border-bottom-width: 3px; }
+.m4 { right: 70px; bottom: 300px; border-right-width: 3px; border-bottom-width: 3px; }
+.vt { position: absolute; right: 74px; top: 484px; font-weight: 800; font-size: 26px; letter-spacing: .2em; color: var(--agua); }
+.pill { position: absolute; display: inline-flex; align-items: center; gap: 12px; padding: 14px 26px 16px; border-radius: 20px; background: rgba(4,20,28,.86); border: 3px solid rgba(95,208,193,.85); font-weight: 800; font-size: 44px; color: #fff; text-transform: uppercase; white-space: nowrap; box-shadow: 0 12px 34px rgba(0,0,0,.35); }
+.pill.ac { color: var(--agua); }
+.pill.mal { border-color: #fff; background: var(--rojo); }
+.pill.ok { border-color: #fff; background: var(--teal); }
+.slam { position: absolute; left: 0; width: 1080px; text-align: center; font-weight: 900; text-transform: uppercase; letter-spacing: -.01em; }
+/* mundo dibujado: tarjetas blancas con trazo, como los reels de humor */
+#cab { position: absolute; left: 62px; top: 318px; width: 956px; height: 142px; border-radius: 38px; background: #fff; border: 9px solid var(--k); box-shadow: 0 10px 0 rgba(28,34,51,.3); display: flex; align-items: center; justify-content: center; padding-top: 14px; font-weight: 900; font-size: 56px; color: var(--k); letter-spacing: -.02em; white-space: nowrap; }
+#cab .ac { color: var(--carlos); }
+#cab .tab { position: absolute; top: -39px; left: 169px; width: 600px; height: 62px; border-radius: 30px; background: #ffd93b; border: 9px solid var(--k); display: flex; align-items: center; justify-content: center; font-size: 28px; letter-spacing: .04em; white-space: nowrap; }
+.tarj { position: absolute; background: #fff; border: 9px solid var(--k); border-radius: 30px; box-shadow: 0 10px 0 rgba(28,34,51,.3); color: var(--k); font-weight: 900; }
+#cont { left: 62px; top: 520px; padding: 16px 30px 18px; display: flex; align-items: center; gap: 22px; }
+#cont .l { font-size: 30px; line-height: 1.05; letter-spacing: .02em; }
+#cont .n { font-size: 92px; line-height: 1; color: var(--carlos); min-width: 150px; }
+#nom { left: 62px; top: 520px; padding: 18px 34px 20px 30px; border-left: 26px solid var(--carlos); }
+#nom .a { font-size: 64px; line-height: 1; }
+#nom .b { font-size: 30px; letter-spacing: .06em; color: var(--carlos); margin-top: 6px; }
+#sello { position: absolute; left: 300px; top: 560px; padding: 10px 40px 16px; border: 16px solid var(--rojo); border-radius: 26px; background: rgba(255,255,255,.92); font-weight: 900; font-size: 140px; color: var(--rojo); line-height: 1; }
+#e-t { left: 62px; top: 330px; width: 956px; padding: 30px 30px 34px; text-align: center; font-size: 80px; line-height: 1.05; }
+#e-t .ac { color: var(--carlos); }
+#e-c { position: absolute; left: 0; width: 1080px; top: 606px; text-align: center; font-weight: 900; font-size: 54px; color: var(--k); letter-spacing: .08em; }
+#e-pill { position: absolute; left: 260px; top: 682px; width: 560px; height: 150px; border-radius: 75px; background: var(--carlos); border: 9px solid var(--k); box-shadow: 0 10px 0 rgba(28,34,51,.3); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 86px; color: #fff; letter-spacing: .02em; }
+#seguir { position: absolute; left: 110px; top: 868px; width: 860px; height: 168px; border-radius: 84px; background: #fff; border: 9px solid var(--k); display: flex; align-items: center; gap: 26px; padding-left: 30px; box-shadow: 0 10px 0 rgba(28,34,51,.3); }
+#seguir img { width: 110px; height: 110px; }
+#seguir .s1 { font-weight: 900; font-size: 32px; color: var(--teal); letter-spacing: .02em; }
+#seguir .s2 { font-weight: 900; font-size: 46px; color: var(--k); }
+/* subtítulos (caption-highlight): el resaltado lleva el color de quien habla */
+.cg { position: absolute; left: 0; width: 1080px; top: 1470px; display: flex; justify-content: center; gap: 6px; padding: 0 140px; opacity: 0; visibility: hidden; }
+.cw { position: relative; display: inline-block; padding: 6px 14px 10px; font-weight: 900; font-size: 72px; line-height: 1; text-transform: uppercase; color: #fff; letter-spacing: .01em; white-space: nowrap;
+  -webkit-text-stroke: 14px var(--k); paint-order: stroke fill; }
+.cw .bg { position: absolute; inset: 0; border-radius: 14px; opacity: 0; transform-origin: 0 50%; border: 6px solid var(--k); }
+.cw .tx { position: relative; }

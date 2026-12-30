@@ -1,0 +1,452 @@
+{
+  "tts_provider": "recording",
+  "voice_id": null,
+  "voice_credit": "Voice: your own recording",
+  "bgm": {
+    "path": "assets/bgm/track.wav",
+    "volume": 0.12,
+    "mode": "detached-seed-loop",
+    "duration_s": null
+  },
+  "bgm_pending": true,
+  "bgm_provider": "musicgen",
+  "bgm_pid": 23432,
+  "bgm_log": "/home/user/Guik/clientes/catoira/hf/r20/assets/bgm/bgm-1798656956867.log",
+  "bgm_mode": "detached-seed-loop",
+  "bgm_target_duration_s": 30.8,
+  "bgm_seed_duration_s": 30,
+  "bgm_loop_count": 2,
+  "bgm_replaces": null,
+  "voices": [
+    {
+      "id": "voz",
+      "path": "assets/voice/voz.wav",
+      "duration_s": 30.8,
+      "words": [
+        {
+          "id": "w0",
+          "text": "¿¡Quién",
+          "start": 0.165,
+          "end": 0.465
+        },
+        {
+          "id": "w1",
+          "text": "gastó",
+          "start": 0.502,
+          "end": 0.829
+        },
+        {
+          "id": "w2",
+          "text": "tanta",
+          "start": 0.975,
+          "end": 1.338
+        },
+        {
+          "id": "w3",
+          "text": "agua!?",
+          "start": 1.484,
+          "end": 1.956
+        },
+        {
+          "id": "w4",
+          "text": "Yo",
+          "start": 2.356,
+          "end": 2.502
+        },
+        {
+          "id": "w5",
+          "text": "no",
+          "start": 2.574,
+          "end": 2.647
+        },
+        {
+          "id": "w6",
+          "text": "fui.",
+          "start": 2.72,
+          "end": 3.047
+        },
+        {
+          "id": "w7",
+          "text": "Yo",
+          "start": 3.401,
+          "end": 3.546
+        },
+        {
+          "id": "w8",
+          "text": "tampoco.",
+          "start": 3.619,
+          "end": 4.492
+        },
+        {
+          "id": "w9",
+          "text": "Spoiler:",
+          "start": 5.917,
+          "end": 6.426
+        },
+        {
+          "id": "w10",
+          "text": "no",
+          "start": 6.79,
+          "end": 6.972
+        },
+        {
+          "id": "w11",
+          "text": "fue",
+          "start": 7.008,
+          "end": 7.208
+        },
+        {
+          "id": "w12",
+          "text": "el",
+          "start": 7.226,
+          "end": 7.335
+        },
+        {
+          "id": "w13",
+          "text": "gato.",
+          "start": 7.372,
+          "end": 7.735
+        },
+        {
+          "id": "w14",
+          "text": "Una",
+          "start": 8.223,
+          "end": 8.296
+        },
+        {
+          "id": "w15",
+          "text": "canilla",
+          "start": 8.369,
+          "end": 8.732
+        },
+        {
+          "id": "w16",
+          "text": "que",
+          "start": 8.805,
+          "end": 8.878
+        },
+        {
+          "id": "w17",
+          "text": "gotea",
+          "start": 8.914,
+          "end": 9.387
+        },
+        {
+          "id": "w18",
+          "text": "una",
+          "start": 9.496,
+          "end": 9.605
+        },
+        {
+          "id": "w19",
+          "text": "vez",
+          "start": 9.678,
+          "end": 9.823
+        },
+        {
+          "id": "w20",
+          "text": "por",
+          "start": 9.896,
+          "end": 9.969
+        },
+        {
+          "id": "w21",
+          "text": "segundo",
+          "start": 10.041,
+          "end": 10.478
+        },
+        {
+          "id": "w22",
+          "text": "tira",
+          "start": 10.696,
+          "end": 10.914
+        },
+        {
+          "id": "w23",
+          "text": "más",
+          "start": 10.95,
+          "end": 11.06
+        },
+        {
+          "id": "w24",
+          "text": "de",
+          "start": 11.132,
+          "end": 11.205
+        },
+        {
+          "id": "w25",
+          "text": "once",
+          "start": 11.278,
+          "end": 11.569
+        },
+        {
+          "id": "w26",
+          "text": "mil",
+          "start": 11.714,
+          "end": 11.86
+        },
+        {
+          "id": "w27",
+          "text": "litros",
+          "start": 11.932,
+          "end": 12.296
+        },
+        {
+          "id": "w28",
+          "text": "por",
+          "start": 12.369,
+          "end": 12.441
+        },
+        {
+          "id": "w29",
+          "text": "año.",
+          "start": 12.514,
+          "end": 13.241
+        },
+        {
+          "id": "w30",
+          "text": "Y",
+          "start": 13.681,
+          "end": 13.754
+        },
+        {
+          "id": "w31",
+          "text": "a",
+          "start": 13.79,
+          "end": 13.826
+        },
+        {
+          "id": "w32",
+          "text": "veces",
+          "start": 13.899,
+          "end": 14.19
+        },
+        {
+          "id": "w33",
+          "text": "la",
+          "start": 14.263,
+          "end": 14.335
+        },
+        {
+          "id": "w34",
+          "text": "pérdida",
+          "start": 14.408,
+          "end": 14.772
+        },
+        {
+          "id": "w35",
+          "text": "ni",
+          "start": 14.845,
+          "end": 14.917
+        },
+        {
+          "id": "w36",
+          "text": "se",
+          "start": 14.99,
+          "end": 15.135
+        },
+        {
+          "id": "w37",
+          "text": "ve:",
+          "start": 15.208,
+          "end": 15.572
+        },
+        {
+          "id": "w38",
+          "text": "está",
+          "start": 15.645,
+          "end": 15.863
+        },
+        {
+          "id": "w39",
+          "text": "adentro",
+          "start": 15.935,
+          "end": 16.226
+        },
+        {
+          "id": "w40",
+          "text": "de",
+          "start": 16.299,
+          "end": 16.335
+        },
+        {
+          "id": "w41",
+          "text": "la",
+          "start": 16.372,
+          "end": 16.445
+        },
+        {
+          "id": "w42",
+          "text": "pared.",
+          "start": 16.517,
+          "end": 16.954
+        },
+        {
+          "id": "w43",
+          "text": "La",
+          "start": 17.398,
+          "end": 17.471
+        },
+        {
+          "id": "w44",
+          "text": "prueba:",
+          "start": 17.543,
+          "end": 18.198
+        },
+        {
+          "id": "w45",
+          "text": "cerrá",
+          "start": 18.271,
+          "end": 18.562
+        },
+        {
+          "id": "w46",
+          "text": "todas",
+          "start": 18.707,
+          "end": 18.925
+        },
+        {
+          "id": "w47",
+          "text": "las",
+          "start": 18.998,
+          "end": 19.071
+        },
+        {
+          "id": "w48",
+          "text": "canillas",
+          "start": 19.143,
+          "end": 19.652
+        },
+        {
+          "id": "w49",
+          "text": "y",
+          "start": 19.798,
+          "end": 19.834
+        },
+        {
+          "id": "w50",
+          "text": "mirá",
+          "start": 19.871,
+          "end": 20.041
+        },
+        {
+          "id": "w51",
+          "text": "el",
+          "start": 20.064,
+          "end": 20.089
+        },
+        {
+          "id": "w52",
+          "text": "contador.",
+          "start": 20.162,
+          "end": 20.816
+        },
+        {
+          "id": "w53",
+          "text": "Se",
+          "start": 21.655,
+          "end": 21.728
+        },
+        {
+          "id": "w54",
+          "text": "mueve.",
+          "start": 21.873,
+          "end": 22.512
+        },
+        {
+          "id": "w55",
+          "text": "¡Hay",
+          "start": 22.828,
+          "end": 22.973
+        },
+        {
+          "id": "w56",
+          "text": "una",
+          "start": 23.046,
+          "end": 23.264
+        },
+        {
+          "id": "w57",
+          "text": "pérdida!",
+          "start": 23.41,
+          "end": 24.173
+        },
+        {
+          "id": "w58",
+          "text": "¡Fue",
+          "start": 24.566,
+          "end": 24.712
+        },
+        {
+          "id": "w59",
+          "text": "la",
+          "start": 24.748,
+          "end": 24.784
+        },
+        {
+          "id": "w60",
+          "text": "pared!",
+          "start": 24.857,
+          "end": 25.403
+        },
+        {
+          "id": "w61",
+          "text": "Etiquetá",
+          "start": 26.923,
+          "end": 27.359
+        },
+        {
+          "id": "w62",
+          "text": "al",
+          "start": 27.432,
+          "end": 27.505
+        },
+        {
+          "id": "w63",
+          "text": "que",
+          "start": 27.541,
+          "end": 27.577
+        },
+        {
+          "id": "w64",
+          "text": "le",
+          "start": 27.65,
+          "end": 27.686
+        },
+        {
+          "id": "w65",
+          "text": "echa",
+          "start": 27.723,
+          "end": 27.868
+        },
+        {
+          "id": "w66",
+          "text": "la",
+          "start": 27.905,
+          "end": 27.941
+        },
+        {
+          "id": "w67",
+          "text": "culpa",
+          "start": 28.014,
+          "end": 28.232
+        },
+        {
+          "id": "w68",
+          "text": "al",
+          "start": 28.268,
+          "end": 28.305
+        },
+        {
+          "id": "w69",
+          "text": "gato.",
+          "start": 28.377,
+          "end": 28.867
+        }
+      ],
+      "source": "recording"
+    }
+  ],
+  "sfx": [],
+  "total_duration_s": 30.8
+}

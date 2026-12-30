@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Catoira · Carlos vuelve</title>
+    <script src="assets/lib/gsap.min.js"></script>
+    <script src="assets/dialogo.js"></script>
+    <script src="assets/mezcla.js"></script>
+    <link rel="stylesheet" href="assets/mezcla.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute"><defs><filter id="whip" x="-5%" y="0" width="110%" height="100%"><feGaussianBlur id="whip-n" stdDeviation="0 0" /></filter></defs></svg>
+
+    <div id="root" data-composition-id="main" data-start="0" data-duration="36.4" data-width="1080" data-height="1920">
+      <!-- el mundo dibujado (personajes de los reels de humor) -->
+      <div id="dib" class="layer clip" data-start="0" data-duration="36.4" data-track-index="0" style="filter:url(#whip)">
+        <svg id="sd" class="lienzo" viewBox="0 0 1080 1920"></svg>
+      </div>
+
+      <!-- vista técnica (motion graphics de r16-r18, identidad de Catoira) -->
+      <div id="tec" class="layer clip" data-start="0" data-duration="36.4" data-track-index="1" style="filter:url(#whip)">
+        <div id="fondoT" class="layer"></div>
+        <div id="grilla" class="layer"></div>
+        <div class="marca m1"></div><div class="marca m2"></div><div class="marca m3"></div><div class="marca m4"></div>
+        <svg id="st" class="lienzo" viewBox="0 0 1080 1920"></svg>
+        <div class="vt">VISTA TÉCNICA</div>
+        <div id="p-suelo" class="pill ac" style="left:62px;top:540px">El agua viene del suelo</div>
+        <div id="p-poros" class="pill" style="left:640px;top:1040px">Poros</div>
+        <div id="slam" class="slam" style="top:520px;font-size:118px;color:#5fd0c1;text-shadow:0 10px 30px rgba(0,0,0,.6)">Capilaridad</div>
+        <div id="p-sales" class="pill" style="left:560px;top:540px">Sales</div>
+        <div id="p-pint" class="pill mal" style="left:62px;top:540px">Levanta la pintura</div>
+        <div id="p-trat" class="pill ok" style="left:62px;top:540px">Tratamiento contra la humedad</div>
+      </div>
+
+      <!-- tarjetas, carteles y cierre -->
+      <div id="ui" class="layer clip" data-start="0" data-duration="36.4" data-track-index="2">
+        <svg class="lienzo" viewBox="0 0 1080 1920"><circle id="aro" cx="540" cy="960" r="0" fill="none" stroke="#ffd93b" stroke-width="16" opacity="0" /></svg>
+        <div id="cab"><div class="tab">CURIOSIDADES DE TU CASA · #7</div><span>¿Por qué la humedad <span class="ac">vuelve?</span></span></div>
+        <div id="cont" class="tarj"><div class="l">MANOS DE<br />PINTURA</div><div class="n" id="cont-n">×1</div></div>
+        <div id="nom" class="tarj"><div class="a">CARLOS</div><div class="b">LA MANCHA DE TU PARED</div></div>
+        <div id="sello">VOLVIÓ</div>
+        <div id="p-nosirve" class="pill mal" style="left:62px;top:540px">Pintar arriba no sirve</div>
+        <div id="chau" class="pill ok" style="left:300px;top:600px">¡Chau, Carlos!</div>
+        <div id="e-t" class="tarj">¿Vos también tenés<br />un <span class="ac">Carlos?</span></div>
+        <div id="e-c">COMENTÁ</div>
+        <div id="e-pill">CARLOS</div>
+        <div id="seguir"><img src="assets/simbolo.png" alt="" /><div><div class="s1">SEGUINOS PARA MÁS</div><div class="s2">@a.servicios.integrales</div></div></div>
+      </div>
+
+      <div id="caps" class="layer clip" data-start="0" data-duration="36.4" data-track-index="3" data-track-kind="captions"></div>
+
+      <audio id="voz" src="assets/voice/voz.wav" data-start="0" data-duration="36.4" data-track-index="4" data-volume="0.933254"></audio>
+      <audio id="musica" src="assets/bgm/track.wav" data-start="0" data-duration="36.4" data-track-index="5" data-volume="1" data-fade-out="1.2"
+        data-automation='{"version":1,"lanes":[{"target":"volume","points":[{"t":0,"v":0.337},{"t":0.3,"v":0.219},{"t":13.85,"v":0.219},{"t":14.0,"v":0.0},{"t":14.3,"v":0.0},{"t":14.5,"v":0.219},{"t":32.0,"v":0.219},{"t":33.0,"v":0.504},{"t":36.4,"v":0.504}]}]}'></audio>
+      <!-- efectos: biblioteca de media-use (Pixabay, assets/sfx/CREDITS.md) -->
+      <audio id="fx-c1" src="assets/sfx/whoosh-short.mp3" data-start="0.12" data-duration="0.57" data-track-index="6" data-volume="0.3"></audio>
+      <audio id="fx-n1" src="assets/sfx/pop.mp3" data-start="0.12" data-duration="0.7" data-track-index="7" data-volume="0.35"></audio>
+      <audio id="fx-c2" src="assets/sfx/whoosh-short.mp3" data-start="0.68" data-duration="0.57" data-track-index="8" data-volume="0.3"></audio>
+      <audio id="fx-n2" src="assets/sfx/click.mp3" data-start="0.74" data-duration="0.36" data-track-index="9" data-volume="0.4"></audio>
+      <audio id="fx-c3" src="assets/sfx/whoosh-short.mp3" data-start="1.26" data-duration="0.57" data-track-index="10" data-volume="0.3"></audio>
+      <audio id="fx-n3" src="assets/sfx/click.mp3" data-start="1.32" data-duration="0.36" data-track-index="11" data-volume="0.4"></audio>
+      <audio id="fx-cara" src="assets/sfx/pop.mp3" data-start="2.38" data-duration="0.7" data-track-index="12" data-volume="0.4"></audio>
+      <audio id="fx-nom" src="assets/sfx/whoosh-short.mp3" data-start="3.6" data-duration="0.57" data-track-index="13" data-volume="0.3"></audio>
+      <audio id="fx-zoom" src="assets/sfx/golpe-2.wav" data-start="7.84" data-duration="0.55" data-track-index="14" data-volume="0.25"></audio>
+      <audio id="fx-iris1" src="assets/sfx/whoosh.mp3" data-start="8.42" data-duration="0.57" data-track-index="15" data-volume="0.4"></audio>
+      <audio id="fx-suelo" src="assets/sfx/pop.mp3" data-start="9.27" data-duration="0.7" data-track-index="16" data-volume="0.35"></audio>
+      <audio id="fx-lupa" src="assets/sfx/click.mp3" data-start="11.12" data-duration="0.36" data-track-index="17" data-volume="0.4"></audio>
+      <audio id="fx-esponja" src="assets/sfx/pop.mp3" data-start="12.52" data-duration="0.7" data-track-index="18" data-volume="0.4"></audio>
+      <audio id="fx-cap" src="assets/sfx/golpe-1.wav" data-start="14.15" data-duration="0.55" data-track-index="19" data-volume="0.4"></audio>
+      <audio id="fx-whip1" src="assets/sfx/whoosh.mp3" data-start="15.2" data-duration="0.57" data-track-index="20" data-volume="0.4"></audio>
+      <audio id="fx-nueva" src="assets/sfx/sparkle.mp3" data-start="16.95" data-duration="1.5" data-track-index="21" data-volume="0.3"></audio>
+      <audio id="fx-zin" src="assets/sfx/whoosh.mp3" data-start="17.85" data-duration="0.57" data-track-index="22" data-volume="0.4"></audio>
+      <audio id="fx-vapor" src="assets/sfx/whoosh-short.mp3" data-start="18.9" data-duration="0.57" data-track-index="23" data-volume="0.22"></audio>
+      <audio id="fx-sales" src="assets/sfx/pop.mp3" data-start="19.91" data-duration="0.7" data-track-index="24" data-volume="0.4"></audio>
+      <audio id="fx-ampolla" src="assets/sfx/click-soft.mp3" data-start="21.0" data-duration="0.36" data-track-index="25" data-volume="0.45"></audio>
+      <audio id="fx-cae" src="assets/sfx/click.mp3" data-start="21.66" data-duration="0.36" data-track-index="26" data-volume="0.4"></audio>
+      <audio id="fx-zout" src="assets/sfx/whoosh-short.mp3" data-start="22.35" data-duration="0.57" data-track-index="27" data-volume="0.35"></audio>
+      <audio id="fx-sello" src="assets/sfx/golpe-2.wav" data-start="23.36" data-duration="0.55" data-track-index="28" data-volume="0.3"></audio>
+      <audio id="fx-nosirve" src="assets/sfx/error.mp3" data-start="25.0" data-duration="1.2" data-track-index="29" data-volume="0.35"></audio>
+      <audio id="fx-iris2" src="assets/sfx/whoosh.mp3" data-start="26.0" data-duration="0.57" data-track-index="30" data-volume="0.4"></audio>
+      <audio id="fx-trat" src="assets/sfx/ping.mp3" data-start="27.85" data-duration="1.3" data-track-index="31" data-volume="0.35"></audio>
+      <audio id="fx-whip2" src="assets/sfx/whoosh.mp3" data-start="29.72" data-duration="0.57" data-track-index="32" data-volume="0.4"></audio>
+      <audio id="fx-no1" src="assets/sfx/pop.mp3" data-start="29.86" data-duration="0.7" data-track-index="33" data-volume="0.35"></audio>
+      <audio id="fx-no2" src="assets/sfx/pop.mp3" data-start="30.31" data-duration="0.7" data-track-index="34" data-volume="0.35"></audio>
+      <audio id="fx-no3" src="assets/sfx/pop.mp3" data-start="30.86" data-duration="0.7" data-track-index="35" data-volume="0.35"></audio>
+      <audio id="fx-chau" src="assets/sfx/sparkle.mp3" data-start="31.42" data-duration="1.5" data-track-index="36" data-volume="0.3"></audio>
+      <audio id="fx-et" src="assets/sfx/whoosh-short.mp3" data-start="32.0" data-duration="0.57" data-track-index="37" data-volume="0.3"></audio>
+      <audio id="fx-comenta" src="assets/sfx/pop.mp3" data-start="33.64" data-duration="0.7" data-track-index="38" data-volume="0.4"></audio>
+      <audio id="fx-pill" src="assets/sfx/click.mp3" data-start="34.07" data-duration="0.36" data-track-index="39" data-volume="0.4"></audio>
+      <audio id="fx-seguir" src="assets/sfx/notification.mp3" data-start="34.66" data-duration="1.2" data-track-index="40" data-volume="0.3"></audio>
+    </div>
+
+    <script>
+      (function () {
+        var D = 36.4;
+        var tl = gsap.timeline({ paused: true });
+        var R = recetas(tl), at = R.at, pop = R.pop, fade = R.fade;
+        var sd = document.getElementById("sd"), st = document.getElementById("st"), contN = document.getElementById("cont-n");
+
+        // ================= mundo dibujado =================
+        var Z0 = 1430, CX = 430, CY = 1190, COATS = [0.22, 0.78, 1.36], CD = 0.42;
+        function parche(x0, x1, o) { // pasadas de rodillo: cada franja termina a distinta altura
+          var d = "M" + x0 + " " + Z0; for (var x = CX - 400, i = 0; x < x1; x += 100, i++) { if (x + 100 <= x0) continue; var y = 915 + rnd(i + 3) * 46; d += "L" + Math.max(x, x0) + " " + y + "L" + Math.min(x + 100, x1) + " " + y; }
+          return '<path d="' + d + "L" + x1 + " " + Z0 + 'Z" fill="#FBF0D6" stroke="#EAD3A4" stroke-width="5" stroke-linejoin="round" opacity="' + o + '"/>';
+        }
+        // la mano de pintura k: cubre de izquierda a derecha y después la humedad la atraviesa
+        function mano(t, k, sale) {
+          var c0 = COATS[k], q = pr(t, c0, c0 + CD), o = sale == null ? 1 - pr(t, c0 + CD + 0.08, c0 + CD + 0.34) : sale;
+          if (q <= 0 || o <= 0) return "";
+          var x0 = CX - 400, x1 = lerp(x0, CX + 400, q);
+          return parche(x0, x1, o) + '<path d="M' + x1 + ' 930V' + Z0 + '" stroke="#FFF6E2" stroke-width="16" opacity="' + (q < 1 ? 0.9 : 0) + '"/>';
+        }
+        function rodilloEn(t, c0) { // dónde está el rodillo mientras pinta la mano que empieza en c0
+          var q = pr(t, c0, c0 + CD);
+          return [lerp(CX - 360, CX + 360, q), 1180 + Math.sin(q * Math.PI * 3) * 150];
+        }
+        function bigote(t, o) { return persona(t, Object.assign({ x: 860, y: 1760, s: 0.95, tipo: "tipo", habla: hab("bigote", t) }, o)); }
+        function dib(t) {
+          var w = pared(Z0), z = 1, cx = 540, cy = 960, hC = hab("carlos", t);
+          // --- cámara
+          if (t < 8.7) { var p = io(pr(t, 6.2, 8.3)); z = lerp(1, 1.04, io(pr(t, 0, 3.4))) * lerp(1, 1.22, p) * (1 + 0.07 * eo(pr(t, 7.86, 7.98)) * (1 - pr(t, 8.05, 8.4))); cx = lerp(540, 470, p); cy = lerp(960, 1120, p); }
+          else if (t >= 17.8 && t < 18.4) { var q = Math.pow(pr(t, 17.85, 18.22), 2.6); z = lerp(1, 7, q); cx = lerp(540, CX, q); cy = lerp(960, 1170, q); }
+          else if (t >= 22.3 && t < 26.2) { var q2 = eo(pr(t, 22.42, 23.1)); z = lerp(4, 1, q2); cx = lerp(CX, 540, q2); cy = lerp(1170, 960, q2); }
+          else if (t >= 29.7 && t < 32.4) { var q3 = io(pr(t, 29.85, 30.3)) * (1 - io(pr(t, 31.5, 32.2))); z = lerp(1, 1.1, q3); cx = lerp(540, 500, q3); cy = lerp(960, 1080, q3); }
+          // --- la mancha y Carlos
+          var vis = 1, esc = 1, cara = 1, opts = { f: 0.7, habla: hC, mx: 0, my: 0 };
+          if (t < 2.45) { cara = t < 0.47 ? 1 : 0; }
+          if (t >= 2.45 && t < 8.7) { opts.dibuja = pr(t, 2.5, 2.9); opts.mx = t > 3.4 && t < 6.3 ? 0 : 10; opts.my = t > 6.3 ? 6 : 0; opts.ceja = t > 6.3 && t < 8.4 ? -10 : 0; }
+          if (t >= 8.7 && t < 22.3) vis = 0;                         // pintada en la escena del bigote
+          if (t >= 22.3 && t < 29.7) { opts.mx = -10; opts.ceja = t > 24.1 && t < 26.2 ? -14 : 0; opts.gotas = t > 26.2; }
+          if (t >= 29.7) { var n = t < 29.93 ? 0 : t < 30.38 ? 1 : t < 30.93 ? 2 : 3, base = [1, 0.74, 0.5, 0.28][n], prev = [1, 1, 0.74, 0.5][n], t0 = [0, 29.93, 30.38, 30.93][n];
+            esc = n ? lerp(prev, base, back(pr(t, t0, t0 + 0.22))) : 1; opts.susto = 1; opts.gotas = true; vis = 1 - pr(t, 31.05, 31.4); }
+          if (vis > 0) {
+            var hum = humedad(t, { cx: CX, W: 360, H: 430, Z0: Z0 });
+            if (esc != 1) hum = '<g transform="translate(' + CX + " " + Z0 + ") scale(" + esc + ") translate(" + (-CX) + " " + (-Z0) + ')">' + hum + "</g>";
+            w += '<g opacity="' + vis + '">' + hum + (cara ? carlos(t, CX, lerp(Z0, CY, esc), esc, opts) : "") + "</g>";
+          }
+          // --- las tres manos de pintura del principio
+          if (t < 2.6) { w += mano(t, 0) + mano(t, 1) + mano(t, 2, t < 1.9 ? 1 : 1 - pr(t, 1.9, 2.45)); }
+          // --- la pared recién pintada (escena del bigote): última pasada y queda impecable
+          if (t >= 8.7 && t < 22.3) {
+            var q4 = pr(t, 15.25, 15.75);
+            w += parche(CX - 400, CX - 400 + lerp(560, 800, q4), 1);
+            if (t > 16.4) for (var k = 0; k < 5; k++) { var tb = 16.45 + k * 0.17, sb = back(pr(t, tb, tb + 0.25)) * (1 - pr(t, tb + 0.9, tb + 1.2)); if (sb > 0) w += brillo([170, 560, 330, 690, 250][k], [1010, 1060, 1230, 1300, 1150][k], sb * 0.9); }
+          }
+          // --- el bigote
+          var paint = (t >= COATS[0] - 0.12 && t < COATS[2] + CD) || (t >= 15.2 && t < 15.8);
+          if (paint) {
+            var c0 = t < 8 ? (t < COATS[1] ? COATS[0] : t < COATS[2] ? COATS[1] : COATS[2]) : 15.25, r = t < c0 ? rodilloEn(c0, c0) : rodilloEn(t, c0);
+            if (t >= 15.2) r = [lerp(CX + 150, CX + 380, pr(t, 15.25, 15.75)), 1180 + Math.sin(pr(t, 15.25, 15.75) * Math.PI * 2) * 140];
+            var hx = 860 - 190 * 0.95, hy = 1760 - 380 * 0.95 + Math.sin(t * 14) * 10;
+            w += bigote(t, { izq: [-190, -380 + Math.sin(t * 14) * 10], mira: -12 }) + rodilloPalo(hx, hy, r[0], r[1]);
+          } else {
+            var shock = (t >= 2.45 && t < 3.6) || (t >= 22.5 && t < 24.0), arriba = t >= 15.8 && t < 17.85, festeja = t >= 31.45 && t < 32.3;
+            var oB = { mira: -14, ceja: 0 };
+            if (shock) { var t0b = t < 8 ? 2.45 : 22.55; oB = { izq: [-180, -470], der: [180, -470], mira: -14, miraY: -4, ceja: -16, sq: bounce(t, t0b, 0.08, 3, 6) }; }
+            else if (arriba) { oB = { izq: [-160, -540], der: [190, -470], mira: 0, enIzq: G(0, -30, 0.8, -10, '<rect x="-82" y="-26" width="164" height="52" rx="22" fill="#FBF1DE" ' + ST + "/>"), sq: bounce(t, 15.82, 0.05, 3, 6) }; }
+            else if (festeja) oB = { izq: [-180, -480], der: [180, -480], mira: -10, sq: bounce(t, 31.45, 0.06, 3, 6) };
+            else if (t >= 3.6 && t < 8.7) oB = { mira: -14, ceja: t > 6.3 ? -10 : 0, izq: [-120, -250], der: [120, -250] };
+            else if (t >= 24.0 && t < 29.7) oB = { mira: -14, ceja: -12, izq: [-120, -250], der: [120, -250] };
+            else if (t >= 32.3) oB = { mira: 0, der: [200, -520], izq: [-150, -300] };
+            if (t >= COATS[2] + CD && (t < 8.7 || t >= 22.3)) w += '<path d="M640 1700L700 1236" stroke="' + K + '" stroke-width="22" stroke-linecap="round"/><path d="M640 1700L700 1236" stroke="' + ROJO + '" stroke-width="10" stroke-linecap="round"/>' + rodillo(700, 1210, -8);
+            w += bigote(t, oB);
+          }
+          return '<g transform="' + cam(z, cx, cy) + '">' + w + "</g>";
+        }
+
+        // ================= vista técnica =================
+        var W0 = 380, W1 = 700, WT = 640, ZT = 1260;
+        function ladrillos(x0, x1, y0, y1, h, bw, fill) {
+          var s = "";
+          for (var y = y1, r = 0; y > y0 + 4; y -= h, r++) { var yy = Math.max(y0, y - h);
+            for (var x = x0 - (r % 2 ? bw / 2 : 0); x < x1; x += bw) { var a = Math.max(x0, x), b = Math.min(x1, x + bw);
+              if (b - a > 10) s += '<rect x="' + (a + 3) + '" y="' + (yy + 3) + '" width="' + (b - a - 6) + '" height="' + (y - yy - 6) + '" rx="6" fill="' + fill + '" stroke="#eef3f1" stroke-opacity=".5" stroke-width="4"/>'; } }
+          return s;
+        }
+        function suelo(t) {
+          var s = '<rect x="-20" y="' + ZT + '" width="1120" height="700" fill="#0b2230"/>';
+          for (var x = -400; x < 1100; x += 46) s += '<path d="M' + x + " " + (ZT + 420) + "L" + (x + 420) + " " + ZT + '" stroke="#5fd0c1" stroke-opacity=".08" stroke-width="4"/>';
+          for (var k = 0; k < 26; k++) s += '<circle cx="' + (rnd(k) * 1080) + '" cy="' + (ZT + 40 + rnd(k + 9) * 300) + '" r="' + (5 + rnd(k + 3) * 9) + '" fill="#163b4d"/>';
+          s += '<rect x="-20" y="' + ZT + '" width="1120" height="700" fill="#13857f" opacity="' + (0.3 + 0.06 * Math.sin(t * 3)) + '"/>';
+          for (var j = 0; j < 14; j++) { var u = (t * 0.5 + rnd(j + 40)) % 1; s += '<circle cx="' + (60 + rnd(j + 20) * 960) + '" cy="' + lerp(ZT + 320, ZT + 20, u) + '" r="5" fill="#5fd0c1" opacity="' + (0.7 * Math.sin(Math.PI * u)) + '"/>'; }
+          return s + '<path d="M-20 ' + ZT + 'H1100" ' + TL + "/>";
+        }
+        function frente(t, y) { var d = "M" + (W0 - 60) + " 1520V" + y; for (var x = W0 - 60; x <= W1 + 60; x += 16) d += "L" + x + " " + (y + Math.sin(x * 0.05 + t * 4) * 9); return d + "V1520Z"; }
+        function muro(t, yf, extra) {
+          var s = suelo(t);
+          s += '<rect x="330" y="' + ZT + '" width="420" height="250" rx="10" fill="#0f3042" stroke="#eef3f1" stroke-width="6"/>';
+          for (var k = 0; k < 9; k++) s += '<ellipse cx="' + (360 + rnd(k + 70) * 360) + '" cy="' + (ZT + 40 + rnd(k + 80) * 170) + '" rx="' + (22 + rnd(k) * 20) + '" ry="' + (14 + rnd(k + 1) * 12) + '" fill="#174459" stroke="#eef3f1" stroke-opacity=".35" stroke-width="4"/>';
+          s += ladrillos(W0, W1, WT, ZT, 69, 150, "#12384b");
+          s += '<rect x="' + W1 + '" y="' + WT + '" width="18" height="' + (ZT - WT) + '" fill="#eef3f1"/>';
+          // agua que sube por la pared
+          s += '<defs><clipPath id="cMuro"><rect x="' + W0 + '" y="' + WT + '" width="' + (W1 - W0 + 18) + '" height="' + (ZT - WT) + '"/><rect x="330" y="' + ZT + '" width="420" height="250"/></clipPath></defs>';
+          s += '<g clip-path="url(#cMuro)"><path d="' + frente(t, yf) + '" fill="#13857f" opacity=".62"/><path d="' + frente(t, yf).replace(/V1520Z$/, "") + '" fill="none" stroke="#5fd0c1" stroke-width="7"/>';
+          for (var c = 0; c < 4; c++) for (var j = 0; j < 3; j++) { var u = (t * 0.7 + j / 3 + c * 0.21) % 1, yy = lerp(ZT + 120, yf + 40, u); if (yy > yf + 20) s += '<path d="M' + (W0 + 50 + c * 74) + " " + (yy + 14) + "l18 -18l18 18" + '" fill="none" stroke="#5fd0c1" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity="' + (0.85 * Math.sin(Math.PI * u)) + '"/>'; }
+          s += (extra || "") + "</g>";
+          s += '<path d="M' + W0 + " " + WT + "H" + (W1 + 18) + "V" + ZT + "H" + W0 + 'Z" fill="none" ' + TL + "/>";
+          s += '<path d="M' + (W1 + 18) + " " + ZT + 'H1100" ' + TL + "/>";
+          return s;
+        }
+        function tec(t) {
+          var s = "";
+          if (t < 17) { // 1 · la pared por dentro: el agua sube desde el suelo
+            var yf = lerp(ZT + 40, 900, io(pr(t, 9.2, 13.4)));
+            s += muro(t, yf);
+            s += carlos(t, 540, yf + 104, 0.66, { habla: hab("carlos", t), f: 0.4, mx: 6, ceja: -8 });
+            // lupa sobre los poros: cuanto más fino el tubito, más sube el agua
+            var lp = back(pr(t, 11.15, 11.5)) * (1 - pr(t, 13.4, 13.6));
+            if (lp > 0) {
+              var L = '<line x1="660" y1="1090" x2="740" y2="960" stroke="#5fd0c1" stroke-width="5" stroke-dasharray="10 10"/>';
+              var tub = "", ws = [44, 32, 22, 14, 8], hs = [70, 110, 160, 220, 290];
+              for (var i = 0; i < 5; i++) { var x = 760 + i * 46, hh = hs[i] * out(pr(t, 11.35, 12.6)); tub += '<rect x="' + (x - ws[i] / 2) + '" y="700" width="' + ws[i] + '" height="290" fill="#0b2230" stroke="#eef3f1" stroke-width="4"/><rect x="' + (x - ws[i] / 2 + 2) + '" y="' + (988 - hh) + '" width="' + (ws[i] - 4) + '" height="' + hh + '" fill="#5fd0c1"/>'; }
+              s += L + G(850, 830, lp, 0, '<g transform="translate(-850 -830)"><defs><clipPath id="cLupa"><circle cx="850" cy="830" r="170"/></clipPath></defs><circle cx="850" cy="830" r="176" fill="#061c27"/><g clip-path="url(#cLupa)">' + tub + '<rect x="640" y="990" width="420" height="40" fill="#13857f"/></g><circle cx="850" cy="830" r="176" fill="none" stroke="#5fd0c1" stroke-width="12"/></g>');
+            }
+            // la esponja (mismo trazo que los dibujos)
+            var ep = back(pr(t, 12.6, 12.92)) * (1 - pr(t, 13.9, 14.1));
+            if (ep > 0) { var hol = ""; for (var h = 0; h < 7; h++) hol += '<ellipse cx="' + (-70 + rnd(h + 5) * 140) + '" cy="' + (-30 + rnd(h + 15) * 60) + '" rx="' + (9 + rnd(h) * 8) + '" ry="' + (7 + rnd(h + 2) * 6) + '" fill="#E8B92A"/>';
+              s += G(200, 930, ep * 1.3, -8, '<rect x="-110" y="-62" width="220" height="124" rx="28" fill="#FFD93B" ' + ST + "/>" + hol + '<path d="M-110 30H110" stroke="#5BB85C" stroke-width="0"/>' + gotaP(-40, 108 + 30 * ((t * 1.4) % 1), 12) + gotaP(36, 100 + 30 * ((t * 1.4 + 0.5) % 1), 10)); }
+          } else if (t < 25) { // 2 · de cerca: se evapora, deja sales y levanta la pintura
+            s += '<rect x="80" y="600" width="460" height="740" fill="#12384b" stroke="#eef3f1" stroke-width="6"/>';
+            for (var k = 0; k < 16; k++) s += '<ellipse cx="' + (120 + rnd(k + 2) * 380) + '" cy="' + (640 + rnd(k + 30) * 660) + '" rx="' + (14 + rnd(k + 4) * 22) + '" ry="' + (10 + rnd(k + 6) * 14) + '" fill="#071f2b" stroke="#eef3f1" stroke-opacity=".3" stroke-width="3"/>';
+            s += '<rect x="540" y="600" width="230" height="740" fill="#1a4558" stroke="#eef3f1" stroke-width="6"/>';
+            for (var k2 = 0; k2 < 40; k2++) s += '<circle cx="' + (556 + rnd(k2 + 50) * 200) + '" cy="' + (620 + rnd(k2 + 90) * 700) + '" r="' + (2 + rnd(k2) * 4) + '" fill="#eef3f1" opacity=".25"/>';
+            var xw = lerp(80, 770, io(pr(t, 18.3, 19.4)));
+            s += '<defs><clipPath id="cCerca"><rect x="80" y="600" width="' + (xw - 80) + '" height="740"/></clipPath></defs><g clip-path="url(#cCerca)"><rect x="80" y="600" width="690" height="740" fill="#13857f" opacity=".55"/></g>';
+            if (xw < 770) s += '<path d="M' + xw + ' 600V1340" stroke="#5fd0c1" stroke-width="8"/>';
+            // la pintura se ampolla en tres lugares y se descascara
+            var d1 = "", d2 = "", grietas = "", AM = [[700, 95, 21.0], [945, 120, 21.14], [1200, 95, 21.28]];
+            AM.forEach(function (m, i) { var b = 78 * back(pr(t, m[2], m[2] + 0.4)), y0 = m[0] - m[1], y1 = m[0] + m[1];
+              d1 += "V" + y0 + "C" + (770 + b) + " " + (y0 + 20) + " " + (770 + b) + " " + (y1 - 20) + " 770 " + y1;
+              d2 = "V" + y1 + "C" + (802 + b * 1.25) + " " + (y1 - 10) + " " + (802 + b * 1.25) + " " + (y0 + 10) + " 802 " + y0 + d2;
+              grietas += '<path d="M' + (788 + b * 0.86) + " " + (m[0] - 44) + "l-22 26l24 22l-24 32" + '" fill="none" stroke="#e5484d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="' + pr(t, m[2] + 0.3, m[2] + 0.45) + '"/>'; });
+            s += '<path d="M770 600' + d1 + "V1340H802" + d2 + 'V600Z" fill="#eef3f1" stroke="#04141c" stroke-width="3"/>' + grietas;
+            [[850, 720, 21.5], [880, 960, 21.66], [850, 1210, 21.8], [870, 900, 21.92]].forEach(function (f, i) { var q = pr(t, f[2], f[2] + 0.7); if (q > 0 && q < 1) s += G(f[0] + 90 * q, f[1] + 520 * q * q - 60 * q, 1, (i % 2 ? -1 : 1) * 220 * q, '<path d="M-26 -30L18 -22L28 14L-4 32L-30 8Z" fill="#eef3f1" stroke="#04141c" stroke-width="4" stroke-linejoin="round"/>'); });
+            // vapor que sale y sales que crecen
+            if (t > 18.9) [680, 900, 1160].forEach(function (y, i) { s += '<g opacity="' + pr(t, 18.95 + i * 0.1, 19.2 + i * 0.1) * (1 - 0.7 * pr(t, 20.9, 21.2)) + '">' + vaho(t + i * 0.37, 826, y) + "</g>"; });
+            for (var c = 0; c < 15; c++) { var ts = 19.75 + c * 0.05, sz = back(pr(t, ts, ts + 0.25)) * (12 + rnd(c + 3) * 12); if (sz > 0) s += G(752 + rnd(c + 7) * 30, 630 + c * 46 + rnd(c) * 20, 1, 45, '<rect x="' + (-sz / 2) + '" y="' + (-sz / 2) + '" width="' + sz + '" height="' + sz + '" fill="#fff" stroke="#5fd0c1" stroke-width="3"/>'); }
+            s += carlos(t, 646, 960, 0.72, { habla: hab("carlos", t), f: 0.2, mx: 12, ceja: -10 });
+            s += etq(310, 1395, "LADRILLO", "middle") + etq(655, 1395, "REVOQUE", "middle") + etq(930, 1395, "PINTURA", "middle");
+            s += '<path d="M880 1360L800 1300" stroke="#eef3f1" stroke-width="4"/>';
+          } else { // 3 · el tratamiento le corta el paso
+            var bq = eo(pr(t, 28.1, 28.55)), dr = io(pr(t, 28.6, 29.75)), yf3 = lerp(900, 1196, dr);
+            var barrera = '<rect x="' + W0 + '" y="1150" width="' + ((W1 + 18 - W0) * bq) + '" height="46" fill="#5fd0c1"/>';
+            s += muro(t, yf3, "");
+            s += '<rect x="' + W0 + '" y="1196" width="' + (W1 + 18 - W0) + '" height="64" fill="#13857f" opacity=".0"/>';
+            s += barrera + (bq > 0 ? '<rect x="' + W0 + '" y="1150" width="' + ((W1 + 18 - W0) * bq) + '" height="46" fill="none" stroke="#eef3f1" stroke-width="5"/>' : "");
+            if (bq > 0.9) for (var a = 0; a < 4; a++) { var u2 = (t * 1.6 + a / 4) % 1; s += '<path d="M' + (W0 + 50 + a * 74) + " " + (1236 - u2 * 30) + 'l18 -18l18 18" fill="none" stroke="#e5484d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity="' + Math.sin(Math.PI * u2) + '"/>'; }
+            s += carlos(t, 540, yf3 - 0 + lerp(104, -52, dr), lerp(0.66, 0.4, dr), { habla: hab("carlos", t), f: 0.4, mx: -8, ceja: 6, gotas: true, susto: pr(t, 28.0, 28.4) });
+          }
+          return s;
+        }
+        function pinta(t) {
+          sd.innerHTML = dib(t); st.innerHTML = tec(t);
+          contN.textContent = "×" + (t < COATS[1] ? 1 : t < COATS[2] ? 2 : 3);
+        }
+        var P = { t: 0 };
+        pinta(0);
+        tl.fromTo(P, { t: 0 }, { t: D, duration: D, ease: "none", onUpdate: function () { pinta(P.t); }, immediateRender: false }, 0);
+
+        // ================= capas, carteles y transiciones =================
+        gsap.set(["#tec", "#p-suelo", "#p-poros", "#slam", "#p-sales", "#p-pint", "#p-trat", "#nom", "#sello", "#p-nosirve", "#chau", "#e-t", "#e-c", "#e-pill", "#seguir"], { opacity: 0 });
+        // 0-3 s: tres manos de pintura (contador) y la mancha vuelve
+        COATS.forEach(function (c, i) { if (i) tl.fromTo("#cont-n", { scale: 1 }, { scale: 1.3, duration: 0.08, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, c); });
+        fade("#cont", 3.5, 0.16);
+        at("#nom", 3.66, { opacity: 0, x: -700 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" });
+        tl.to("#nom", { opacity: 0, x: -700, duration: 0.25, ease: "power3.in" }, 6.2);
+        // 8,4 s: iris hacia adentro de la pared
+        R.iris("#dib", "#tec", 8.42, 470, 1180);
+        pop("#p-suelo", 9.3); fade("#p-suelo", 10.9);
+        pop("#p-poros", 11.18); fade("#p-poros", 13.4);
+        R.golpe("#slam", 14.2); fade("#slam", 15.15, 0.12);
+        // 15,2 s: de vuelta al cuarto, el bigote pinta
+        R.whip("#tec", "#dib", 15.2);
+        // 17,85 s: zoom a través de la pared (vista de cerca)
+        tl.set("#tec", { opacity: 1, x: 0 }, 18.16);
+        at("#tec", 18.16, { scale: 0.35, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.34, ease: "expo.out" });
+        tl.set("#dib", { opacity: 0 }, 18.5);
+        pop("#p-sales", 20.0); fade("#p-sales", 21.0);
+        pop("#p-pint", 21.04); fade("#p-pint", 22.2);
+        // 22,4 s: salimos: la mancha volvió
+        tl.set("#dib", { opacity: 1 }, 22.36);
+        tl.to("#tec", { scale: 2.4, opacity: 0, duration: 0.3, ease: "power3.in" }, 22.36);
+        tl.set("#tec", { scale: 1 }, 22.7);
+        at("#sello", 23.4, { opacity: 0, scale: 2.4, rotation: -2 }, { opacity: 1, scale: 1, rotation: -8, duration: 0.18, ease: "power2.in" });
+        tl.fromTo("#sello", { y: 0 }, { y: 8, duration: 0.06, yoyo: true, repeat: 1, immediateRender: false }, 23.58);
+        fade("#sello", 24.4, 0.14);
+        pop("#p-nosirve", 25.04); fade("#p-nosirve", 26.0);
+        // 26 s: iris otra vez: el tratamiento
+        R.iris("#dib", "#tec", 26.0, 470, 1180);
+        pop("#p-trat", 28.08); fade("#p-trat", 29.6);
+        // 29,7 s: barrido al cuarto, Carlos se achica en cada "no"
+        R.whip("#tec", "#dib", 29.7, -1);
+        pop("#chau", 31.42, 0.34); fade("#chau", 32.05);
+        // cierre
+        fade("#cab", 31.9, 0.2);
+        at("#e-t", 32.1, { opacity: 0, y: -40, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.8)" });
+        at("#e-c", 33.72, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.28, ease: "expo.out" });
+        at("#e-pill", 34.1, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.34, ease: "back.out(2.2)" });
+        at("#seguir", 34.7, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.42, ease: "expo.out" });
+        tl.fromTo("#e-pill", { scale: 1 }, { scale: 1.06, duration: 0.35, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, 35.0);
+
+        // subtítulos: el cierre lo dice la tarjeta (la última frase no lleva subtítulo)
+        armarSubs(tl, document.getElementById("caps"), { no: [10], acento: new Set(["tres", "carlos", "vuelvo", "suelo", "poros", "esponja", "capilaridad", "nueva", "sales", "pintura", "vos", "tratamiento", "humedad", "no"]) });
+
+        tl.to({}, { duration: 0.01 }, D - 0.01);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = tl;
+      })();
+    </script>
+  </body>
+</html>
