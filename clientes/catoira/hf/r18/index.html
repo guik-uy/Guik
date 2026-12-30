@@ -95,7 +95,7 @@
             <g transform="translate(700 862)"><path id="g1" d="M0 -30 C0 -30 -19 -4 -19 9 a19 19 0 0 0 38 0 C19 -4 0 -30 0 -30 z" fill="#5fd0c1" /></g>
             <g transform="translate(700 862)"><path id="g2" d="M0 -30 C0 -30 -19 -4 -19 9 a19 19 0 0 0 38 0 C19 -4 0 -30 0 -30 z" fill="#5fd0c1" /></g>
           </svg>
-          <div id="p-nada" class="pill" style="left:150px;top:960px">¿Parece nada?</div>
+          <div id="p-nada" class="pill" style="left:150px;top:880px">¿Parece nada?</div>
         </div>
         <div id="zoomgota" style="position:absolute;left:670px;top:1020px;width:60px;height:60px;border-radius:30px;background:#13857f;opacity:0"></div>
 
@@ -268,7 +268,7 @@
           else tl.to(g, { scale: 1, duration: 0.16, ease: "power1.out" }, 0.02);
           tl.to(g, { y: 182, scaleY: 1.18, duration: 0.3, ease: "power2.in" }, T - 0.3);
           tl.set(g, { opacity: 0 }, T);
-          at("#spl" + p[0], T, { opacity: 1, scale: 0.3, transformOrigin: "700px 1052px" }, { opacity: 0, scale: 1.8, duration: 0.45, ease: "power2.out" });
+          at("#spl" + p[0], T, { opacity: 1, scale: 0.3, svgOrigin: "700 1052" }, { opacity: 0, scale: 1.8, duration: 0.45, ease: "power2.out" });
         });
         pop("#p-nada", 2.22);
         fade("#p-nada", 2.86);
