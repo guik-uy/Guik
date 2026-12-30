@@ -289,6 +289,8 @@ Primer cliente de Aicia cerrado por Workana. Objetivo: entregar impecable y cons
 - Medido en los MP4 finales (no escuchado): r19 −15,1 LUFS, r20 −14,9, r21 −15,1, pico ≤ −1 dBTP. Pesan 13,2 / 18,1 / 15,7 MB. Videos en `hf/videos/`, portadas en `hf/portadas/portada-reel-19/20/21.png` (la del 20 es el "CULPABLE", sin subtítulo) y textos en `hf/textos/`.
 
 ## Selección de reels (30/12)
-- Guille: los reels **anteriores al 6 ya se subieron** (presentación, 1, 3, 4, 5 y 5B): no entran en la elección ni hay que volver a pasarlos.
-- Está eligiendo entre el **6 y el 21**: va a decir qué números se eliminan y cuáles quedan. No borrar nada hasta que lo diga.
-- **Numeración nueva para elegir (pedido de Guille)**: el reel 6 pasa a ser el **1** y así hasta el 21, que es el **16** (número de Guille = número del reel − 5). Cuando diga "eliminá el 3", es el reel 8 (`r08`). Los archivos del repo conservan su nombre `rNN`.
+- Guille: los reels **anteriores al 6 ya se subieron** (presentación, 1, 3, 4, 5 y 5B).
+- Entre el 6 y el 21 **eligió 10 y descartó 6**. **Quedan**: r06, r09, r10, r12, r13, r14, r15, r16, r18 y r20. **Eliminados del repo** (video, portada, textos, composición y voces propias): r07 yerba, r08 cinco minutos, r11 bajo control, r17 130 toneladas, r19 Carlos vuelve y r21 toallita. Las secciones de arriba que los describen quedan como referencia; si algún día los pide, están en el commit `d8354b6` (`git checkout d8354b6 -- <ruta>`).
+- Los scripts compartidos (`humor-sonido.py`, `hf/scripts/*`) conservan los datos de los descartados. `reel/audio/r11-r12-voz-*.mp3` **no se borran**: los usa el r12.
+- **Serie "Curiosidades de tu casa" renumerada**: r13 #1, r14 #2, r15 #3, **r20 #4** (se volvió a exportar con el número nuevo), r16 #5 y r18 #6 (en el r16 y el r18 el número no se ve en el video, solo en el archivo de textos).
+- **Orden de subida propuesto** (humor y curiosidad alternados; los dos de humedad y los dos de pérdida de agua, separados): 1 r12 · 2 r13 · 3 r06 · 4 r14 · 5 r09 · 6 r15 · 7 r10 · 8 r20 · 9 r16 · 10 r18. `python3 reel/orden-de-subida.py` arma `entrega/reels-orden-de-subida.png` y `.txt` (`entrega/` no va al repo: se regenera; trae todas las descripciones y comentarios para fijar, en orden). Con uno por viernes (el plan de Fernando) alcanzan para 10 semanas. Falta el OK de Fernando en lo técnico.
